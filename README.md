@@ -1,6 +1,4 @@
-# From the Complex Harmonic Oscillator to a Complex Scalar Field on a Lattice
-
-*Notes on Quantisation and Symmetries*
+# From the Complex Harmonic Oscillator to a Complex Scalar Field on a Lattice: Notes on Quantisation and Symmetries
 
 These notes were developed as an independent study project alongside the Quantum Field Theory 1 course at the University of Bologna (academic year 2026/27).
 
