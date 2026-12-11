@@ -1,0 +1,51 @@
+\documentclass[11pt, a4paper, twoside]{article}
+
+\input{preamble.tex}
+
+\title{{\bf From the complex harmonic oscillator to a complex scalar field on a lattice: notes on quantisation and symmetries}}
+\author{Umberto Vezio\\{\small MSc Student in Theoretical Physics, University of Bologna}}
+\date{December 8, 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+    \noindent These notes stem from the need for a systematic discussion of the mechanical model of a field introduced in the opening lectures of Maltoni's 2026/27 QFT course and also discussed in Cicoli's lecture notes. Familiarity with either is assumed. 
+    Reflecting their origins as personal working notes, the manuscript follows my own train of thought, including the side discussions that arose along the way. 
+    This gives rise to a wide-ranging, introductory treatment that brings together several interesting results and connections, some of which go beyond the main line of argument but offer directions for further study.
+    Some steps may require intuition, but I hope the reasoning remains traceable even where intermediate details are left implicit.
+    Finally, the characteristic form of the quantum field operator is reconstructed, along with the standard expressions for the Hamiltonian, charge and momentum operators.
+\end{abstract}
+\vfill
+\tableofcontents
+\bigskip
+
+\subsection*{Note on the use of AI}
+
+\textit{Long story short:} although no Millennium Prize Problems were solved in the preparation of these notes, ChatGPT was the main source I turned to whenever I had a question, mainly because it saved me quite a lot of time for the rather less optional task of studying for my actual courses.
+
+More specifically, I used ChatGPT to discuss physical and mathematical questions, work through derivations, carry out calculations (especially some of the longer ones), and look for possible inconsistencies in the arguments. It also helped me organise the material and improve its presentation.
+I made such extensive use of AI mainly because I would not otherwise have had enough time to explore every topic covered in these notes myself to the level of detail I would have liked. For this reason, I did not independently verify every calculation and result. I am nevertheless reasonably confident that they are correct, since I repeatedly asked ChatGPT to check the calculations and reasoning for consistency.
+
+The main body of these notes, from Section 1 to Appendix A, was written almost entirely by me. I made all the decisions about what to include, the mathematical approach, the notation and the lines of reasoning. I therefore take full responsibility for the main body, especially for the physical interpretations and conclusions.
+
+The only exceptions to this are Appendices B, C and D, which collect further ideas and results that came up during the work but that I did not have time to develop in the main text. I asked ChatGPT to draft them using detailed prompts specifying their subject, mathematical content, structure, lines of reasoning and style. Their text was therefore generated almost entirely by ChatGPT. My contribution was to choose the topics, define the general approach and constraints, guide the drafting process and carry out a limited editorial review.
+I have not independently checked every calculation or derivation in these appendices. Nor have I fully checked the consistency of their notation and conventions with those used elsewhere in the notes, or carefully reviewed the text for repetitions, clarity and flow. As a result, some typical features of AI-generated writing may still be present, despite my efforts to limit them through detailed prompts. These appendices should therefore be regarded as supplementary material that has not been reviewed as thoroughly as the main body.
+\clearpage
+
+\input{sections/sec1.tex}
+\input{sections/sec2.tex}
+\input{sections/sec3.tex}
+
+\newpage
+
+\appendix
+
+\input{appendices/appa.tex}
+\addtocontents{toc}{\protect\clearpage}
+\input{appendices/appb.tex}
+\input{appendices/appc.tex}
+\input{appendices/appd.tex}
+
+\end{document}

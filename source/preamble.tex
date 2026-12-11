@@ -1,0 +1,39 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian,english]{babel}
+\usepackage{geometry}
+\geometry{left=1.75cm, right=1.75cm, top=2.cm, bottom=2.5cm, heightrounded, bindingoffset=0mm}
+\usepackage{setspace}
+\singlespacing
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bbm}
+\usepackage{xfrac}
+\usepackage{cancel}
+\usepackage{physics}
+\usepackage{enumitem}
+\usepackage{booktabs} 
+\renewcommand{\footnoterule}{}
+\setlength{\dimen\footins}{.65\textheight}
+\setlength{\skip\footins}{18pt}
+\numberwithin{equation}{section}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    pdftitle={From the complex harmonic oscillator to a complex scalar field on a lattice: notes on quantisation and symmetries},
+    pdfauthor={Umberto Vezio},
+    pdfpagemode=FullScreen
+    }
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\makeatletter
+\newcommand{\displayparagraph}[1]{
+  \@startsection{paragraph}{4}{\z@}
+    {3.25ex plus 1ex minus .2ex}
+    {1ex}
+    {\normalfont\normalsize\bfseries}*{#1}
+}
+\makeatother
+\usepackage{titling}
+\setlength{\droptitle}{-1.65cm}

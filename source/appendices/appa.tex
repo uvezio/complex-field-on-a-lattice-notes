@@ -1,0 +1,340 @@
+\section{The bosonic Fock space for the oscillatory modes}
+\label{app:a}
+
+To establish the connection between $\mathcal F$ and the abstract definition of a bosonic Fock space, we first decompose $\mathcal F$ into sectors with a definite total number of quanta. We introduce the total number operator
+\begin{equation}
+\hat{\mathcal N}
+\equiv
+\sum_{s=1}^{N-1}\hat N_s.
+\end{equation}
+The occupation-number states constructed above, which are eigenstates of both energy and charge, are also eigenstates of the total number operator,
+\begin{equation}
+\hat{\mathcal N}
+\ket{\{n_{a,s},n_{b,s}\}}_{\mathcal F}
+=
+\mathcal N
+\ket{\{n_{a,s},n_{b,s}\}}_{\mathcal F},
+\end{equation}
+where the eigenvalue
+\begin{equation}
+\mathcal N\equiv\sum_{s=1}^{N-1}n_s=\sum_{s=1}^{N-1}(n_{a,s}+n_{b,s})
+\end{equation}
+is the total number of quanta of the oscillating modes. We can define the $n$-quantum sector of $\mathcal F$ as the eigenspace of $\hat{\mathcal N}$ associated with the eigenvalue $n$:
+\begin{equation}
+\mathcal F^{(n)}
+\equiv
+\operatorname{Span}\left\{
+\ket{\{n_{a,s},n_{b,s}\}}_{\mathcal F} :\
+\mathcal N=n
+\right\},
+\end{equation}
+so that $\mathcal F^{(n)}$ contains exactly $n$ quanta.
+Since the occupation-number states form an orthonormal basis of $\mathcal F$, and states belonging to different eigenspaces of $\hat{\mathcal N}$ are orthogonal, the Hilbert space admits the decomposition
+\begin{equation}
+\mathcal F=\bigoplus_{n=0}^{\infty}\mathcal F^{(n)}.
+\end{equation}
+We define the one-particle Hilbert space $\mathfrak {h}$ as the one-quantum sector of $\mathcal F$, namely
+\begin{equation}
+\mathfrak h\equiv\mathcal F^{(1)}.
+\end{equation}
+An orthonormal basis of $\mathfrak h$ is given by the states
+\begin{equation}
+\ket{(a,s)}\equiv\hat a_s^\dagger\ket{0}_{\mathcal F},
+\qquad
+\ket{(b,s)}\equiv\hat b_s^\dagger\ket{0}_{\mathcal F},
+\qquad s=1,\ldots,N-1,
+\end{equation}
+so that
+\begin{equation}
+\mathfrak h=
+\operatorname{Span}\left\{
+\ket{(a,s)},\ket{(b,s)}:s=1,\ldots,N-1
+\right\},
+\qquad
+\dim\mathfrak h=2(N-1).
+\end{equation}
+
+In the abstract construction of a bosonic Fock space, the $n$-particle Hilbert space is obtained from the tensor product of $n$ copies of the one-particle space, retaining only the states that are symmetric under permutations of the tensor factors. We denote this subspace by
+\begin{equation}
+\operatorname{Sym}\left(\mathfrak h^{\otimes n}\right)
+\equiv
+\left\{
+\ket{\psi}\in\mathfrak h^{\otimes n}:\
+\hat{\mathcal P}_\sigma\ket{\psi}=\ket{\psi}
+\ \ \forall\,\sigma\in \mathbb S_n
+\right\},
+\end{equation}
+where $\mathbb S_n$ is the permutation group of $n$ objects and $\hat{\mathcal P}_\sigma$ is the operator associated with $\sigma\in\mathbb S_n$. For $n=0$, we adopt the convention $\mathfrak h^{\otimes 0}=\mathbb C$ and identify
+\begin{equation}
+\operatorname{Sym}\left(\mathfrak h^{\otimes 0}\right)
+\simeq \mathbb C\ket{0}_{\mathcal F}
+\equiv\operatorname{Span}\{\ket{0}_{\mathcal F}\}
+=\mathcal F^{(0)}.
+\end{equation}
+For $n=1$, we recover $\operatorname{Sym}\left(\mathfrak h^{\otimes 1}\right)=\mathfrak h = \mathcal F^{(1)}$. For $n>1$, the identification of a unitary isomorphism between $\operatorname{Sym}\left(\mathfrak h^{\otimes n}\right)$ and $\mathcal F^{(n)}$ is less immediate. However, we now prove that both spaces have the same finite dimension, so a unitary isomorphism must exist, and construct this correspondence explicitly by relating their respective orthonormal bases.
+
+We label by $\lambda\in\{1,\ldots,d\}$ the $d\equiv2(N-1)$ modes. Thus, we assign a label $\lambda$ to each mode $(a,s)$ or $(b,s)$ for each $s$. The associated creation operator is denoted by $\hat c_\lambda^\dagger$ and the corresponding one-quantum state by $\ket{\lambda}$. An occupation-number state with a total of $n$ quanta can then be written, in our original formalism, as
+\begin{equation}
+\mathcal F^{(n)}\ni\ket{\{n_\lambda\}}_{\mathcal F}
+\equiv
+\prod_{\lambda=1}^d
+\frac{(\hat c_\lambda^\dagger)^{n_\lambda}}
+{\sqrt{n_\lambda!}}
+\ket{0}_{\mathcal F}
+\quad\text{with}\quad
+\mathcal N \equiv \sum_{\lambda=1}^dn_\lambda=n,
+\end{equation}
+where $n_\lambda$ is the occupation number of the mode $\lambda$, i.e. its number of quanta.
+
+To determine the corresponding normalized symmetric tensor state, let us first consider the tensor product of $n$ one-particle states
+\begin{equation}
+\mathfrak h^{\otimes n} \ni \ket{\mathcal T_{\{n_\lambda\}}}
+\equiv
+\bigotimes_{\lambda=1}^d\ket{\lambda}^{\otimes n_\lambda}
+=\overbrace{\underbrace{\ket{1}\otimes\cdots\otimes\ket{1}}_{n_{1} \text{ times}}\otimes\cdots\otimes\underbrace{\ket{d}\otimes\cdots\otimes\ket{d}}_{n_{d} \text{ times}}}^{n\text{ factors}}
+\quad\text{with}\quad
+\sum_{\lambda=1}^d n_\lambda=n,
+\end{equation}
+where we arbitrarily fixed one of the possible permutations of the $n$ tensor factors. Since the one-particle states $\ket{\lambda}$ form an orthonormal basis of $\mathfrak h$, their tensor product $\ket{\mathcal T_{\{n_\lambda\}}}$ is normalised. However, it is not symmetric in general, so we construct a symmetric tensor by summing over all possible permutations of its tensor factors:
+\begin{equation}
+\sum_{\sigma\in\mathbb S_n}
+\hat{\mathcal P}_\sigma
+\ket{\mathcal T_{\{n_\lambda\}}} \in \operatorname{Sym}\left(\mathfrak h^{\otimes n}\right).
+\end{equation}
+Note that not all the permutations generate distinct states. Indeed, since $\ket{\mathcal T_{\{n_\lambda\}}}$ contains $n_\lambda$ identical copies of each one-particle state $\ket{\lambda}$, permutations among the tensor factors carrying the same $\lambda$ leave it unchanged. We collect all such permutations in the stabiliser subgroup
+\begin{equation}
+\mathcal G_{\{n_\lambda\}}
+\equiv
+\left\{
+\tau\in\mathbb S_n:\
+\hat{\mathcal P}_\tau
+\ket{\mathcal T_{\{n_\lambda\}}}
+=
+\ket{\mathcal T_{\{n_\lambda\}}}
+\right\}.
+\end{equation}
+This subgroup is isomorphic to the direct product
+\begin{equation}
+\mathcal G_{\{n_\lambda\}}
+\cong
+\prod_{\lambda}\mathbb S_{n_\lambda}.
+\end{equation}
+Here, $\mathbb S_0$ is understood as the trivial group, consistently with the convention $0!=1$. Each factor $\mathbb S_{n_\lambda}$ accounts for the permutations among the $n_\lambda$ identical copies of $\ket{\lambda}$. The number of elements of $\mathcal G_{\{n_\lambda\}}$ can be obtained by counting the possible permutations of the identical tensor factors independently for each label $\lambda$. For a given $\lambda$, there are $n_\lambda$ identical factors, which can be permuted in $n_\lambda!$ different ways. Since permutations associated with different $\lambda$ are independent, the cardinality of $\mathcal G_{\{n_\lambda\}}$ is the product of the numbers of permutations for each $\lambda$:
+\begin{equation}
+\left|\mathcal G_{\{n_\lambda\}}\right|
+=
+\prod_\lambda |\mathbb S_{n_\lambda}|
+=
+\prod_\lambda n_\lambda!.
+\end{equation}
+To identify the permutations that generate the same tensor state, we introduce an equivalence relation on $\mathbb S_n$. We say that two permutations $\sigma,\sigma'\in\mathbb S_n$ are equivalent if
+\begin{equation}
+\sigma\sim\sigma'
+\quad\Longleftrightarrow\quad
+\sigma'=\sigma\tau
+\quad\text{for some}\quad
+\tau\in\mathcal G_{\{n_\lambda\}}.
+\end{equation}
+It is straightforward to verify that $\sim$ is an equivalence relation. In other words, two permutations are equivalent if they differ only by a permutation of identical tensor factors. Indeed, since every $\tau\in\mathcal G_{\{n_\lambda\}}$ leaves the initial tensor unchanged, equivalent permutations generate the same permuted tensor state:
+\begin{equation}
+\hat{\mathcal P}_{\sigma'}\ket{\mathcal T_{\{n_\lambda\}}}
+=
+\hat{\mathcal P}_{\sigma}\hat{\mathcal P}_{\tau}
+\ket{\mathcal T_{\{n_\lambda\}}}
+=
+\hat{\mathcal P}_{\sigma}\ket{\mathcal T_{\{n_\lambda\}}},
+\end{equation}
+where we have adopted the convention
+$\hat{\mathcal P}_{\sigma\tau}
+\equiv\hat{\mathcal P}_{\sigma}\hat{\mathcal P}_{\tau}$.
+Conversely, if two permutations generate the same state, they are equivalent according to this relation. Thus, each equivalence class collects all the permutations that generate one and the same state. The equivalence class represented by $\sigma\in\mathbb S_n$ is
+\begin{equation}
+[\sigma]_\sim
+\equiv
+\left\{\sigma'\in \mathbb S_n :\ \sigma'\sim\sigma\right\}
+=
+\left\{\sigma'\in \mathbb S_n :\ \sigma'=\sigma\tau,\
+\tau\in\mathcal G_{\{n_\lambda\}}\right\}.
+\end{equation}
+We denote the set of all these equivalence classes by
+$\mathbb S_n/\mathcal G_{\{n_\lambda\}}$.
+Consequently, each distinct permutation of $\ket{\mathcal T_{\{n_\lambda\}}}$ is represented by exactly one element of this quotient set, and the sum over all permutations can be rewritten as
+\begin{equation}
+\sum_{\sigma\in\mathbb S_n}
+\hat{\mathcal P}_\sigma
+\ket{\mathcal T_{\{n_\lambda\}}}
+=
+\left(\prod_\lambda n_\lambda!\right)
+\sum_{[\sigma]_\sim\in\mathbb S_n/\mathcal G_{\{n_\lambda\}}}
+\hat{\mathcal P}_\sigma
+\ket{\mathcal T_{\{n_\lambda\}}},
+\end{equation}
+where one representative $\sigma$ is chosen from each equivalence class $[\sigma]_\sim$. The number of distinct tensor states in the latter sum is therefore
+\begin{equation}
+\left|\mathbb S_n/\mathcal G_{\{n_\lambda\}}\right|
+=
+\frac{n!}{\prod_\lambda n_\lambda!}.
+\end{equation}
+The distinct permuted states $\hat{\mathcal P}_\sigma
+\ket{\mathcal T_{\{n_\lambda\}}}$ are mutually orthogonal and normalised, since the one-particle states $\ket{\lambda}$ form an orthonormal basis of $\mathfrak h$. We can thus construct the normalised symmetric state as
+\begin{equation}
+\ket{\{n_\lambda\}}_{\mathrm{Sym}\left(\mathfrak h^{\otimes n}\right)}
+\equiv
+\frac1{\sqrt{\left|\mathbb S_n/\mathcal G_{\{n_\lambda\}}\right|}}
+\sum_{[\sigma]_\sim\in\mathbb S_n/\mathcal G_{\{n_\lambda\}}}
+\hat{\mathcal P}_\sigma
+\ket{\mathcal T_{\{n_\lambda\}}}
+=\sqrt{\frac{\prod_\lambda n_\lambda!}{n!}}
+\sum_{[\sigma]_\sim\in\mathbb S_n/\mathcal G_{\{n_\lambda\}}}
+\hat{\mathcal P}_\sigma
+\ket{\mathcal T_{\{n_\lambda\}}}.
+\end{equation}
+We now prove that the symmetrised states $\ket{\{n_\lambda\}}_{\mathrm{Sym}\left(\mathfrak h^{\otimes n}\right)}$ form an orthonormal basis of $\operatorname{Sym}
+\left(\mathfrak h^{\otimes n}\right)$. 
+
+Since the one-particle states $\ket{\lambda}$ form an orthonormal
+basis of $\mathfrak h$, the elementary tensor products of the one-particle basis states
+form an orthonormal basis of $\mathfrak h^{\otimes n}$.
+Hence, any state $\ket\psi_{\mathfrak h^{\otimes n}}\in\mathfrak h^{\otimes n}$ can be
+written as a linear combination of these elementary tensors, namely
+\begin{equation}
+   \ket{\psi}_{\mathfrak h^{\otimes n}} = \sum_{{\{n_\lambda\}}\in \mathcal D_n} \sum_{[\sigma]_\sim\in\mathbb S_n/\mathcal G_{\{n_\lambda\}}} \Gamma_{[\sigma]_\sim}^{{\{n_\lambda\}}}\,\hat{\mathcal P}_\sigma\ket{\mathcal{T}_{\{n_\lambda\}}},
+\end{equation}
+where $\mathcal D_n$ denotes the set of the non-negative integer solutions of $\sum_{\lambda=1}^d n_\lambda = n$. The coefficients $\Gamma_{[\sigma]_\sim}^{{\{n_\lambda\}}}$ are the components of $\ket{\psi}$ in the direction of the corresponding basis vectors $\hat{\mathcal P}_\sigma\ket{\mathcal{T}_{\{n_\lambda\}}}$. Thus,
+\begin{equation}
+    \dim \mathfrak h^{\otimes n} = \sum_{{\{n_\lambda\}}\in \mathcal D_n} \left|\mathbb S_n/\mathcal G_{\{n_\lambda\}}\right| = \sum_{{\{n_\lambda\}}\in \mathcal D_n} \frac{n!}{\prod_\lambda n_\lambda!} = d^n.
+\end{equation}
+The last equality follows from the multinomial theorem. However, it can also be understood directly by noting that each of the $n$ tensor factors can independently be chosen among the $d$ elements of an orthonormal basis of $\mathfrak h$. 
+Thus, the total number of distinct elementary product states is simply $d^n$.
+
+A state belonging to $\operatorname{Sym}
+\left(\mathfrak h^{\otimes n}\right)$, however, must be invariant under
+all permutations of its tensor factors,  meaning that the
+coefficients of elementary tensors related by permutations must be equal. Moreover, we can observe that two elementary tensor states $\ket{\mathcal{T}_{\{n_\lambda\}}}$ and $\ket{\mathcal{T}_{\{n_\mu\}}}$ are related by permutations, namely $\ket{\mathcal{T}_{\{n_\lambda\}}}=\hat{\mathcal{P}}_\sigma\ket{\mathcal{T}_{\{n_\mu\}}}$, if and only if $\{n_\lambda\}=\{n_\mu\}$, i.e. they contain the same number of each one-particle state.
+Hence, we can impose
+\begin{equation}
+\Gamma_{[\sigma]_\sim}^{{\{n_\lambda\}}} = \Gamma_{[\sigma']_\sim}^{{\{n_\lambda\}}}
+\qquad
+    \forall\,[\sigma]_\sim,[\sigma']_\sim \in\mathbb S_n/\mathcal G_{\{n_\lambda\}},
+\end{equation}
+and we denote them simply by $\Gamma^{{\{n_\lambda\}}}$. In fact,  a
+symmetric state is completely determined by one coefficient
+for each set of occupation numbers $\{n_\lambda\}$.
+Finally, we have shown that an arbitrary state $\ket\Psi_{\operatorname{Sym}
+\left(\mathfrak h^{\otimes n}\right)}\in \operatorname{Sym}
+\left(\mathfrak h^{\otimes n}\right)$ can be represented as
+\begin{equation}
+    \ket{\Psi}_{\operatorname{Sym}
+\left(\mathfrak h^{\otimes n}\right)} = 
+    \sum_{{\{n_\lambda\}}\in \mathcal D_n} 
+    \Gamma^{{\{n_\lambda\}}}
+    \left\{
+    \sum_{[\sigma]_\sim\in\mathbb S_n/\mathcal G_{\{n_\lambda\}}}\hat{\mathcal P}_\sigma\ket{\mathcal{T}_{\{n_\lambda\}}}
+    \right\}
+    =
+    \sqrt{n!}\sum_{{\{n_\lambda\}}\in \mathcal D_n} 
+    \frac{\Gamma^{{\{n_\lambda\}}}}{\sqrt{\prod_\lambda n_\lambda!}}
+    \ket{\{n_\lambda\}}_{\operatorname{Sym}
+\left(\mathfrak h^{\otimes n}\right)},
+\end{equation}
+and hence the symmetrised states $\ket{\{n_\lambda\}}_{\operatorname{Sym}
+\left(\mathfrak h^{\otimes n}\right)}$ form an orthonormal basis of $\operatorname{Sym}
+\left(\mathfrak h^{\otimes n}\right)$.
+
+Its dimension therefore is
+\begin{equation}
+    \dim \operatorname{Sym}
+\left(\mathfrak h^{\otimes n}\right) = \left|\mathcal D_n\right|.
+\end{equation}
+To count the elements of $\mathcal D_n$, we can represent each
+solution of $\sum_{\lambda=1}^d n_\lambda=n$ by a sequence of
+$n$ identical symbols (representing the quanta) separated into
+$d$ groups by $d-1$ dividers:
+\begin{equation}
+\underbrace{\star\cdots\star}_{n_1}
+\;|\;
+\underbrace{\star\cdots\star}_{n_2}
+\;|\;\cdots|\;
+\underbrace{\star\cdots\star}_{n_d}.
+\end{equation}
+Empty groups, corresponding to vanishing occupation numbers,
+are allowed. Each distribution of the $n$ quanta among the
+$d$ modes is therefore uniquely represented by an arrangement
+of $n$ symbols and $d-1$ dividers. Since the total number of
+positions is $n+d-1$, counting the possible arrangements
+amounts to choosing the $d-1$ positions occupied by the
+dividers. We thus obtain
+\begin{equation}
+|\mathcal D_n|
+=
+\binom{n+d-1}{d-1}
+=
+\binom{n+d-1}{n}.
+\end{equation}
+Recalling that $d=2(N-1)$, we finally find
+\begin{equation}
+\dim\operatorname{Sym}\left(\mathfrak h^{\otimes n}\right)
+=
+\binom{n+2N-3}{n}.
+\end{equation}
+
+Let us now consider the dimension of $\mathcal F^{(n)}$. In our
+occupation-number formalism, each basis state is uniquely
+specified by $d$ non-negative integers $n_\lambda$, representing
+the occupation numbers of the $d=2(N-1)$ modes. The problem therefore amounts to distributing $n$ indistinguishable quanta among $d$ different modes, which is equivalent to finding the number of non-negative integer solutions of $\sum_{\lambda=1}^d n_\lambda=n$. Each solution corresponds to exactly one occupation-number state. The number
+of possible states is therefore precisely the cardinality of
+$\mathcal D_n$ introduced above.
+
+We have thus proved
+\begin{equation}
+\dim\mathcal F^{(n)}
+=
+\dim\operatorname{Sym}\left(\mathfrak h^{\otimes n}\right).
+\end{equation}
+Since both are finite-dimensional Hilbert spaces with the same
+dimension, a unitary isomorphism between them exists. We shall
+now construct this correspondence explicitly by defining the map
+\begin{equation}
+\begin{aligned}
+\mathcal U_n:\ &\mathcal F^{(n)}
+\longrightarrow
+\operatorname{Sym}\left(\mathfrak h^{\otimes n}\right),\\
+&\ket{\{n_\lambda\}}_{\mathcal F}
+\longmapsto
+\ket{\{n_\lambda\}}_{\mathrm{Sym}\left(\mathfrak h^{\otimes n}\right)},
+\end{aligned}
+\end{equation}
+The map is extended by linearity to all of $\mathcal F^{(n)}$. Hence, $\mathcal U_n$ is a unitary isomorphism, since it maps one orthonormal basis onto the other. Finally, we can state
+\begin{equation}
+\mathcal F^{(n)}
+\simeq
+\operatorname{Sym}\left(\mathfrak h^{\otimes n}\right).
+\end{equation}
+The bosonic Fock space built over the one-particle Hilbert space $\mathfrak h$ is defined as
+\begin{equation}
+\mathcal F_{\mathrm{Sym}}(\mathfrak h)
+\equiv
+\bigoplus_{n=0}^{\infty}
+\operatorname{Sym}\left(\mathfrak h^{\otimes n}\right).
+\end{equation}
+Since $\mathcal F$ admits the corresponding decomposition into the mutually orthogonal sectors $\mathcal F^{(n)}$, the maps $\mathcal U_n$ combine into a unitary isomorphism between the two full spaces $\mathcal F$ and $\mathcal F_{\mathrm{Sym}}(\mathfrak h)$. We therefore identify our Hilbert space $\mathcal F$ with the bosonic Fock space associated with the $2(N-1)$ modes $a_s$ and $b_s$:
+\begin{equation}
+\mathcal F\simeq
+\mathcal F_{\mathrm {Sym}}(\mathfrak h).
+\end{equation}
+
+Note that, in our original formalism, symmetrisation is implicit and follows directly from the bosonic commutation relations
+\begin{equation}
+\comm\big{\hat a_s^{\dagger}}{\hat a_p^{\dagger}}
+=
+\comm\big{\hat b_s^{\dagger}}{\hat b_p^{\dagger}}
+=
+\comm\big{\hat a_s^{\dagger}}{\hat b_p^{\dagger}}
+=0,
+\qquad \forall\,s,p.
+\end{equation}
+Bosonic symmetry means that $\hat a_s^{\dagger}\hat a_{p}^{\dagger}\ket0_{\mathcal F}$ and $\hat a_{p}^{\dagger}\hat a_{s}^{\dagger}\ket0_{\mathcal F}$ represent the same state, i.e. their order in the construction of the Fock states is irrelevant. This is equivalent to saying that swapping two arbitrary quanta -- say a quantum from mode $a_s$ or $b_s$ with one from mode $a_p$ or $b_p$, provided both modes are occupied -- does not change the physical state. It is already implicit in the occupation-number formalism we have adopted, which automatically accounts for bosonic symmetrisation, without assigning individual labels to identical quanta.
+By contrast, when constructing
+$\operatorname{Sym}\left(\mathfrak h^{\otimes n}\right)$,
+bosonic symmetry must be imposed by hand by explicitly symmetrising
+the tensor-product states of $\mathfrak h^{\otimes n}$.

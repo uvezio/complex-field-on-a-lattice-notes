@@ -1,0 +1,2186 @@
+\section{The complex harmonic chain as a discrete complex field}
+
+We now consider a chain of $N$ coupled complex harmonic oscillators, labelled by $j=1,\ldots,N$, with complex coordinates $z_j(t)$. As usual, we need to specify the physical interpretation of $z_j\equiv x_j+iy_j$. For example, $z_j$ could represent the physical displacement of a two-dimensional real harmonic oscillator from its equilibrium position, with $x_j$ and $y_j$ denoting the displacements along the two axes. By considering only one of these two independent components, we recover the real case. Alternatively, oscillator $j$ could be intrinsically complex, in which case its two real components $x_j$ and $y_j$ would simply represent internal degrees of freedom, and the term displacement should be understood in a generalised sense. Although this problem is formally quite similar to the real one, a mechanical interpretation, while feasible, would be of little relevance in this more general setting.
+
+We therefore abstract the problem and interpret the system as a complex field $\phi$ defined on a one-dimensional lattice with spacing $\Delta$ and sites labelled by $j\in\mathbb Z$.
+The field takes values at the lattice sites, with $\phi(x_j,t) \equiv \phi_j(t)$, where $x_j\equiv\Delta j$, and satisfies the periodicity condition $\phi_{j+N}=\phi_j$. Thus, only $N$ complex degrees of freedom are independent, and we can restrict the index to the range $j=1,\ldots,N$. Since this model formally generalises the real case, all those results can be recovered by imposing $\phi_j = \phi_j^* \ \forall j$.
+
+The physical interpretation of $\phi$ and $x_j$ is not relevant in such a formal discussion. Nevertheless, in our model, only $\phi$ is a dynamical degree of freedom, whereas $x_j$ (or, equivalently, $j$) is merely a label, to which we assign the meaning of the spatial position of the $j$-th lattice site through the choice of $\Delta$. Upon quantisation, we show that the field is naturally promoted to an operator, whereas the coordinates (position and time) remain parameters.
+
+Finally, in the continuum limit $\Delta\to 0$, taken with $N\Delta$ fixed (and hence $N\to\infty$), $x_j$ becomes a continuous coordinate $x$, and the discrete field $\phi_j(t)$ is replaced by a continuous field $\phi(x,t)$. The distinction between the field, which describes the dynamical degrees of freedom, and the spatial coordinate, which simply labels them, remains unchanged.\\
+
+The Lagrangian of the complex model is
+\begin{equation}
+L=\sum_{j=1}^N\left[|\dot \phi_j|^2-
+\frac{v^2}{\Delta^2}|\phi_j-\phi_{j+1}|^2\right],
+\qquad \phi_j=\phi_{j+N},
+\end{equation}
+where $v$ depends on the coupling strength, and we impose the periodic boundary condition. The model can be written in terms of two independent real fields, $\phi^{\Re}_j$ and $\phi^{\Im}_j$, by writing $\phi_j\equiv(\phi^{\Re}_j+i\phi^{\Im}_j)/\sqrt2$.
+We again apply the discrete Fourier transform,
+\begin{equation}
+\Phi_s\equiv\tilde \phi_s\equiv\frac1{\sqrt N}\sum_{j=1}^N
+e^{-ik_sx_j}\phi_j,
+\qquad \Phi_s=\Phi_{s+N},
+\qquad s=1,\ldots,N,
+\end{equation}
+and we retain all the definitions and conventions for $s$ and $k_s$ introduced in the real case. The inverse transform is
+\begin{equation}
+\phi_j=\frac1{\sqrt N}\sum_{s=1}^Ne^{ik_sx_j}\Phi_s,
+\quad\text{with}\quad
+\Phi_s\equiv\frac{\xi_s+i\eta_s}{\sqrt2}.
+\end{equation}
+Note that, since $\phi_j$ is complex, the reality condition $\Phi_{\bar s}=\Phi_s^*$ no longer applies. Consequently, all $N$ Fourier modes are independent complex degrees of freedom.
+The modes $N$ and, when $N$ is even, $N/2$, retain the special wave-number properties discussed in the real case: the former has zero wave number (modulo $2\pi/\Delta$), while the latter lies at the edge of the Brillouin zone. However, since the field is now complex, neither mode is constrained to be real, and both are independent, complex degrees of freedom.
+
+In normal coordinates, the Lagrangian is diagonalised:
+\begin{equation}
+L=\sum_{s=1}^N\left[|\dot\Phi_s|^2-\omega_s^2|\Phi_s|^2\right],
+\quad\text{with}\quad
+\omega_s^2\equiv\frac{4v^2}{\Delta^2}\sin^2\left(\frac{k_s\Delta}{2}\right),
+\quad \omega_s=\omega_{\bar s}.
+\end{equation}
+Each $\Phi_s$ now formally behaves as an independent complex harmonic oscillator of frequency $\omega_s$, except for the mode $N$, which has zero frequency. Unlike in the real case, there is no redundancy, and all modes can be treated independently, without having to group modes $(s,\bar s)$. 
+In particular, the mode $N$ behaves as a free degree of freedom. Its special role is therefore no longer related to the reality condition, but rather to its distinct dynamical behaviour.
+
+We define the conjugate momenta associated with the site coordinates as
+\begin{equation}
+  \pi_j \equiv p_{\phi_j}\equiv\frac{\partial L}{\partial\dot{\phi}_j}=\dot{\phi}_j^*,
+  \qquad p_{\phi_j^*}\equiv\frac{\partial L}{\partial\dot{\phi}_j^*}=\dot{\phi}_j = \pi_j^*.
+  \end{equation}
+Similarly, in normal coordinates, we define
+  \begin{equation}
+  \Pi_s \equiv p_{\Phi_s}\equiv\frac{\partial L}{\partial\dot{\Phi}_s}=\dot{\Phi}_s^*,
+  \qquad p_{\Phi_s^*}\equiv\frac{\partial L}{\partial\dot{\Phi}_s^*}=\dot{\Phi}_s = \Pi_s^*.
+\end{equation}
+One can readily show that the two sets of momenta are related by the discrete Fourier transform, with the signs of the exponential factors reversed:
+\begin{equation}
+    \Pi_s=\frac1{\sqrt N}\sum_{j=1}^N
+e^{ik_sx_j}\pi_j,
+\qquad
+\pi_j=\frac1{\sqrt N}\sum_{s=1}^Ne^{-ik_sx_j}\Pi_s.
+\end{equation}
+
+Note that we could have chosen a different range for the index $s$. A possible choice would have been $s=-\left\lfloor \frac{N-1}2 \right\rfloor,\ldots, 0\,, \ldots,+\left\lfloor \frac{N}2 \right\rfloor$. In fact, since $\omega_{\bar s}=\omega_{-s}$ and $e^{ik_{\bar s}x_j}=e^{ik_{-s}x_j}$, with the indices understood modulo $N$, there is a correspondence between modes with $s>\left\lfloor \frac{N}2 \right\rfloor$ and those with $s\le0$. Hence, if we defined $\bar s \equiv -s$, its meaning would be unchanged, and such a choice might have been easier to interpret. In any case, even with the current convention, we can interpret $\bar s$ as $-s$, modulo $N$. We will return to this point when we introduce the lattice momentum operator.
+
+\subsection{Symmetries of the discrete complex field}
+
+As in the real model, we begin by considering unitary transformations. Recall that the existence of a symmetry does not depend on the choice of coordinates, although its expression may change.
+
+\subsubsection{Phase symmetries of the normal modes}
+
+\displayparagraph{Global $U(1)$ symmetry}
+\noindent
+\begin{equation}
+\phi_j\longrightarrow \phi_j' = e^{-i\theta}\phi_j\quad\forall j=1,\ldots,N
+\quad\implies\quad L\longrightarrow L'=L
+\end{equation}
+From the definition of $\Phi_s$, we immediately see that
+\begin{equation}
+\phi_j\longrightarrow e^{-i\theta}\phi_j\quad\forall j=1,\ldots,N\quad\iff\quad
+\Phi_s\longrightarrow e^{-i\theta}\Phi_s\quad\forall s=1,\ldots,N,
+\end{equation}
+thus the global $U(1)$ symmetry is exactly the same in the $\phi_j$ and $\Phi_s$ coordinates. The associated Noether charge is
+\begin{equation}
+Q\equiv\sum_{s=1}^N -i(\Phi_s\Pi_s-\Phi_s^*\Pi_s^*),
+\end{equation}
+which in terms of the site variables reads
+\begin{equation}
+Q=\sum_{j=1}^N -i(\phi_j\pi_j-\phi_j^*\pi_j^*).
+\end{equation}
+
+\displayparagraph{$U(1)^N$ symmetry}
+\noindent
+\begin{equation}
+\Phi_s\longrightarrow\Phi_s'=e^{-i\theta_s}\Phi_s
+\quad\implies\quad L\longrightarrow L'=L
+\end{equation}
+We find $N$ Noether charges, one for each normal mode,
+\begin{equation}
+    Q_s\equiv -i(\Phi_s\Pi_s-\Phi_s^*\Pi_s^*)
+\end{equation}
+The global $U(1)$ symmetry is obtained as the diagonal subgroup of $U(1)^N$, corresponding to the choice $\theta_s=\theta$ for all $s$. The $U(1)^N$ symmetry ensures that each modal charge is conserved, $\dot Q_s=0$, and hence that $\dot Q=\sum_s\dot Q_s=0$. In contrast, the site contributions $q_j\equiv-i(\phi_j\pi_j-\phi_j^*\pi_j^*)$ are not generally conserved individually, although their sum is, since $\sum_j\dot q_j=\dot Q=0$.
+
+In general, the total charge $Q$ need not vanish. Its interpretation depends on the context: if $\xi_j,\eta_j$ represent two spatial directions, it could be the total angular momentum (up to a sign); if they are two internal components, it could be an internal charge.
+In the free model, the conservation of each $Q_s$ is ensured by the decoupling of the normal modes. Interactions that mix the modes can break $U(1)^N$; if they preserve the global $U(1)$ symmetry, however, $Q=\sum_s Q_s$ remains conserved, even if $\dot Q_s\ne0$.
+
+\subsubsection{The $U(2)^M$ symmetry of the degenerate pairs}
+
+Even in the complex case, the frequencies satisfy $\omega_s=\omega_{\bar s}$. Hence, the Lagrangian can be written as
+\begin{equation}
+L=\sum_{s=1}^{\left\lfloor \frac{N-1}2\right\rfloor}
+\left\{\big(|\dot\Phi_s|^2+|\dot\Phi_{\bar s}|^2\big)
+-\omega_s^2\big(|\Phi_s|^2+|\Phi_{\bar s}|^2\big)\right\}
++ |\dot{\Phi}_{N}|^2 + \left[|\dot{\Phi}_{N/2}|^2-\omega_{N/2}^2|\Phi_{N/2}|^2\right]\delta_{N\mathrm{mod}2}.
+\end{equation}
+A transformation that mixes $(\Phi_s,\Phi_{\bar s})$ is a symmetry of $L$, provided that it preserves $|\Phi_s|^2+|\Phi_{\bar s}|^2$. Hence, modes $s$ and $\bar s$ are degenerate, since they are associated with the same frequency $\omega_s=\omega_{\bar s}$. Unlike the real case, $\Phi_s$ and $\Phi_{\bar s}$ are now independent complex degrees of freedom, since no reality condition relates them.
+The symmetry group of the $(\Phi_s,\Phi_{\bar s})$ subspace is therefore $U(2)$, whose diagonal subgroup $U(1)\times U(1)$ corresponds to independent phase rotations of the two modes, as considered above.
+Since there are $M\equiv\left\lfloor \frac{N-1}2\right\rfloor$ independent pairs of degenerate modes, these pairs contribute a symmetry group $U(2)^M$. 
+
+For each degenerate pair $(s,\bar s)$, we introduce the doublets
+\begin{equation}
+\boldsymbol{\Phi}_s\equiv
+\begin{pmatrix}
+\Phi_s\\
+\Phi_{\bar s}
+\end{pmatrix},
+\qquad
+\boldsymbol{\Pi}_s\equiv
+\begin{pmatrix}
+\Pi_s\\
+\Pi_{\bar s}
+\end{pmatrix}.
+\end{equation}
+The $U(2)$ symmetry acts on these doublets as
+\begin{equation}
+    \boldsymbol{\Phi}_s\longrightarrow U_s\boldsymbol{\Phi}_s,
+    \quad
+    \boldsymbol{\Pi}_s\longrightarrow U_s^*\boldsymbol{\Pi}_s,
+    \quad\text{with}\quad
+    U_s\in U(2).
+\end{equation}
+Since $U(2)$ has four generators, each degenerate pair gives rise to four Noether charges
+\begin{equation}
+Q_{s}^{(a)}
+\equiv-i \left(\boldsymbol{\Pi}_s^{\,T}\frac{\sigma_a}2\boldsymbol{\Phi}_s
+-\boldsymbol{\Phi}_s^{*T} \frac{\sigma_a}2\boldsymbol{\Pi}_s^*\right),
+\qquad a=0,1,2,3,
+\end{equation}
+where $\sigma_a$ for $a=1,2,3$ are the Pauli matrices and we choose $\sigma_0\equiv\mathbbm 1_2$.
+All four charges $Q_s^{(a)}$ are conserved, i.e. $\dot Q_s^{(a)}=0$, for each $s=1,\ldots,\left\lfloor \frac{N-1}2\right\rfloor$ independently.
+
+The charge associated with $\sigma_0$ generates a common phase rotation of the two modes, while that associated with $\sigma_3$ generates opposite phase rotations. Thus, the $U(1)\times U(1)$ symmetry considered previously corresponds to the subgroup of diagonal $U(2)$ transformations, generated by $\sigma_0/2$ and $\sigma_3/2$, namely $U_s\equiv\operatorname{diag}(e^{-i\theta_{1,s}},e^{-i\theta_{2,s}})$.  The remaining two charges, associated with $\sigma_1$ and $\sigma_2$, generate transformations that mix the modes, completing the full $U(2)$ symmetry.
+
+In particular, the two independent $U(1)$ charges associated with the modes $s$ and $\bar s$ can be recovered from the $U(2)$ charges as
+\begin{equation}
+Q_s=Q_s^{(0)}+Q_s^{(3)},
+\qquad
+Q_{\bar s}=Q_s^{(0)}-Q_s^{(3)}.
+\end{equation}
+Indeed, $(\sigma_0\pm\sigma_3)/2$ generate independent phase rotations of the two modes.
+
+Note that the transformation mapping $s\longrightarrow\bar s$ is implemented by $\sigma_1$, via $\boldsymbol{\Phi}_{\bar s}=\sigma_1\boldsymbol{\Phi}_s$ and $\boldsymbol{\Pi}_{\bar s}=\sigma_1\boldsymbol{\Pi}_s$. Thus, to find $Q_{\bar s}^{(a)}$, we have to substitute $\sigma_a\longrightarrow\sigma_1\sigma_a\sigma_1$ into the expression for $Q_s^{(a)}$. We readily find that $\sigma_1\sigma_a\sigma_1=\sigma_a$ for $a=0,1$, whereas $\sigma_1\sigma_a\sigma_1=-\sigma_a$ for $a=2,3$. Hence, we obtain
+\begin{equation}
+    Q_{\bar s}^{(0,1)}=Q_s^{(0,1)},
+    \qquad
+    Q_{\bar s}^{(2,3)}=-Q_s^{(2,3)}.
+\end{equation}
+These relations do not represent additional independent charges, but simply express the same pair charges using the opposite ordering of the doublet. They hold for $\bar s=\left\lceil \frac{N+1}2\right\rceil,\ldots,N-1$. As in the real model, a more appropriate notation would therefore be $Q_{(s,\bar s)}^{(a)}\equiv Q_s^{(a)}$, emphasising that each charge is associated with the pair $(s,\bar s)$, rather than with either mode separately.
+This result leads immediately to
+\begin{equation}
+    Q_s+Q_{\bar s} =2Q_s^{(0)}.
+\end{equation}
+This combination vanishes in the real case as a consequence of the reality condition, which relates the two modes through $\Phi_{\bar s}=\Phi_s^*$. The two modes are therefore not independent complex degrees of freedom, and the full $U(2)$ transformations considered here do not preserve the reality condition.
+
+The three $SU(2)$ charges satisfy the $\mathfrak{su}(2)$ algebra, as expressed by their Poisson brackets in the classical theory and by their commutators after quantisation:
+\begin{equation}
+\poissonbracket\big{Q_s^{(a)}}{Q_s^{(b)}}
+={\epsilon^{ab}}_c\,Q_s^{(c)}
+\quad\longrightarrow\quad
+\comm\big{\hat Q_s^{(a)}}{\hat Q_s^{(b)}}
+=i{\epsilon^{ab}}_c\,\hat Q_s^{(c)},
+\qquad a,b=1,2,3.
+\end{equation}
+
+\subsubsection{Global subgroups of $U(2)^M$}
+
+So far, each degenerate pair has been allowed to undergo an independent $U(2)$ transformation. We now consider the diagonal (global) $U(2)$ subgroup of $U(2)^M$, and then its diagonal $U(1)\times U(1)$ subgroup and the common-phase $U(1)$ subgroup.
+
+\displayparagraph{Global $U(2)$ symmetry}
+
+\noindent We impose $U_s \equiv U$ for all $s=1,\ldots,\left\lfloor \frac{N-1}{2}\right\rfloor$. Such a transformation is represented by a block-diagonal matrix with identical $U(2)$ blocks.
+The four Noether charges associated with this global symmetry are
+\begin{equation}
+    Q_{U(2)}^{(a)} \equiv \sum_{s=1}^{\left\lfloor \frac{N-1}2 \right\rfloor}Q_{s}^{(a)},
+    \qquad a=0,1,2,3.
+\end{equation}
+
+\displayparagraph{Global $U(1)\times U(1)$ symmetry}
+
+\noindent An interesting subgroup of this global $U(2)$ symmetry is its diagonal subgroup $U(1)\times U(1)$, obtained by requiring the common matrix $U$ to be diagonal, namely $U \equiv \operatorname{diag}(e^{-i\theta_1},e^{-i\theta_2})$. Equivalently, within the original $U(1)^N$ symmetry, this amounts to choosing $\theta_s\equiv\theta_1$ for all $s=1,\ldots,\left\lfloor \frac{N-1}2 \right\rfloor$ and $\theta_s\equiv\theta_2$ for all $s=\left\lceil \frac{N+1}2 \right\rceil,\ldots,N-1$.
+Since the same matrix acts on every doublet, the two independent phase rotations are shared by all pairs of modes.
+The two corresponding Noether charges are
+\begin{equation}
+\begin{aligned}
+Q_{U(2)}^+&\equiv Q_{U(2)}^{(0)}+Q_{U(2)}^{(3)}=\sum_{s=1}^{\left\lfloor \frac{N-1}2 \right\rfloor}Q_s,\\
+Q_{U(2)}^-&\equiv
+Q_{U(2)}^{(0)}-Q_{U(2)}^{(3)}=\sum_{s=1}^{\left\lfloor \frac{N-1}2 \right\rfloor}Q_{\bar s}=\sum_{s=\left\lceil \frac{N+1}2 \right\rceil}^{N-1}Q_{s}.
+\end{aligned}
+\end{equation}
+
+\displayparagraph{Global $U(1)$ symmetry}
+
+\noindent Taking $\theta_1\equiv\theta_2\equiv\theta_{U(2)}$ further reduces this symmetry to a global $U(1)$ acting with the same phase on all degenerate modes.
+The associated Noether charge is then obtained by summing over all degenerate modes:
+\begin{equation}
+\begin{split}
+Q_{U(2)}\equiv Q_{U(2)}^++Q_{U(2)}^-=
+2\,Q_{U(2)}^{(0)}
+=2\sum_{s=1}^{\left\lfloor \frac{N-1}2 \right\rfloor} Q_s^{(0)}=\sum_{\substack{s=1\\s\ne N/2}}^{N-1} Q_s.
+\end{split}
+\end{equation}
+
+\subsubsection{Non-degenerate modes and the full $U(2)^M\times U(1)^{N-2M}$ symmetry}
+
+The above discussion concerns the $M\equiv\left\lfloor \frac{N-1}2 \right\rfloor$ pairs of degenerate modes. We now consider the remaining modes, which are not degenerate with any other mode.
+
+\displayparagraph{$U(1)^{N-2M}$ and global $U(1)$ symmetry of the non-degenerate modes}
+
+\noindent In both the real and complex cases, modes $N$ and $N/2$ (if $N$ is even) are not degenerate with any other modes.
+In the real case, they do not have an associated phase $U(1)$ symmetry, whereas in the complex case each retains its own $U(1)$ symmetry. Hence, they contribute a symmetry group  $U(1)^{N-2M}$, whose Noether charges are precisely $Q_N$ and $Q_{N/2}\delta_{N\mathrm{mod}2}$.
+The diagonal subgroup is then $U(1)$, obtained by assigning the same phase $\theta_{U(1)}\equiv\theta_N$ to all non-degenerate modes (for even $N$, this amounts to setting also $\theta_{N/2}\equiv\theta_{U(1)}$).
+The associated Noether charge is 
+\begin{equation}
+    Q_{U(1)}\equiv Q_N+Q_{N/2}\delta_{N\mathrm{mod}2}.
+\end{equation}
+
+\displayparagraph{The total $U(2)^M\times U(1)^{N-2M}$ symmetry}
+
+\noindent The full symmetry group associated with unitary transformations is therefore $U(2)^M\times U(1)^{N-2M}$.
+All the symmetries discussed above are subgroups of this group. In particular, the global $U(1)$ symmetry introduced at the beginning is recovered by choosing $U=e^{-i\theta}\mathbbm 1_2$ for every degenerate pair and assigning the same phase $e^{-i\theta}$ to all non-degenerate modes. This choice corresponds to $\theta_{U(2)}\equiv\theta_{U(1)}\equiv\theta$.
+As expected, the associated Noether charge is
+\begin{equation}
+Q=Q_{U(2)}+Q_{U(1)}=\sum_{\substack{s=1\\s\ne N/2}}^{N-1} Q_s+(Q_N+Q_{N/2}\delta_{N\mathrm{mod}2})=
+    \sum_{s=1}^{N} Q_s
+\end{equation}
+
+\displayparagraph{Hierarchy of symmetries and interactions}
+
+\noindent We have the following hierarchy:
+\begin{equation}
+U(1)_{\mathrm{global}}
+\subseteq
+U(1)^N
+\subseteq
+U(2)^M\times U(1)^{N-2M},
+\quad\text{where } M \equiv
+{\left\lfloor \frac{N-1}2 \right\rfloor}.
+\end{equation}
+In particular, restricting to the degenerate-pair sector, we have the following hierarchy:
+\begin{equation}
+U(1)_{\mathrm{global}}
+\subseteq
+[U(1)\times U(1)]_{\mathrm{global}}
+\subseteq
+U(2)_{\mathrm{global}}
+\subseteq
+U(2)^M.
+\end{equation}
+
+In the free harmonic model considered here, the enlarged symmetry group $U(2)^M\times U(1)^{N-2M}$ ensures the conservation of the corresponding Noether charges, including those associated with the individual modes. More general interaction terms can break this enlarged symmetry while preserving the global $U(1)$. In particular, interactions that mix the normal modes may break the conservation of the individual charges $Q_s$, while the total charge $Q=\sum_s Q_s$ remains conserved as long as the common phase transformation given by $\phi_j\longrightarrow e^{-i\theta}\phi_j$ is preserved.
+
+\subsubsection{Other symmetries: coordinate translations and field shifts}
+
+The symmetries discussed so far are not the only possible ones: they are simply those that become manifest in the normal-mode decomposition. 
+
+For example, $L$ is invariant under time translations, while the mode $N$ has a continuous shift symmetry, since it enters the Lagrangian only through its time derivative. This makes $\Phi_N$ a cyclic coordinate, so its conjugate momentum $\Pi_N\equiv\dot\Phi_N^*$ is conserved, thereby implying that $\sum_j\pi_j$ is conserved. One might also investigate possible boost symmetries associated with the centre-of-mass degree of freedom.
+
+Let's focus on translations for a moment. Since the lattice is discrete, translations of the $x_j$ coordinates are discrete transformations. Since the field is periodic with period $N$, translations by one lattice spacing act on the field configurations as elements of the cyclic group $\mathbb Z_N$. This is a discrete symmetry.
+
+A different kind of symmetry is provided by uniform translations of the field values (shifts). In fact, the Lagrangian is invariant under the continuous transformations $\phi_j\longrightarrow\phi_j+\delta$, since it depends only on time derivatives and differences $\phi_j-\phi_{j+1}$. The associated conserved quantity is precisely the total conjugate momentum $\pi\equiv\sum_j\pi_j$ identified above.
+
+Moving to normal coordinates, this transformation affects only the mode $N$. Indeed, from the definition of the discrete Fourier transform, a uniform shift $\phi_j\longrightarrow\phi_j+\delta$ adds a term proportional to $\sum_j e^{-ik_sx_j}$ to each mode. By the orthogonality of the Fourier modes, this sum vanishes for $s\neq N$, while for $s=N$ it equals $N$. Thus, a uniform shift of the site variables corresponds to $\Phi_N\longrightarrow\Phi_N+\sqrt N\,\delta$, whereas all other modes remain unchanged. This is consistent with the fact that the Lagrangian depends on $\Phi_N$ only through its time derivative, and it explains why the conserved charge associated with this shift symmetry is precisely the total conjugate momentum $\pi$.
+
+For example, if $\phi_j^{\Re}$ and $\phi_j^{\Im}$ describe the displacement of the $j$-th point-like oscillator in a two-dimensional real space, then the conserved quantity associated with these translations is the total momentum vector, encoded in the complex quantity $\pi$.
+
+\subsection{Classical field dynamics}
+
+In classical mechanics, the equations of motion are obtained by using the Euler-Lagrange equations in the Lagrangian formalism. This procedure applies in both the $\phi_j$ and $\Phi_s$ coordinates. Given a solution in one set of coordinates, the corresponding relation in the transformed coordinates can be found by direct substitution. 
+For pedagogical purposes, however, we first apply the Euler-Lagrange equations to the real and independent components of the transformed field, $\Phi_s=(\xi_s+i\eta_s)/\sqrt2$, so that the standard assumptions of the classical variational principle are explicitly satisfied. We obtain
+\begin{equation}
+\begin{aligned}
+\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot\xi_s}
+=\frac{\partial L}{\partial\xi_s}
+\quad&\iff\quad
+\ddot\xi_s=-\omega_s^2\xi_s\\
+\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot\eta_s}
+=\frac{\partial L}{\partial\eta_s}
+\quad&\iff\quad
+\ddot\eta_s=-\omega_s^2\eta_s
+\end{aligned}
+\qquad \forall s=1,\ldots,N.
+\end{equation}
+This gives $2N$ decoupled real differential equations, from which we can reconstruct
+\begin{equation}
+\ddot\Phi_s=\frac{\ddot\xi_s+i\ddot\eta_s}{\sqrt2}
+=-\omega_s^2\frac{\xi_s+i\eta_s}{\sqrt2}
+=-\omega_s^2\Phi_s,
+\qquad
+\ddot\Phi_s^*=\cdots=-\omega_s^2\Phi_s^*.
+\end{equation}
+The same equations for $\Phi_s$ and $\Phi_s^*$ can also be derived by applying the Euler-Lagrange equations directly to these complex variables, treating them as formally independent when taking the derivatives (although they are dependent in a complex sense, since they are complex conjugates). This procedure is equivalent to varying the real components $\xi_s$ and $\eta_s$, since the two sets of variables are related by the change of coordinates
+\begin{equation}
+\xi_s = \frac{\Phi_s+\Phi_s^*}{\sqrt2},
+\qquad
+\eta_s = \frac{\Phi_s-\Phi_s^*}{i\sqrt2}.
+\end{equation}
+We find
+\begin{equation}
+\begin{aligned}
+    \frac{\dd \Pi_s}{\dd t} = \frac{\partial L}{\partial \Phi_s}
+    \quad&\iff\quad 
+    \ddot\Phi_s^*=-\omega_s^2\Phi_s^*\\
+    \frac{\dd \Pi_s^*}{\dd t} = \frac{\partial L}{\partial \Phi_s^*}
+    \quad&\iff\quad 
+    \ddot\Phi_s=-\omega_s^2\Phi_s
+\end{aligned}
+\qquad \forall s=1,\ldots,N.
+\end{equation}
+Since the equations for $\Phi_s$ and $\Phi_s^*$ are related by complex conjugation, they are not independent. Hence, these $2N$ complex equations describe only $N$ complex degrees of freedom, rather than $2N$. Equivalently, they describe $2N$ real degrees of freedom.
+Note that this latter procedure, in which we applied Euler-Lagrange equations directly to $\Phi_s$ and $\Phi_s^*$, is allowed because they are obtainable from the real independent coordinates $\xi_s$ and $\eta_s$ via an invertible change of variables. In this sense, $\Phi_s$ and $\Phi_s^*$ can simply be regarded as a convenient pair of new variables encoding the same two real coordinates. In fact, one can show that if the Euler-Lagrange equations are satisfied in a given set of coordinates, they are also satisfied in any other set of regularly and invertibly related coordinates. The factors of $i$ are simply part of this change of variables: they allow us to encode two real coordinates in a complex notation without introducing any additional degrees of freedom. Thus, the complex nature of the new variables is not essential to the variational procedure, and $i$ plays merely the role of a fixed numerical factor in the change of coordinates.
+
+Hence, the classical dynamics is described by
+\begin{equation}
+\ddot\Phi_s=-\omega_s^2\Phi_s
+\qquad\forall s=1,\ldots,N.
+\end{equation}
+For $s\ne N$, each $\Phi_s$ behaves as an independent complex harmonic oscillator, whose general solution is
+\begin{equation}
+\Phi_s(t)=A_se^{-i\omega_st}+B_s^*e^{+i\omega_st},
+\qquad A_s,B_s^*\in\mathbb C.
+\end{equation}
+The mode $N$, instead, has zero frequency and behaves as a free degree of freedom, with solution
+\begin{equation}
+\Phi_N(t)=C_N+D_Nt,
+\qquad C_N,D_N\in\mathbb C.
+\end{equation}
+Substituting these solutions into the inverse Fourier transform for $\phi_j$, we obtain the general solution of the model:
+\begin{equation}
+\phi_j(t)=\frac1{\sqrt N}\sum_{s=1}^Ne^{ik_sx_j}\Phi_s(t)
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\left\{A_se^{-i(\omega_st-k_sx_j)}
++B_s^*e^{+i(\omega_st+k_sx_j)}\right\}
++\frac1{\sqrt N}\big(C_N+D_Nt\big).
+\end{equation}
+For $s\ne N$, each contribution
+\begin{equation}
+\phi_j^{(s)}(t)\equiv e^{ik_sx_j}\Phi_s(t)
+\end{equation}
+is therefore a superposition of a complex right-moving plane wave and a complex left-moving one.
+
+The choice of denoting the coefficient of the second term in $\Phi_s(t)$ by $B_s^*$, rather than $B_s$, is meant to highlight the different time dependence from that of the first term, whose coefficient is $A_s$. This notation will prove convenient when we quantise the field. One could also absorb the temporal dependence into the coefficients by writing
+\begin{equation}
+\begin{aligned}
+A_s(t)\equiv A_se^{-i\omega_st},&\qquad
+A_s^*(t)\equiv A_s^*e^{+i\omega_st},\\
+B_s(t)\equiv B_se^{-i\omega_st},&\qquad
+B_s^*(t)\equiv B_s^*e^{+i\omega_st},
+\end{aligned}
+\end{equation}
+so that the normal coordinates become
+\begin{equation}
+\Phi_s(t) = A_s(t) + B_s^*(t),
+    \qquad
+    \Phi_s^*(t) = B_s(t) + A_s^*(t).
+\end{equation}
+
+The normal momenta can be found as
+\begin{equation}
+    \Pi_s(t)=\dot\Phi_s^*(t).
+\end{equation}
+Hence, for $s\ne N$, the normal momentum is also oscillatory, with solution
+\begin{equation}
+    \Pi_s(t)=-i\omega_s\left( B_s(t) - A_s^*(t)\right)
+=-i\omega_s\left(
+B_s e^{-i\omega_st}
+-A_s^* e^{i\omega_st}
+\right).
+\end{equation}
+Instead, the normal momentum associated with the mode $N$ yields
+\begin{equation}
+    \Pi_N(t)=\dot\Phi_N^*(t)=D_N^*
+    \quad\implies\quad
+    \Pi_N\text{ is constant}.
+\end{equation}
+The site momenta can then be obtained through the inverse Fourier transform:
+\begin{equation}
+    \pi_j(t)=\frac1{\sqrt N}\sum_{s=1}^{N}
+e^{-ik_sx_j}\Pi_s(t) = 
+\frac1{\sqrt N}\sum_{s=1}^{N-1}-i\omega_s
+\left\{B_se^{-i(\omega_st+k_sx_j)}- A_s^*e^{i(\omega_st-k_sx_j)}\right\}+\frac{D_N^*}{\sqrt N},
+\end{equation}
+
+\subsection{Canonical quantisation}
+
+The goal is now to quantise our model. We shall consider two complementary approaches, which we call \textit{top-down} and \textit{bottom-up}, reflecting their different starting points and perspectives.
+
+We begin with the top-down approach, in which we start from the classical, time-dependent equations of motion and promote the field $\phi_j$ and its conjugate momentum to operators, while replacing Poisson brackets with commutators. Since the classical dynamics has already been determined through the Euler-Lagrange equations, we can formally carry its time dependence over to the operator-valued field. This naturally leads us to work in the Heisenberg picture. Such an approach provides a first, manageable operator-valued description of the field, but leaves some questions open.
+
+We shall then turn to the bottom-up approach, starting from the classical Hamiltonian and promoting the canonical variables to operators in the Schrödinger picture, while imposing the appropriate canonical commutation relations. The quantum dynamics is then derived from the Hamiltonian through the Heisenberg equations of motion, thereby transferring the time dependence from the quantum states to the operators.
+This more systematic construction will allow us to clarify the meaning of the operators introduced in the top-down approach and to construct the corresponding Fock space.
+Unlike in the top-down approach, the dynamics is therefore constructed directly at the quantum level, rather than being inherited from the classical equations of motion.
+
+Although we begin with the top-down approach, our main focus will be on the bottom-up construction. Nevertheless, the same results can also be obtained through the top-down approach.
+
+Before discussing the two approaches in detail, let us recall the classical Hamiltonian and the associated canonical Poisson brackets, which provide the starting point for both procedures.
+In the site coordinates,
+\begin{equation}
+H=\sum_{j=1}^N\left[|\pi_j|^2+
+\frac{v^2}{\Delta^2}|\phi_j-\phi_{j+1}|^2\right].
+\end{equation}
+In the normal coordinates,
+\begin{equation}
+H=\sum_{s=1}^N \Big[|\Pi_s|^2+\omega_s^2|\Phi_s|^2\Big].
+\end{equation}
+The non-vanishing canonical Poisson brackets are
+\begin{equation}
+\begin{aligned}
+    \poissonbracket\big{\phi_j}{\pi_k} = \delta_{jk},
+    &\qquad\poissonbracket\big{\phi_j^*}{\pi_k^*} = \delta_{jk},\\
+    \poissonbracket\big{\Phi_s}{\Pi_t} = \delta_{st},
+&\qquad
+\poissonbracket\big{\Phi_s^*}{\Pi_t^*} = \delta_{st}.
+\end{aligned}
+\end{equation}
+All other canonical Poisson brackets vanish.
+
+\subsubsection{A top-down approach: naive quantisation of the classical equations of motion}
+
+We promote the field and its conjugate momentum to operators, imposing the canonical commutation relations:
+\begin{equation}
+    \phi_j\longrightarrow\hat\phi_j,
+\quad
+\pi_j\longrightarrow\hat\pi_j, \qquad\text{s.t.}\qquad \poissonbracket\big{\phi_j}{\pi_k} = \delta_{jk} \longrightarrow \comm\big{\hat\phi_j}{\hat \pi_k} = i\delta_{jk},
+\end{equation}
+together with the analogous relations for the complex-conjugate variables.
+This is equivalent to also promoting the normal coordinates and their conjugate momenta to operators obeying the same commutation relations, since the Fourier transformation is canonical:
+\begin{equation}
+    \Phi_s\longrightarrow\hat\Phi_s,
+\quad
+\Pi_s\longrightarrow\hat\Pi_s, \qquad\text{s.t.}\qquad \poissonbracket\big{\Phi_s}{\Pi_s} = \delta_{st} \longrightarrow \comm\big{\hat\Phi_s}{\hat \Pi_t} = i\delta_{st},
+\end{equation}
+and similarly for their complex conjugates. Since the normal coordinates and their conjugate momenta are now operators, we also formally promote the integration constants appearing in their classical solutions:
+\begin{equation}
+A_s\longrightarrow\hat A_s,
+\qquad
+B_s\longrightarrow\hat B_s,
+\qquad
+C_N\longrightarrow\hat C_N,
+\qquad
+D_N\longrightarrow\hat D_N.
+\end{equation}
+\begin{equation}
+A_s^*\longrightarrow\hat A_s^\dagger,
+\qquad
+B_s^*\longrightarrow\hat B_s^\dagger,
+\qquad
+C_N^*\longrightarrow\hat C_N^\dagger,
+\qquad
+D_N^*\longrightarrow\hat D_N^\dagger.
+\end{equation}
+As usual, complex conjugation of a classical quantity corresponds to Hermitian conjugation of its operator counterpart. 
+We can therefore represent the field by its Fourier expansion
+\begin{equation}
+\hat \phi_j(t)=\frac1{\sqrt N}\sum_{s=1}^{N}
+e^{ik_sx_j}\hat\Phi_s(t) = 
+\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\left\{\hat A_se^{-i(\omega_st-k_sx_j)}+\hat B_s^{\dagger}e^{i(\omega_st+k_sx_j)}\right\}+\frac{\hat \Phi_N(t)}{\sqrt N},
+\end{equation}
+where for $s\ne N$ we have used the promoted classical solution
+\begin{equation}
+\hat\Phi_s(t)=\hat A_s(t)+\hat B_s^{\dagger}(t)
+=\hat A_se^{-i\omega_st}+\hat B_s^{\dagger}e^{i\omega_st}.
+\end{equation}
+The conjugate momentum operator is similarly given by
+\begin{equation}
+    \hat \pi_j(t)=\frac1{\sqrt N}\sum_{s=1}^{N}
+e^{-ik_sx_j}\hat\Pi_s(t) = 
+\frac1{\sqrt N}\sum_{s=1}^{N-1}-i\omega_s
+\left\{\hat B_se^{-i(\omega_st+k_sx_j)}-\hat A_s^{\dagger}e^{i(\omega_st-k_sx_j)}\right\}+\frac{\hat \Pi_N}{\sqrt N},
+\end{equation}
+where
+\begin{equation}
+    \hat\pi_j(t)=\frac{\dd\hat\phi_j^\dagger(t)}{\dd t}\qquad\text{and}\qquad
+    \hat\Pi_s(t)=\frac{\dd\hat\Phi_s^\dagger(t)}{\dd t},
+\end{equation}
+and for $s\ne N$ we have found
+\begin{equation}
+\hat\Pi_s(t)=-i\omega_s\left(\hat B_s(t) - \hat A_s^\dagger(t)\right)
+=-i\omega_s\left(
+\hat B_s e^{-i\omega_st}
+-\hat A_s^\dagger e^{i\omega_st}
+\right).
+\end{equation}
+At this stage, $\hat A_s$ and $\hat B_s$ (and their adjoints) do not yet have a clear physical interpretation. We postpone this question to the bottom-up approach, where their meaning will become clear. Nevertheless, they already provide a hint of what the quantised theory should look like.
+
+Let's now write the expression for both $\phi_j$ and $\pi_j$ in a slightly different form. The Fourier expansion contains a sum of plane waves. We classify as right-moving those whose exponents involve $\omega_st-k_sx_j$, and as left-moving those involving $\omega_st+k_sx_j$. 
+This distinction is, however, purely nominal. In fact, since the field is sampled on a periodic lattice, spatial aliasing occurs: different wave numbers can describe the same spatial profile on the lattice. In particular, for $s>N/2$, we have $k_s=2\pi/\Delta-k_{\bar s}$, so that
+$e^{ik_sx_j}=e^{-ik_{\bar s}x_j}$.
+Hence, for $s>N/2$, the spatial profile of a wave with wave number $k_s$ is indistinguishable from that of a wave with wave number $-k_{\bar s}$, with $\bar s < N/2$. The apparent direction of propagation is therefore reversed: a plane wave classified as right-moving may actually propagate to the left, while one classified as left-moving may actually propagate to the right.
+
+We want to rewrite the left-moving wave terms as right-moving ones, and the reason for doing this will also become clear shortly. To make the procedure more transparent, we first perform it on the classical expressions. For the field, consider only the contribution
+\begin{equation}
+\phi_j^B(t)\equiv\frac1{\sqrt N}\sum_{s=1}^{N-1}
+B_s^*e^{i(\omega_st+k_sx_j)}
+,
+\end{equation}
+where we perform the change of index $s=\bar r$. From $\omega_s=\omega_{\bar r}=\omega_r$ and $k_s=k_{\bar r}=2\pi/\Delta-k_r$, and recalling that $x_j=\Delta j$, we find
+\begin{equation}
+e^{i(\omega_st+k_sx_j)}=e^{i(\omega_rt-k_rx_j)}.
+\end{equation}
+Moreover, since the mapping $\bar r\longrightarrow r$ simply permutes the indices $1,\ldots,N-1$, we obtain
+\begin{equation}
+\phi_j^B(t)=
+\frac1{\sqrt N}\sum_{r=1}^{N-1} B_{\bar r}^*e^{i(\omega_rt-k_rx_j)}
+= \frac1{\sqrt N}\sum_{s=1}^{N-1} B_{\bar s}^*e^{i(\omega_st-k_sx_j)},
+\end{equation}
+where we have renamed the dummy index $r$ as $s$. Adding the unchanged terms, the field expansion yields
+\begin{equation}
+    \phi_j(t) =\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\left\{A_se^{-i(\omega_st-k_sx_j)}
++B_{\bar s}^*e^{i(\omega_st-k_sx_j)}\right\}
++\frac{\Phi_N(t)}{\sqrt N}.
+\end{equation}
+Applying the same procedure to the first contribution in the momentum expansion, we find
+\begin{equation}
+    \pi_j(t)= 
+\frac1{\sqrt N}\sum_{s=1}^{N-1}-i\omega_s
+\left\{B_{\bar s}e^{-i(\omega_st-k_sx_j)}-A_s^*e^{i(\omega_st-k_sx_j)}\right\}+\frac{\Pi_N}{\sqrt N}.
+\end{equation}
+To summarise, expressing both $\phi_j$ and $\pi_j$ as sums of nominally right-moving waves amounts to replacing $B_s^*$ with $B_{\bar s}^*$ in the field expansion, and equivalently $B_s$ with $B_{\bar s}$ in the momentum expansion.
+The same reindexing can be applied directly to the operator-valued expansions of the field and conjugate momentum:
+\begin{equation}
+\hat \phi_j(t)=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\left\{\hat A_se^{-i(\omega_st-k_sx_j)}
++\hat B_{\bar s}^{\dagger}e^{i(\omega_st-k_sx_j)}\right\}
++\frac{\hat\Phi_N(t)}{\sqrt N},
+\end{equation}
+\begin{equation}
+    \hat \pi_j(t)= 
+\frac1{\sqrt N}\sum_{s=1}^{N-1}-i\omega_s
+\left\{\hat B_{\bar s}e^{-i(\omega_st-k_sx_j)}-\hat A_s^{\dagger}e^{i(\omega_st-k_sx_j)}\right\}+\frac{\hat \Pi_N}{\sqrt N}.
+\end{equation}
+
+The mode $N$ requires a separate treatment, since it has zero frequency ($\omega_N=0$) and therefore does not behave as a harmonic oscillator, as is governed by the classical Hamiltonian $H_N=|\Pi_N|^2$. 
+At the beginning, we formally promoted $C_N$ and $D_N$ (and their complex conjugates) to operators, so that the corresponding field and momentum operators are
+\begin{equation}
+\hat\Phi_N(t)=\hat C_N+\hat D_Nt,
+\qquad
+\hat\Pi_N(t)=\hat D_N^\dagger.
+\end{equation}
+The canonical commutation relations imply
+\begin{equation}
+\comm\big{\hat C_N}{\hat D_N^\dagger}=i,
+\qquad
+\comm\big{\hat C_N^\dagger}{\hat D_N}=i,
+\end{equation}
+with all other commutators among these operators vanishing.\\
+
+We are thus left with three questions. What is the physical meaning of the operators $\hat A_s$ and $\hat B_s$? What are their commutation relations? And why is it useful to express the field and its conjugate momentum as sums of \emph{nominally} right-moving plane waves? We will address these questions in the bottom-up approach.
+
+Notice that in the top-down approach, we are almost forced to work in the Heisenberg picture, since the classical quantities we promoted to operators were already time-dependent. This is because we implemented the dynamics, i.e. time evolution, at the classical level through Newton's law (or, equivalently, the Euler-Lagrange equations). The bottom-up approach, instead, starts from the (diagonalised) Hamiltonian and constructs the dynamics directly at the quantum level. Here, time evolution is not specified from the beginning, but follows from the quantum Hamiltonian. We start in the Schrödinger picture and then transfer the time dependence from the states to the operators, adopting the Heisenberg picture.
+
+\subsubsection{A bottom-up approach: canonical quantisation of the normal modes}
+
+In normal coordinates, the Hamiltonian operator is
+\begin{equation}
+\hat H\equiv\sum_{s=1}^N\hat H_s,\qquad \hat H_s = \hat\Pi_s^\dagger \hat\Pi_s+\omega_s^2\hat\Phi_s^\dagger\hat\Phi_s,
+\end{equation}
+where $\hat H_s$ is the $s$-sector Hamiltonian operator, associated with the normal coordinate $\Phi_s$. We now impose the canonical commutation relations
+\begin{equation}
+\comm\big{\hat\Phi_s}{\hat\Pi_t}=i\delta_{st},
+\qquad
+\comm\big{\hat\Phi_s^\dagger}{\hat\Pi_t^\dagger}=i\delta_{st},
+\end{equation}
+with all other canonical commutators vanishing.
+
+We have quantised each mode $s=1,\ldots,N-1$ as an independent complex harmonic oscillator, with frequency $\omega_s$. The mode $N$ is instead a free complex degree of freedom, since $\omega_N=0$, governed by the Hamiltonian $\hat H_N=\hat\Pi_N^\dagger\hat\Pi_N$. It describes a spatially uniform shift of the field values, corresponding to a uniform translation of the chain along the displacement direction(s) in the original mechanical model, whether real or complex.
+
+\displayparagraph{Noether charge operators and symmetric ordering}
+
+\noindent As a consequence of the $U(1)^N$ symmetry (which can be broken by interactions), we have a Noether charge operator for each normal mode, namely
+\begin{equation}
+\hat Q_s\equiv i\left(\hat\Phi_s^{\dagger}\hat \Pi_s^{\dagger}-\hat\Phi_s\hat \Pi_s\right).
+\end{equation}
+Therefore, the total charge operator associated with the global $U(1)$ symmetry of the full system is
+\begin{equation}
+    \hat Q \equiv \sum_{s=1}^N\hat Q_s=\sum_{s=1}^N i\left(\hat\Phi_s^{\dagger}\hat \Pi_s^{\dagger}-\hat\Phi_s\hat \Pi_s\right).
+\end{equation}
+It follows that
+\begin{equation}
+    \comm\big{\hat H}{\hat Q}=\comm\big{\hat H}{\hat Q_s}=\comm\big{\hat H_r}{\hat Q_s}=0\quad\forall\, r,s.
+\end{equation}
+
+In general, when promoting products of canonically conjugate classical variables to operators, an ordering prescription must be specified. For the charge operator $\hat Q_s$, we retain the ordering directly inherited from its classical expression,
+\begin{equation}
+    \hat Q_s=-i\left(\hat\Phi_s\hat\Pi_s-\hat\Phi_s^\dagger\hat\Pi_s^\dagger
+\right).
+\end{equation}
+This may seem to differ from symmetric ordering, but in fact the two prescriptions give exactly the same operator. To see why, let us write the symmetrically ordered expression explicitly:
+\begin{equation}
+    \hat Q_s^{\mathrm{sym}}
+\equiv-\frac{i}{2}\left[
+\hat\Phi_s\hat\Pi_s+\hat\Pi_s\hat\Phi_s
+-\hat\Phi_s^\dagger\hat\Pi_s^\dagger
+-\hat\Pi_s^\dagger\hat\Phi_s^\dagger
+\right].
+\end{equation}
+The canonical commutation relations imply
+\begin{equation}
+\hat\Pi_s\hat\Phi_s
+=\hat\Phi_s\hat\Pi_s-i,\qquad
+\hat\Pi_s^\dagger\hat\Phi_s^\dagger
+=\hat\Phi_s^\dagger\hat\Pi_s^\dagger-i,
+\end{equation}
+and consequently
+\begin{equation}
+    \hat Q_s^{\mathrm{sym}}
+=-\frac{i}{2}\left[
+2\hat\Phi_s\hat\Pi_s-i
+-2\hat\Phi_s^\dagger\hat\Pi_s^\dagger+i
+\right]
+=-i\left(
+\hat\Phi_s\hat\Pi_s-
+\hat\Phi_s^\dagger\hat\Pi_s^\dagger
+\right)
+=\hat Q_s.
+\end{equation}
+The constant terms generated by reversing the order of the operators therefore cancel between the two contributions to the charge operator. Thus, the expression inherited from the classical theory is already equal to its symmetrically ordered form, and no additional ordering correction is needed.
+
+For the more general charge operator $\hat Q_s^{(a)}$ associated with the $U(2)^M$ symmetry, instead, we explicitly adopt symmetric ordering:
+\begin{equation}
+\hat Q_s^{(a)}\equiv\frac{i}{2}\bigg[
+\hat{\boldsymbol\Phi}_s^{\dagger T}
+\frac{\sigma_a}{2}\hat{\boldsymbol\Pi}_s^\dagger
++
+\hat{\boldsymbol\Pi}_s^{\dagger T}
+\frac{\sigma_a^T}{2}\hat{\boldsymbol\Phi}_s^\dagger
+-
+\hat{\boldsymbol\Pi}_s^T
+\frac{\sigma_a}{2}\hat{\boldsymbol\Phi}_s
+-
+\hat{\boldsymbol\Phi}_s^T
+\frac{\sigma_a^T}{2}\hat{\boldsymbol\Pi}_s
+\bigg],
+\qquad a=0,1,2,3,
+\end{equation}
+where the dagger on a doublet denotes componentwise Hermitian conjugation, so that the resulting object is still a column vector.
+The symmetric ordering prescription ensures that the operator relations between the individual mode charges and the components of the $U(2)^M$ charges, inherited from the classical model, are preserved, namely
+\begin{equation}
+\hat Q_s=\hat Q_s^{(0)}+\hat Q_s^{(3)},
+\qquad
+\hat Q_{\bar s}=\hat Q_s^{(0)}-\hat Q_s^{(3)}.
+\end{equation}
+Without symmetric ordering, an additional constant shift would appear in the $a=0$ component as a consequence of the canonical commutation relations.
+
+Finally, the charge operators associated with the global subgroups of $U(2)^M$ follow directly by summing the corresponding mode charges over the degenerate pairs. No further ordering prescription is required.
+
+\displayparagraph{The formalism of the complex quantum oscillator for the oscillatory modes}
+
+\noindent Let us recall the main definitions and results for the complex quantum oscillator, whose description applies for each mode $s\ne N$. The operators associated with the normal coordinates and momenta are
+\begin{equation}
+\hat\Phi_s\equiv\frac{\hat\xi_s+i\hat\eta_s}{\sqrt2}
+=\frac1{\sqrt{2\omega_s}}(\hat a_s+\hat b_s^{\dagger}),
+\qquad\hat \Pi_s\equiv\frac{\hat p_{\xi_s}-i\hat p_{\eta_s}}{\sqrt2}
+=-i\sqrt{\frac{\omega_s}{2}}(\hat b_s-\hat a_s^{\dagger}),
+\end{equation}
+where the corresponding creation and annihilation operators are defined as
+\begin{equation}
+\hat a_s\equiv\frac{\hat a_{\xi,s}+i\hat a_{\eta,s}}{\sqrt2},
+\qquad
+\hat a_s^\dagger\equiv\frac{\hat a_{\xi,s}^\dagger-i\hat a_{\eta,s}^\dagger}{\sqrt2},
+\qquad
+\hat b_s\equiv\frac{\hat a_{\xi,s}-i\hat a_{\eta,s}}{\sqrt2},
+\qquad
+\hat b_s^\dagger\equiv\frac{\hat a_{\xi,s}^\dagger+i\hat a_{\eta,s}^\dagger}{\sqrt2}.
+\end{equation}
+The canonical commutation relations then imply
+\begin{equation}
+\comm\big{\hat a_s}{\hat a_t^{\dagger}}=\comm\big{\hat b_s}{\hat b_t^{\dagger}}=\delta_{st},
+\qquad
+\comm\big{\hat a_s}{\hat b_t}
+=
+\comm\big{\hat a_s}{\hat b_t^\dagger}=0,
+\end{equation}
+with the remaining commutators following by Hermitian conjugation or vanishing.
+The Cartesian creation and annihilation operators satisfy the usual canonical commutation relations.
+
+The Hamiltonian can be rewritten as
+\begin{equation}
+\hat H_s=\omega_s(\hat N_s+1),
+\end{equation}
+where the number operator within the $s$-sector is defined as
+\begin{equation}
+\hat N_s\equiv
+\hat N_{a,s}+\hat N_{b,s}=\hat a_s^\dagger\hat a_s + \hat b_s^\dagger\hat b_s.
+\end{equation}
+The constant term $\omega_s$ is the zero-point energy associated with mode $s$, equal to the sum of the zero-point contributions of its two real degrees of freedom, each contributing $\omega_s/2$.
+
+The charge operator becomes
+\begin{equation}
+    \hat Q_s = \hat N_{a,s}-\hat N_{b,s}= \hat a_s^\dagger\hat a_s - \hat b_s^\dagger\hat b_s.
+\end{equation}
+
+For each degenerate pair $(s,\bar s)$, with $s=1,\ldots,M$, the four $U(2)$ charge operators can also be expressed in terms of the creation and annihilation operators. We define the doublets
+\begin{equation}
+\hat{\boldsymbol a}_s\equiv
+\begin{pmatrix}
+\hat a_s\\
+\hat a_{\bar s}
+\end{pmatrix},
+\qquad
+\hat{\boldsymbol b}_s\equiv
+\begin{pmatrix}
+\hat b_s\\
+\hat b_{\bar s}
+\end{pmatrix},
+\end{equation}
+so that
+\begin{equation}
+\hat{\boldsymbol \Phi}_s
+=\frac1{\sqrt{2\omega_s}}\left(\hat{\boldsymbol a}_s + \hat{\boldsymbol b}_s^\dagger\right),
+\qquad
+\hat{\boldsymbol \Pi}_s
+=-i\sqrt{\frac{\omega_s}{2}}\left(\hat{\boldsymbol b}_s - \hat{\boldsymbol a}_s^\dagger\right).
+\end{equation}
+Using the symmetrically ordered expressions derived above, the four Noether charge operators become
+\begin{equation}
+\hat Q_s^{(a)}
+=
+\hat{\boldsymbol a}_s^{\dagger T}
+\frac{\sigma_a}{2}
+\hat{\boldsymbol a}_s
+-
+\hat{\boldsymbol b}_s^{\dagger T}
+\frac{\sigma_a^T}{2}
+\hat{\boldsymbol b}_s,
+\qquad a=0,1,2,3.
+\end{equation}
+Finally, as expected, we find precisely
+\begin{equation}
+\begin{aligned}
+\hat Q_s=\hat Q_s^{(0)}+\hat Q_s^{(3)}
+&=\left(
+\hat{\boldsymbol a}_s^{\dagger T}
+\frac{\sigma_0}{2}
+\hat{\boldsymbol a}_s
+-
+\hat{\boldsymbol b}_s^{\dagger T}
+\frac{\sigma_0^T}{2}
+\hat{\boldsymbol b}_s
+\right)+\left(
+\hat{\boldsymbol a}_s^{\dagger T}
+\frac{\sigma_3}{2}
+\hat{\boldsymbol a}_s
+-
+\hat{\boldsymbol b}_s^{\dagger T}
+\frac{\sigma_3^T}{2}
+\hat{\boldsymbol b}_s\right)\\
+&=
+\hat{\boldsymbol a}_s^{\dagger T}
+\frac{(\sigma_0+\sigma_3)}{2}
+\hat{\boldsymbol a}_s
+-
+\hat{\boldsymbol b}_s^{\dagger T}
+\frac{(\sigma_0+\sigma_3)}{2}
+\hat{\boldsymbol b}_s
+=
+\hat{\boldsymbol a}_s^{\dagger T}
+\begin{pmatrix}
+    1 & 0\\
+    0 & 0
+\end{pmatrix}
+\hat{\boldsymbol a}_s
+-
+\hat{\boldsymbol b}_s^{\dagger T}
+\begin{pmatrix}
+    1 & 0\\
+    0 & 0
+\end{pmatrix}
+\hat{\boldsymbol b}_s\\
+&=\hat a_s^\dagger \hat a_s -\hat b_s^\dagger \hat b_s = \hat N_{a,s} - \hat N_{b,s}.
+\end{aligned}
+\end{equation}
+Similarly, the other combination gives
+$\hat Q_{\bar s}=\hat Q_s^{(0)}-\hat Q_s^{(3)}
+=\hat N_{a,\bar s}
+-\hat N_{b,\bar s}$.
+
+\displayparagraph{The Hilbert space for the oscillatory modes}
+
+\noindent We now construct the Hilbert space associated with the oscillatory modes $s=1,\ldots,N-1$.
+
+Since $\hat H_s$ and $\hat Q_s$ commute, their simultaneous eigenstates form an orthonormal basis of the Hilbert space $\mathcal H_s$ associated with the quantum oscillator $\Phi_s$. We refer to this space as the $s$-sector of the Hilbert space associated with the oscillatory modes. It can be decomposed as $\mathcal H_s=\mathcal H_{a,s}\otimes\mathcal H_{b,s}$.
+A generic simultaneous eigenstate of $\hat H_s$ and $\hat Q_s$ is then labelled by the eigenvalues $n_s$ and $m_s$ of $\hat N_s$ and $\hat Q_s$, respectively. Equivalently, it can be labelled by the occupation numbers $n_{a,s}$ and $n_{b,s}$, related to them by
+\begin{equation}
+n_s=n_{a,s}+n_{b,s},
+\qquad
+m_s=n_{a,s}-n_{b,s}.
+\end{equation}
+Accordingly, a generic, non-entangled simultaneous eigenstate of energy and charge in the $s$-sector is
+\begin{equation}
+\ket{n_{a,s},n_{b,s}}_{ab,s}\equiv
+\frac{(\hat a_s^{\dagger})^{n_{a,s}}(\hat b_s^{\dagger})^{n_{b,s}}}
+{\sqrt{n_{a,s}!n_{b,s}!}}\ket{0,0}_s,
+\end{equation}
+where $\ket{0,0}_s$ is the vacuum of the mode $s$, annihilated by both $\hat a_s$ and $\hat b_s$.
+
+The Hilbert space associated with the oscillatory modes is defined as
+\begin{equation}
+\mathcal F \equiv \bigotimes_{s=1}^{N-1} \mathcal H_s = \bigotimes_{s=1}^{N-1} \left(\mathcal H_{a,s} \otimes \mathcal H_{b,s}\right) = \mathcal H_{a} \otimes \mathcal H_{b},
+\end{equation} 
+where $\mathcal H_a\equiv\bigotimes_{s=1}^{N-1}\mathcal H_{a,s}$ and $\mathcal H_b\equiv\bigotimes_{s=1}^{N-1} \mathcal H_{b,s}$. We can define its vacuum $\ket{0}_{\mathcal F}$ by
+\begin{equation}
+\hat a_s\ket{0}_{\mathcal F}=
+\hat b_s\ket{0}_{\mathcal F}=0,
+\quad \forall s=1,\ldots,N-1.
+\end{equation}
+It is therefore given by the tensor product of the vacua of the individual oscillators, namely
+\begin{equation}
+    \ket0_{\mathcal F}\equiv\bigotimes_{s=1}^{N-1}\ket{0,0}_s.
+\end{equation}
+The non-entangled simultaneous eigenstates of energy and charge of $\mathcal F$ are constructed by applying the creation operators to the vacuum. They are defined as
+\begin{equation}
+\ket{\{n_{a,s},n_{b,s}\}}_{\mathcal F}\equiv
+\bigotimes_{s=1}^{N-1}\ket{n_{a,s},n_{b,s}}_{ab,s}\equiv
+\bigotimes_{s=1}^{N-1}\left(
+\frac{(\hat a_s^{\dagger})^{n_{a,s}}(\hat b_s^{\dagger})^{n_{b,s}}}
+{\sqrt{n_{a,s}!n_{b,s}!}}
+\right)\ket0_{\mathcal F}\equiv
+\prod_{s=1}^{N-1}\left(
+\frac{(\hat a_s^{\dagger})^{n_{a,s}}(\hat b_s^{\dagger})^{n_{b,s}}}
+{\sqrt{n_{a,s}!n_{b,s}!}}
+\right)\ket0_{\mathcal F},
+\end{equation}
+and form an orthonormal basis of $\mathcal F$. We call them occupation-number states.
+
+As we demonstrate in Appendix~\ref{app:a}, the space $\mathcal F$ constructed in this way is precisely the bosonic Fock space associated with the $2(N-1)$ modes $a_s$ and $b_s$. 
+
+\displayparagraph{The mode $N$ and the total Hilbert space}
+
+\noindent Unlike the oscillatory modes, the mode $N$ has vanishing frequency, $\omega_N=0$. Canonical quantisation gives the Hamiltonian operator and the canonical commutation relations:
+\begin{equation}
+\hat H_N= \hat \Pi_N^\dagger\hat \Pi_N,
+\qquad
+\comm\big{\hat\Phi_N}{\hat\Pi_N}=i,
+\qquad
+\comm\big{\hat\Phi_N^\dagger}{\hat\Pi_N^\dagger}=i,
+\end{equation}
+with all other canonical commutators vanishing. 
+
+In the standard representation on $\mathcal H_N=L^2(\mathbb C)$, since the configuration space is non-compact, the momentum operators $\hat\Pi_N$ and $\hat\Pi_N^\dagger$ have continuous spectra. Their eigenstates are therefore generalised eigenstates, rather than normalisable vectors of $\mathcal H_N$. Moreover, $\hat\Pi_N$ and $\hat\Pi_N^\dagger$ commute with
+each other and with the Hamiltonian:
+\begin{equation}
+\comm\big{\hat\Pi_N}{\hat\Pi_N^\dagger}=0,
+\qquad
+\comm\big{\hat H_N}{\hat\Pi_N}
+=
+\comm\big{\hat H_N}{\hat\Pi_N^\dagger}=0.
+\end{equation}
+Hence, we can choose a complete, delta-normalised set of simultaneous generalised eigenstates of $\hat\Pi_N$, $\hat\Pi_N^\dagger$ and $\hat H_N$, which satisfy
+\begin{equation}
+\hat\Pi_N\ket{\pi}_N=\pi\ket{\pi}_N,
+\qquad
+\hat\Pi_N^\dagger\ket{\pi}_N=\pi^*\ket{\pi}_N,
+\qquad
+\hat H_N\ket{\pi}_N=|\pi|^2\ket{\pi}_N,
+\end{equation}
+where $\pi\in\mathbb C$ is the (continuous) eigenvalue of $\hat\Pi_N$ and $E_N\equiv|\pi|^2$ is the corresponding energy eigenvalue. We shall return to the eigenvalue $\pi$, and hence to $E_N$, when discussing shift symmetries in detail.
+
+The energy spectrum is therefore continuous and has infimum zero, corresponding to $\pi=0$. However, there is no normalisable eigenstate in $\mathcal H_N$ associated with this energy. Hence, the mode $N$ does not possess a normalisable ground state.
+
+We can now construct the Hilbert space of the full system. Since the normal modes are independent, the total Hilbert space $\mathcal H$ is the tensor product of the Hilbert spaces associated with the oscillatory modes and the free mode:
+\begin{equation}
+\mathcal H\equiv\mathcal F\otimes\mathcal H_N,
+\end{equation}
+where $\mathcal F$ is the Hilbert space of the oscillatory modes, while $\mathcal H_N$ is the Hilbert space of the mode $N$.
+Correspondingly, the total Hamiltonian is
+\begin{equation}
+\hat H=
+\hat H_{\mathcal F}
++
+\hat H_N,
+\qquad
+\hat H_{\mathcal F}=\sum_{s=1}^{N-1}\hat H_s.
+\end{equation}
+A complete set of generalised energy eigenstates of the total system is provided by the product states
+\begin{equation}
+\ket{\{n_{a,s},n_{b,s}\}}_{\mathcal F}
+\otimes\ket{\pi}_N,
+\end{equation}
+whose total energy is
+\begin{equation}
+E=
+\sum_{s=1}^{N-1}
+\omega_s(n_{a,s}+n_{b,s}+1)
++|\pi|^2.
+\end{equation}
+Since the free mode has no normalisable ground state, neither does the full system. Nevertheless, the vacuum $\ket{0}_{\mathcal F}$ of the oscillatory modes remains perfectly well defined.
+
+\displayparagraph{Time evolution and the Heisenberg picture}
+
+\noindent In the Schr\"odinger picture, the time dependence is carried by the states, while the operators are time-independent. The Fourier expansions of the field and momentum operators are
+\begin{equation}
+\hat \phi_j=\frac1{\sqrt N}\sum_{s=1}^{N}
+\hat\Phi_se^{ik_sx_j}
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\frac1{\sqrt{2\omega_s}}
+\left(\hat a_s+\hat b_s^{\dagger}\right)e^{ik_sx_j}
++\frac{\hat \Phi_N}{\sqrt N},
+\end{equation}
+\begin{equation}
+    \hat \pi_j=\frac1{\sqrt N}\sum_{s=1}^{N}
+\hat\Pi_se^{-ik_sx_j}
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+-i\sqrt{\frac{\omega_s}{2}}
+\left(\hat b_s-\hat a_s^{\dagger}\right)e^{-ik_sx_j}
++\frac{\hat \Pi_N}{\sqrt N}.
+\end{equation}
+Moving to the Heisenberg picture, states become time-independent, while the time dependence is transferred to the operators, which evolve according to the Heisenberg equation of motion.
+
+For the oscillatory modes, we obtain
+\begin{equation}
+\begin{aligned}
+\frac{\dd\hat a_s}{\dd t}=i\comm\big{\hat H}{\hat a_s}=i\comm\big{\hat H_s}{\hat a_s}=-i\omega_s\hat a_s
+\quad&\implies\quad
+\hat a_s(t)=\hat a_se^{-i\omega_st},\\
+\frac{\dd\hat a_s^{\dagger}}{\dd t}=i\comm\big{\hat H}{\hat a_s^{\dagger}}
+=i\comm\big{\hat H_s}{\hat a_s^{\dagger}}=+i\omega_s\hat a_s^{\dagger}
+\quad&\implies\quad
+\hat a_s^{\dagger}(t)=\hat a_s^{\dagger}e^{+i\omega_st},
+\end{aligned}
+\end{equation}
+and similarly
+\begin{equation}
+\hat b_s(t)=\hat b_se^{-i\omega_st},\qquad\hat b_s^{\dagger}(t)=\hat b_s^{\dagger}e^{i\omega_st}.
+\end{equation}
+Therefore, for $s=1,\ldots,N-1$, the normal-mode operators become
+\begin{equation}
+\hat\Phi_s(t)=\frac1{\sqrt{2\omega_s}}
+\left(\hat a_se^{-i\omega_st}+\hat b_s^{\dagger}e^{+i\omega_st}\right),
+\end{equation}
+\begin{equation}
+\hat\Pi_s(t)=-i\sqrt{\frac{\omega_s}{2}}
+\left(\hat b_se^{-i\omega_st}-\hat a_s^{\dagger}e^{+i\omega_st}\right),
+\end{equation}
+and we finally obtain the time-dependent field and momentum operators
+\begin{equation}
+\hat \phi_j(t)=\frac1{\sqrt N}\sum_{s=1}^{N-1}\frac1{\sqrt{2\omega_s}}
+\left\{\hat a_se^{-i(\omega_st-k_sx_j)}
++\hat b_s^{\dagger}e^{i(\omega_st+k_sx_j)}\right\}
++\frac{\hat\Phi_N(t)}{\sqrt N},
+\end{equation}
+\begin{equation}
+\hat \pi_j(t)=\frac1{\sqrt N}\sum_{s=1}^{N-1}-i\sqrt{\frac{\omega_s}{2}}
+\left\{\hat b_se^{-i(\omega_st+k_sx_j)}
+-\hat a_s^{\dagger}e^{i(\omega_st-k_sx_j)}\right\}
++\frac{\hat\Pi_N(t)}{\sqrt N}.
+\end{equation}
+
+For the mode $N$ we find
+\begin{equation}
+\begin{aligned}
+\frac{\dd\hat\Phi_N}{\dd t}
+=i\comm\big{\hat H_N}{\hat\Phi_N}
+=\hat\Pi_N^\dagger\quad&\implies\quad\hat\Phi_N(t)=\hat c_N+\hat\Pi_N^\dagger t,\\
+\frac{\dd\hat\Pi_N}{\dd t}
+=i\comm\big{\hat H_N}{\hat\Pi_N}
+=0\quad&\implies\quad\hat\Pi_N(t)=\hat d_N,
+\end{aligned}
+\end{equation}
+where $\hat c_N \equiv \hat\Phi_N(0)$ and $\hat d_N\equiv\hat\Pi_N(0)$ are time-independent operators.
+Their canonical commutation relations follow directly from those of $\hat\Phi_N$ and $\hat\Pi_N$:
+\begin{equation}
+\comm\big{\hat c_N}{\hat d_N}
+=
+\comm\big{\hat c_N^\dagger}{\hat d_N^\dagger}=i,
+\end{equation}
+with all other commutators vanishing.
+
+Note that $\hat\Pi_N$ is a conserved operator, as becomes manifest in the Heisenberg picture. Hence, its eigenstates with different $\pi$ do not mix during time evolution.
+
+\displayparagraph{Recovering the top-down expansion}
+
+\noindent The resulting expressions formally coincide with those obtained in the top-down approach, but the bottom-up construction has now clarified the meaning of the coefficient operators. By comparing the two expansions, for the oscillatory modes we identify $\hat A_s\equiv\hat a_s/\sqrt{2\omega_s}$ and $\hat B_s\equiv\hat b_s/\sqrt{2\omega_s}$. Thus, $\hat A_s$ and $\hat B_s$ are proportional to the annihilation operators of the $a$- and $b$-modes within the $s$-sector, while their adjoints are proportional to the corresponding creation operators. For the mode $N$, we identify $\hat C_N\equiv\hat c_N$ and $\hat D_N\equiv \hat d_N^\dagger$.
+Moreover, the bottom-up construction has clarified the origin of the time dependence, which is now entirely determined by the quantum Hamiltonian.
+One question nevertheless remains: why should we prefer the expression involving two right-moving waves?
+
+\subsection{Translation symmetry and the lattice momentum operators}
+
+The answer can be found by considering another symmetry of the system: translation symmetry. For a model like this, we can distinguish between two types of translations. We can translate either the field values or the lattice coordinates, and the associated conserved quantities are different.
+
+\displayparagraph{Uniform field shifts}
+
+\noindent Translations of the field values, which we shall refer to as ``shifts'', are expressed as
+\begin{equation}
+\phi_j\longrightarrow\phi_j'=\phi_j+\delta
+\quad \forall j,
+\end{equation}
+where $\delta\in\mathbb C$ is the same for all lattice sites. These transformations constitute a continuous symmetry of the Lagrangian, since it depends only on time derivatives and differences of the field values. The associated conserved quantity is the total conjugate momentum
+\begin{equation}
+\pi\equiv\sum_{j=1}^N\pi_j,
+\end{equation}
+rather than the individual momenta $\pi_j$, as can be checked by direct substitution. Here, $\pi$ is the total momentum associated with the field, whatever its physical interpretation may be. For example, if $\phi_j^{\Re}$ and $\phi_j^{\Im}$ describe the displacement of the $j$-th point-like oscillator in a two-dimensional real space, then the conserved quantity $\pi$ encodes the total mechanical momentum of the system, rather than the momentum of any individual oscillator.
+
+This is an internal symmetry, since it acts on the field values and not on the lattice coordinates. It is present precisely because the Lagrangian depends only on differences of the field values; adding a mass term, as in the Klein-Gordon theory, would break this symmetry.
+
+The role of this symmetry becomes particularly transparent in the normal-mode representation. Under a uniform shift, the normal coordinates transform as
+\begin{equation}
+\Phi_s\longrightarrow\Phi_s'
+=
+\Phi_s+\frac{\delta}{\sqrt N}
+\sum_{j=1}^N e^{-ik_sx_j}.
+\end{equation}
+By the orthogonality of the Fourier modes, the sum vanishes for $s\neq N$ and equals $N$ for $s=N$. Therefore,
+\begin{equation}
+\Phi_N\longrightarrow\Phi_N+\sqrt N\,\delta
+\qquad\text{while}\qquad
+\Phi_s\longrightarrow\Phi_s,
+\quad s=1,\ldots,N-1.
+\end{equation}
+Thus, a uniform shift of the field values acts precisely as a shift of the mode $N$. This is consistent with the fact that $\Phi_N$ enters the Lagrangian only through its time derivative, making it a cyclic coordinate, so its conjugate momentum $\Pi_N=\dot\Phi_N^*$ is conserved.
+
+The connection with the total conjugate momentum $\pi$ can also be made explicit. From the definitions of the normal momenta, we have
+\begin{equation}
+\Pi_N=\frac 1{\sqrt{N}} \sum_{j=1}^N\pi_j
+=\frac{\pi}{\sqrt{N}}.
+\end{equation}
+Hence, the conservation of the total conjugate momentum associated with the shift symmetry is equivalent to the conservation of the momentum conjugate to the mode $N$, which we already encountered in studying its dynamics. Therefore, the mode $N$ encodes the collective dynamics associated with uniform shifts.
+
+At the quantum level, this relation also clarifies the meaning of the generalised momentum eigenstates introduced for the mode $N$. Indeed, defining the corresponding operator $\hat\pi=\sqrt N \,  \hat\Pi_N$, we find
+\begin{equation}
+\hat\Pi_N\ket{\pi}_N
+=\pi\ket{\pi}_N
+\quad\iff\quad
+\hat\pi\ket{\pi}_N
+=\sqrt N\pi\ket{\pi}_N.
+\end{equation}
+Thus, these states $\ket{\pi}_N$ are also generalised eigenstates of the total momentum $\hat\pi$ associated with uniform field shifts (the label $\pi$ for such eigenstates then proves particularly appropriate), and their corresponding energy is $E_N=|\pi|^2$. The continuous spectrum of the momentum conjugate to the mode $N$, $\hat \Pi_N$, is therefore directly related to that of the conserved generator of uniform field shifts, $\hat \pi$, the two differing only by the factor $\sqrt N$.
+
+\displayparagraph{Lattice translations}
+
+\noindent We can also consider translations of the lattice, i.e. spatial translations. Let us stress that, even in the mechanical model with physical oscillators, we should not fall into the naive interpretation that ``the oscillator is in the position $x_j+\phi_j$'', because $x_j$ and $\phi_j$ are different physical quantities: $\phi_j$ is a vector (it represents a displacement, i.e. a difference between two positions), whereas $x_j$ is an affine coordinate (it simply labels the equilibrium position of the $j$-th oscillator).
+Nevertheless, it is sometimes useful to treat them as if they were quantities of the same nature, even though they belong to different spaces.
+
+Consider, for example, a free particle in classical mechanics: its position can be described as its displacement from the origin, whose displacement is zero. We can label the origin by $0$, meaning that its displacement relative to itself is zero by definition. Similarly, in a system of $N$ free particles, we could arbitrarily assign a label $j$ to each particle. The label $j$ belongs to a space of its own, with its own notion of relations between points, and identifies the ``reference point'' associated with each particle. We could then interpret $j$ as an ``absolute position'' coordinate, of the same nature as the associated ``displacement'', or regard it as an independent object, in which case the displacement has a completely different nature. The distinction is important because translations of $j$ can be interpreted as spatial translations only in the former case. Conserved quantities can also be associated with translations of $j$, but if $j$ is a discrete index, we cannot directly apply Noether's theorem.
+
+There is an important distinction here between the discreteness of the lattice and the nature of the space in which it is embedded. In the oscillator model, for example, the sites are discrete, but their equilibrium positions belong to a continuous physical space. The displacements can therefore take continuous values, even though the lattice itself is discrete. As always, one must be aware of the context in which things are being considered.
+
+In general, however, the index $j$ labels the points of the underlying space, while the fields defined on it, including physical displacement fields, can take values in a different space. In the continuum limit, where the discrete index $j$ is replaced by a continuous coordinate $x$, translations become continuous transformations. Provided the theory is invariant under these transformations, the corresponding conserved quantity can be derived using Noether's theorem. The charge associated with spatial translations is, in general, different from that associated with translations of the field values $\phi$. If the field represents a physical displacement, perhaps along the direction of $x$, the distinction becomes particularly important, as the interpretation can be tricky and requires us to reflect carefully on what each quantity represents. A translation of the field values shifts all oscillators by the same amount relative to their equilibrium positions, whereas a spatial translation moves the entire lattice. These two transformations therefore have different physical meanings and give rise to different conserved quantities.
+
+For now, let's leave aside the classical approach to identifying the translational symmetries, as I don't have enough time to cover it. Since $\phi_j$ is a generalised field, the relevant momentum is the one associated with translations of the spatial coordinates $x_j$, rather than translations of the field values $\phi_j$.
+
+\displayparagraph{The lattice translation operator}
+
+\noindent We define the lattice translation operator as the unitary operator $\hat T_\Delta$ satisfying
+\begin{equation}
+    \hat T_\Delta\hat \phi_j\hat T_\Delta^{\dagger}=\hat \phi_{j+1},
+    \qquad
+    \hat T_\Delta\hat \pi_j\hat T_\Delta^{\dagger}=\hat \pi_{j+1},
+    \qquad
+    \hat T_\Delta^{-1}=\hat T_\Delta^{\dagger}.
+\end{equation}
+Since the lattice has periodic boundary conditions, applying $N$ successive translations by one lattice spacing brings every site, and hence every field configuration, back to its original position. Thus, translations by one lattice spacing generate the cyclic group $\mathbb Z_N$. At the operator level, we therefore choose the overall phase of $\hat T_\Delta$ such that
+\begin{equation}
+    \hat T_\Delta^N=\mathbbm1.
+\end{equation}
+The corresponding transformations of the normal-mode operators are
+\begin{equation}
+    \hat T_\Delta\hat \Phi_s\hat T_\Delta^{\dagger}=e^{+ik_s\Delta}\hat \Phi_s,
+    \qquad
+    \hat T_\Delta\hat \Pi_s\hat T_\Delta^{\dagger}=e^{-ik_s\Delta}\hat \Pi_s.
+\end{equation}
+For all $s=1,\ldots,N-1$, the creation and annihilation operators transform as
+\begin{equation}
+\begin{aligned}
+    \hat T_\Delta\hat a_s^{\dagger}\hat T_\Delta^{\dagger}
+=e^{-ik_s\Delta}\hat a_s^{\dagger},&
+\qquad
+\hat T_\Delta\hat a_s\hat T_\Delta^{\dagger}
+=e^{+ik_s\Delta}\hat a_s,\\
+\hat T_\Delta\hat b_s^{\dagger}\hat T_\Delta^{\dagger}
+=e^{+ik_s\Delta}\hat b_s^{\dagger},&
+\qquad
+ \hat T_\Delta\hat b_s\hat T_\Delta^{\dagger}
+=e^{-ik_s\Delta}\hat b_s,
+\end{aligned}
+\end{equation}
+whereas for $s=N$
+\begin{equation}
+\hat T_\Delta\hat\Phi_N\hat T_\Delta^\dagger
+=\hat\Phi_N,
+\qquad
+\hat T_\Delta\hat\Pi_N\hat T_\Delta^\dagger
+=\hat\Pi_N.
+\end{equation}
+The operator $\hat T_\Delta$ implements the discrete transformation $j\to j+1$ (or, equivalently, $x_j\to x_j+\Delta$).
+Moreover, $\hat T_\Delta$ is a symmetry of the Hamiltonian,
+\begin{equation}
+\hat T_\Delta\hat H\hat T_\Delta^{\dagger}=\hat H,
+\end{equation}
+as can be checked directly. Equivalently, this means that $\hat T_\Delta$ and $\hat H$ commute,
+\begin{equation}
+\comm\big{\hat H}{\hat T_\Delta}=0,
+\end{equation}
+so the Hamiltonian is invariant under lattice translations.
+Moreover, since the global $U(1)$ phase transformations and
+the lattice translations commute (as can be checked directly),
+their corresponding unitary operators satisfy
+\begin{equation}
+\comm\big{\hat U(\theta)}{\hat T_\Delta}=0,
+\end{equation}
+where $\hat U(\theta)=e^{-i\theta\hat Q}$. Differentiating with
+respect to $\theta$ at $\theta=0$, we obtain
+\begin{equation}
+\comm\big{\hat Q}{\hat T_\Delta}=0.
+\end{equation}
+Thus, the Hamiltonian and the total charge are both compatible
+with the discrete translation symmetry.
+
+\displayparagraph{The lattice momentum operator as a generator of translations}
+
+\noindent A Hermitian generator of discrete spatial translations can
+be introduced through the lattice momentum operator
+$\hat P_\Delta$, defined by
+\begin{equation}
+\hat T_\Delta\equiv e^{-i\Delta\hat P_\Delta},
+\qquad \hat P_\Delta=\hat P_\Delta^{\dagger},
+\end{equation}
+and since the lattice is periodic, it must satisfy
+\begin{equation}
+\hat T_\Delta^N= e^{-iN\Delta\hat P_\Delta}=\mathbbm1.
+\end{equation}
+This condition constrains the spectrum of $\hat P_\Delta$, so its eigenvalues are quantised and must be of the form
+\begin{equation}
+p_l=\frac{2\pi l}{N\Delta},\quad l\in\mathbb Z.
+\end{equation}
+Moreover, eigenvalues of $\hat P_\Delta$ differing by $2\pi/\Delta$ give rise to the same eigenvalue of $\hat T_\Delta$. Thus, the translation operator $\hat T_\Delta$ does not
+distinguish between all the possible numerical values of the
+lattice momentum, but only between their $N$ equivalence classes
+modulo $2\pi/\Delta$. 
+
+This means that the generator $\hat P_\Delta$ is not uniquely
+determined by the translation operator alone. Indeed, the
+exponential map is not one-to-one, and different self-adjoint
+logarithms of $\hat T_\Delta$ can reproduce the same translation
+operator. The eigenvalues of such logarithms, however, must necessarily be of the form
+$p_l=2\pi l/(N\Delta)$, with $l\in\mathbb Z$. We can therefore
+make different choices, corresponding to different branches
+of the logarithm of $\hat T_\Delta$.
+
+\displayparagraph{The reduced lattice momentum operator}
+
+\noindent A particularly convenient choice is to restrict the spectrum
+of $\hat P_\Delta$ to the interval
+\begin{equation}
+-\frac{\pi}{\Delta}<p\le\frac{\pi}{\Delta}.
+\end{equation}
+This selects one representative for each equivalence class
+of momenta and defines what we shall call the ``reduced'' lattice momentum, denoted by $\hat P_\Delta^{\mathrm{red}}$.
+
+Through this choice, we have therefore selected $N$ inequivalent representatives of the lattice momentum eigenvalues. Equivalently, we have restricted the index $l$ to an appropriate range, rather than allowing it to take arbitrary integer values. This is precisely the same discretisation that appears in the Fourier decomposition of the field, where we chose $s \equiv l = 1,\ldots,N$. Although we could use again that range, we opt to choose
+\begin{equation}
+s'\equiv l=-\left\lfloor \frac{N-1}2 \right\rfloor,\ldots, 0\,, \ldots,+\left\lfloor \frac{N}2 \right\rfloor
+\qquad\text{with}\qquad
+p_{s'}\equiv\frac{2\pi s'}{N\Delta}.
+\end{equation}
+The switch to the index $s'$ rather than $l$ is to indicate that we chose this particular range, i.e. that we are dealing with $\hat P_\Delta^{\mathrm{red}}$ rather than with a generic generator $\hat P_\Delta$.
+To summarise, the values $p_{s'}$, rather than $p_l$, refer precisely to the eigenvalues of
+$\hat P_\Delta^{\mathrm{red}}$. Each of them represents one of the $N$ inequivalent
+translation phases, since their exponentials give
+the $N$ inequivalent eigenvalues of $\hat T_\Delta$. As will become clearer later on, this choice is useful for
+selecting the lattice momentum representatives of individual
+quanta. For states with an arbitrary number of quanta,
+however, an additive choice will prove
+more natural.
+
+We now focus on the eigenvalues of the reduced operator, establishing their relation with the wave numbers $k_s$. Both $p_{s'}$ and $k_s$ are proportional to their respective integer indices, $s'$ and $s$, but the chosen index ranges are different. Consequently, their allowed values lie in different ranges:
+\begin{equation}
+    \frac{2\pi}{N\Delta}\le k_s \le\frac{2\pi}{\Delta}
+    \quad\text{and}\quad
+    -\frac{\pi}{\Delta} < p_{s'} \le \frac\pi\Delta.
+\end{equation}
+However, in our discussion, both $p_{s'}$ and $k_s$ appear in exponential phase factors of the same form. This allows us to establish a correspondence between their values by requiring the corresponding phases to coincide. In particular, we can define a bijection between their sets of allowed values, mapping each value of $k_s$ to the corresponding value of $p_{s'}$ such that
+\begin{equation}
+e^{-ip_{s'}\Delta} = e^{-ik_s\Delta} = e^{+ik_{\bar s}\Delta}.
+\end{equation}
+Such a map is readily found to be
+\begin{equation}
+p_{s'}=k_s'
+\qquad\text{where}\qquad
+    k_s'\equiv
+    \begin{cases}
+k_s, &
+\dfrac{2\pi}{N\Delta}\leq k_s\leq\dfrac{\pi}{\Delta}
+\iff 1\leq s\leq\left\lfloor\dfrac N2\right\rfloor,
+\\[8pt]
+-k_{\bar s}, &
+\dfrac{\pi}{\Delta}<k_s<\dfrac{2\pi}{\Delta}
+\iff \left\lceil\dfrac{N+1}{2}\right\rceil\leq s\le N-1,
+\\[8pt]
+0, &
+k_s=\dfrac{2\pi}{\Delta}=k_{\bar s}
+\iff s=N.
+\end{cases}
+\end{equation}
+Equivalently, the correspondence between the two indices $s$ and $s'$ is
+\begin{equation}
+s'=
+\begin{cases}
+s, & 1\le s\le\left\lfloor\dfrac{N}{2}\right\rfloor,\\[8pt]
+-\bar s, & \left\lceil\dfrac{N+1}{2}\right\rceil\le s\le N-1,\\[8pt]
+0, & s=N.
+\end{cases}
+\end{equation}
+Thus, the first branch corresponds to positive values of $p_{s'}$,
+the second to negative values, and the last to $p_{s'}=0$. Similarly, for the opposite phase, we have
+\begin{equation}
+e^{-ip_{s'}\Delta}
+=e^{+ik_s\Delta}
+=e^{-ik_{\bar s}\Delta},
+\end{equation}
+and the corresponding map is therefore
+\begin{equation}
+p_{s'}=k_{\bar s}'
+\qquad\text{where}\qquad
+    k_{\bar s}'\equiv
+    \begin{cases}
+k_{\bar s}, &
+\dfrac{2\pi}{N\Delta}\leq k_{\bar s}\leq\dfrac{\pi}{\Delta}
+\iff 1\leq {\bar s}\leq\left\lfloor\dfrac N2\right\rfloor,
+\\[8pt]
+-k_{s}, &
+\dfrac{\pi}{\Delta}<k_{\bar s}<\dfrac{2\pi}{\Delta}
+\iff \left\lceil\dfrac{N+1}{2}\right\rceil\leq {\bar s}\le N-1,
+\\[8pt]
+0, &
+k_{\bar s}=\dfrac{2\pi}{\Delta}=k_{s}
+\iff {\bar s}=N.
+\end{cases}
+\end{equation}
+Finally, one can show that
+\begin{equation}
+     k_{\bar s}'=
+\begin{cases}
+    -k_s', &s\ne N/2,\\[8pt]
+    k_s', &s= N/2.
+\end{cases}
+\end{equation}
+
+We can now return to the symmetry argument. Since $P_\Delta^{\mathrm{red}}$ is a function of $\hat T_\Delta$, and the latter commutes with both $\hat H$ and $\hat Q$, we can immediately conclude that
+\begin{equation}
+\comm\big{\hat H}{\hat P_\Delta^{\mathrm{red}}}=0,
+\qquad
+\comm\big{\hat Q}{\hat P_\Delta^{\mathrm{red}}}=0.
+\end{equation}
+Thus, the reduced lattice momentum is conserved and commutes
+with the total charge.
+
+Since these three operators commute with one another, we can
+choose a common eigenbasis of the Hamiltonian, the total charge
+operator and the reduced lattice momentum operator, including
+generalised eigenstates where necessary. This conclusion follows
+from our specific choice of the reduced lattice momentum operator;
+other choices of the logarithm need not preserve the same
+commutation relations. We can now examine the action of lattice
+translations on quantum states.
+
+\displayparagraph{Action of lattice translations on the mode $N$}
+
+\noindent Before discussing the action of lattice translations on the oscillatory modes, let us consider the mode $N$. As we have already seen, both canonical operators $\hat\Phi_N$ and $\hat\Pi_N$ are invariant under lattice translations:
+\begin{equation}
+\hat T_\Delta\hat\Phi_N\hat T_\Delta^\dagger=\hat\Phi_N,
+\qquad
+\hat T_\Delta\hat\Pi_N\hat T_\Delta^\dagger=\hat\Pi_N.
+\end{equation}
+Equivalently, they both commute with $\hat T_\Delta$. Since the canonical representation on $\mathcal H_N$ is irreducible, the unitary operator implementing translations on this sector must be proportional to the identity, namely
+\begin{equation}
+\hat T_{\Delta,N}=e^{i\gamma_N}\mathbbm 1_N,
+\quad\text{with}\quad \hat T_\Delta \equiv \hat T_{\Delta,\mathcal F} \otimes \hat T_{\Delta,N}.
+\end{equation}
+We choose the trivial representation on $\mathcal H_N$, setting $\gamma_N=0$.
+In particular, the generalised momentum eigenstates of the mode $N$ are invariant under lattice translations and hence carry zero reduced lattice momentum:
+\begin{equation}
+\hat T_\Delta\ket{\pi}_N=\ket{\pi}_N,
+\qquad
+\hat P_\Delta^{\mathrm{red}}\ket{\pi}_N=0.
+\end{equation}
+We stress that the eigenvalue $\pi$ labels the momentum $\hat\Pi_N$ (and, equivalently, the total conjugate momentum $\hat\pi=\sqrt N\,\hat\Pi_N$) conjugate to uniform field shifts, not the lattice momentum $\hat P_\Delta$.
+
+\displayparagraph{Action of lattice translations on the oscillatory modes}
+
+\noindent We shall now focus on the oscillatory sector $\mathcal F$, leaving
+the mode $N$ state implicit. Accordingly, $\ket{0}_{\mathcal F}$
+will denote the vacuum of the oscillatory modes.
+
+Having chosen the trivial representation on $\mathcal H_N$,
+we can write $\hat T_\Delta$ as acting non-trivially only on
+$\mathcal F$. Since its action commutes with $\hat H_{\mathcal F}$,
+and the vacuum $\ket{0}_{\mathcal F}$ is the unique ground state
+of $\hat H_{\mathcal F}$, it must be an eigenstate of the translation
+operator $\hat T_\Delta$, up to an overall phase.
+Moreover, since $\hat T_\Delta^N=\mathbbm 1$, this phase is an
+$N$-th root of unity. We choose the phase convention of its
+implementation on $\mathcal F$ so that
+\begin{equation}
+\hat T_\Delta\ket{0}_{\mathcal F}
+=\ket{0}_{\mathcal F}.
+\end{equation}
+Since $\hat T_\Delta=e^{-i\Delta\hat P_\Delta^{\mathrm{red}}}$,
+the invariance of the vacuum implies that its reduced lattice
+momentum eigenvalue satisfies $e^{-i\Delta p_{s'}}=1$. Within our
+chosen range of representatives, this gives $p_{s'}=0$, so that
+\begin{equation}
+\hat P_\Delta^{\mathrm{red}}\ket{0}_{\mathcal F}=0.
+\end{equation}
+
+From the defining relations of the lattice translation operator, for $s=1,\ldots,N-1$, we find
+\begin{equation}
+\begin{aligned}
+&\hat T_\Delta\left(\hat a_s^{\dagger}\ket0_\mathcal{F}\right)
+=e^{-ik_s\Delta}\hat a_s^{\dagger}\hat T_\Delta\ket0_\mathcal{F}
+=e^{-ik_s\Delta}\left(\hat a_s^{\dagger}\ket0_\mathcal{F}\right)
+\ &\longrightarrow\quad
+&\hat P_\Delta^{\mathrm{red}}\left(\hat a_s^{\dagger}\ket0_\mathcal{F}\right)= k_s'\left(\hat a_s^{\dagger}\ket0_\mathcal{F}\right),\\
+&\hat T_\Delta\left(\hat b_s^{\dagger}\ket0_\mathcal{F}\right)
+=e^{+ik_s\Delta}\hat b_s^{\dagger}\hat T_\Delta\ket0_\mathcal{F}
+=e^{+ik_s\Delta}\left(\hat b_s^{\dagger}\ket0_\mathcal{F}\right)
+\ &\longrightarrow\quad
+&\hat P_\Delta^{\mathrm{red}}\left(\hat b_s^{\dagger}\ket0_\mathcal{F}\right)= k_{\bar s}'\left(\hat b_s^{\dagger}\ket0_\mathcal{F}\right).
+\end{aligned}
+\end{equation}
+Hence, the quantum created from the vacuum by $\hat a_s^\dagger$ carries reduced lattice momentum $k_s'$, while that created by $\hat b_s^{\dagger}$ carries reduced lattice momentum $k_{\bar s}'$, according to the choice made above.
+
+\displayparagraph{The additive lattice momentum operator}
+
+\noindent We now turn to states containing more than one quantum.
+For these states, we shall introduce a distinct lattice momentum
+operator, rather than use the reduced one. To clarify the reason
+behind this choice, let us first consider a simple example. Take
+a state with two quanta,
+\begin{equation}
+\ket{p,s}_{\mathcal F}\equiv
+\hat a_p^\dagger\hat a_s^\dagger\ket0_{\mathcal F},
+\end{equation}
+and apply the lattice translation operator to it. We obtain
+\begin{equation}
+\begin{aligned}
+\hat T_\Delta\ket{p,s}_\mathcal F
+&=
+\hat T_\Delta\left(\hat a_p^\dagger\hat a_s^\dagger\ket0_{\mathcal F}\right)
+\\[8pt]
+&=
+e^{-ik_p\Delta}\hat a_p^\dagger
+\left[\hat T_\Delta\left(\hat a_s^\dagger\ket0_{\mathcal F}\right)\right]
+=
+e^{-ik_p\Delta}\hat a_p^\dagger
+\left[e^{-ik_s\Delta}\left(\hat a_s^\dagger\ket0_{\mathcal F}\right)\right]
+\\[8pt]
+&=e^{-ik_p\Delta}e^{-ik_s\Delta}\ket{p,s}_\mathcal F.
+\end{aligned}
+\end{equation}
+At this point, we can consider two possible ways of assigning
+a lattice momentum to this state.
+\begin{itemize}
+    \item The first is to combine the two exponential factors, obtaining
+\begin{equation}
+e^{-ik_p\Delta}e^{-ik_s\Delta}
+=e^{-i(k_p+k_s)\Delta}.
+\end{equation}
+Since the sum $k_p+k_s$ does not necessarily lie within the
+range of allowed Fourier wave numbers, we can use the periodicity
+of the phase to replace it with an allowed wave number $k_q$,
+with $q=1,\ldots,N$, such that
+\begin{equation}
+e^{-i(k_p+k_s)\Delta}=e^{-ik_q\Delta}.
+\end{equation}
+We can then associate with this wave number the corresponding
+reduced lattice momentum $k_q'$, according to the map defined
+above. Thus, we obtain
+\begin{equation}
+\hat T_\Delta\ket{p,s}_\mathcal F
+=e^{-ik_q\Delta}\ket{p,s}_\mathcal F
+\quad\longrightarrow\quad
+\hat P_\Delta^{\mathrm{red}}\ket{p,s}_\mathcal F
+=k_q'\ket{p,s}_\mathcal F.
+\end{equation}
+In this way, the two-quantum state is assigned the reduced
+lattice momentum $k_q'$.
+\item Alternatively, we can first replace each wave number
+separately with its corresponding reduced representative,
+$k_p'$ and $k_s'$, and combine the exponential factors only
+after this substitution. We then have
+\begin{equation}
+e^{-ik_p\Delta}e^{-ik_s\Delta}
+=e^{-ik_p'\Delta}e^{-ik_s'\Delta}
+=e^{-i(k_p'+k_s')\Delta}.
+\end{equation}
+In this case, we can simply take $k_p'+k_s'$ as the lattice
+momentum of the two-quantum state. This is a legitimate
+choice, since the lattice translation operator depends on
+the momentum only through its exponential, and therefore
+does not require the momentum eigenvalue itself to lie within
+the reduced range.
+\end{itemize}
+Although the reduced lattice momentum assigns to each state
+a representative within the chosen interval, and is particularly
+useful for describing the contribution of individual quanta,
+the second prescription is more natural when dealing with
+states containing an arbitrary number of quanta. In this
+approach, each quantum contributes its own reduced momentum
+to the total lattice momentum, and these contributions are
+simply added, without requiring the resulting sum to remain
+within the reduced range.
+
+This suggests defining a lattice momentum operator that acts
+on each creation operator by assigning it the reduced momentum
+of the corresponding one-quantum state, and whose eigenvalues
+on multi-quantum states are obtained by adding these individual
+contributions. 
+We therefore introduce a distinct generator,
+the ``additive'' lattice momentum operator, denoted by
+$\hat P_\Delta^{\mathrm{add}}$. We define it through the
+commutation relations
+\begin{equation}
+\comm\big{\hat P_\Delta^{\mathrm{add}}}{\hat a_s^\dagger}
+=k_s'\,\hat a_s^\dagger,
+\qquad
+\comm\big{\hat P_\Delta^{\mathrm{add}}}{\hat b_s^\dagger}
+=k_{\bar s}'\,\hat b_s^\dagger,
+\end{equation}
+together with the choice
+\begin{equation}
+\hat P_\Delta^{\mathrm{add}}\ket0_{\mathcal F}=0.
+\end{equation}
+Consider an eigenstate $\ket{p_\mathcal F}_\mathcal F$ of $\hat P_\Delta^{\mathrm{add}}$, with eigenvalue $p_\mathcal F$. We obtain
+\begin{equation}
+\begin{aligned}
+\hat P_\Delta^{\mathrm{add}}\left(\hat a_s^{\dagger}\ket{p_\mathcal F}_\mathcal F\right)
+&=\hat a_s^{\dagger}\hat P_\Delta^{\mathrm{add}}\ket{p_\mathcal F}_\mathcal F+k_s'\hat a_s^{\dagger}\ket{p_\mathcal F}_\mathcal F
+=(p_\mathcal F+k_s')\left(\hat a_s^{\dagger}\ket{p_\mathcal F}_\mathcal F\right),\\
+\hat P_\Delta^{\mathrm{add}}\left(\hat b_s^{\dagger}\ket{p_\mathcal F}_\mathcal F\right)
+&=\hat b_s^{\dagger}\hat P_\Delta^{\mathrm{add}}\ket {p_\mathcal F}_{\mathcal F}+k_{\bar s}'\hat b_s^{\dagger}\ket{p_\mathcal F}_\mathcal F
+=(p_\mathcal F+k_{\bar s}')\left(\hat b_s^{\dagger}\ket{p_\mathcal F}_\mathcal F\right).
+\end{aligned}
+\end{equation}
+These relations make precise the assignment introduced above:
+the creation operator $\hat a_s^\dagger$ creates a quantum
+carrying reduced lattice momentum $k_s'$, while
+$\hat b_s^\dagger$ creates one carrying reduced lattice
+momentum $k_{\bar s}'$. Conversely, since
+$\hat P_\Delta^{\mathrm{add}}$ is self-adjoint, taking the
+adjoints of the commutation relations gives
+\begin{equation}
+\comm\big{\hat P_\Delta^{\mathrm{add}}}{\hat a_s}
+=-k_s'\hat a_s,
+\qquad
+\comm\big{\hat P_\Delta^{\mathrm{add}}}{\hat b_s}
+=-k_{\bar s}'\hat b_s.
+\end{equation}
+Thus, the annihilation operators $\hat a_s$ and $\hat b_s$
+remove quanta carrying reduced lattice momenta $k_s'$ and
+$k_{\bar s}'$, respectively.
+
+The eigenvalues of $\hat P_\Delta^{\mathrm{add}}$ are not
+necessarily restricted to the interval chosen for the reduced
+lattice momentum. Indeed, since each quantum contributes a
+momentum $k_s'$ or $k_{\bar s}'$, and all these contributions
+are integer multiples of $2\pi/(N\Delta)$, the eigenvalue
+associated with a state containing an arbitrary number of
+quanta must have the form
+\begin{equation}
+p_{\mathcal F}=\frac{2\pi l}{N\Delta},
+\qquad l\in\mathbb Z.
+\end{equation}
+The integer $l$ is therefore not necessarily restricted to
+the range previously chosen for $s'$. This causes no
+inconsistency, since the translation operator depends on
+$p_{\mathcal F}$ only through its exponential:
+\begin{equation}
+e^{-i\Delta p_{\mathcal F}}
+=e^{-i2\pi \frac{l}{N}}.
+\end{equation}
+Consequently, the value of $l$ modulo $N$ determines the corresponding translation phase and, in turn, the reduced lattice momentum associated with the additive one.
+
+The additive lattice momentum operator can now be written
+explicitly in terms of the number operators, by summing the
+contributions of all individual quanta:
+\begin{equation}
+\hat P_\Delta^{\mathrm{add}}
+=
+\sum_{s=1}^{N-1}
+\left(
+k_s'\hat N_{a_s}
++k_{\bar s}'\hat N_{b_s}
+\right),
+\end{equation}
+where the contribution of the $s$-sector, for $s=1,\ldots,N-1$, is
+\begin{equation}
+\hat P_{\Delta,s}^{\mathrm{add}}
+\equiv
+k_s'\hat N_{a_s}
++k_{\bar s}'\hat N_{b_s},
+\qquad
+\hat P_\Delta^{\mathrm{add}}
+=
+\sum_{s=1}^{N-1}\hat P_{\Delta,s}^{\mathrm{add}}.
+\end{equation}
+The sum above includes only the oscillatory modes. The mode
+$N$, being invariant under lattice translations, does not
+require a non-vanishing contribution to the additive lattice
+momentum. Indeed, the translation symmetry alone would allow
+its generator to have eigenvalues that are integer multiples
+of $2\pi/\Delta$. We choose nevertheless the zero representative, so that
+the additive lattice momentum acts as the zero operator on
+$\mathcal H_N$:
+\begin{equation}
+\hat P_{\Delta,N}^{\mathrm{add}}\equiv 0.
+\end{equation}
+Since the Hamiltonian is a sum of independent sector
+contributions, each sector lattice momentum is separately
+conserved:
+\begin{equation}
+\comm\big{\hat H}{\hat P_{\Delta,s}^{\mathrm{add}}}
+=
+\comm\big{\hat H_s}{\hat P_{\Delta,s}^{\mathrm{add}}}
+=0.
+\end{equation}
+Similarly, we find also
+\begin{equation}
+\comm\big{\hat Q}{\hat P_{\Delta,s}^{\mathrm{add}}}
+=
+\comm\big{\hat Q_s}{\hat P_{\Delta,s}^{\mathrm{add}}}
+=0.
+\end{equation}
+
+\displayparagraph{A convenient redefinition of the $b$\text{\normalfont-}operators}
+
+\noindent It may seem unsatisfactory that the two operators
+$\hat a_s^\dagger$ and $\hat b_s^\dagger$ create quanta with
+different lattice momenta. However, this is a consequence
+of the way the two families of operators are labelled, and
+can be avoided by a suitable redefinition of the $b$-operators.
+
+Recalling that, for $s=1,\ldots,N-1$, the
+index $\bar s=N-s$ satisfies
+$k_{\bar s}=2\pi/\Delta-k_s$ and $\omega_{\bar s}=\omega_s$,
+and using $x_j=\Delta j$, we have
+$e^{ik_{\bar s}\Delta}=e^{-ik_s\Delta}$ and
+$e^{ik_{\bar s}x_j}=e^{-ik_sx_j}$.
+This suggests introducing the relabelled operators
+\begin{equation}
+\hat{\tilde b}_s\equiv\hat b_{\bar s},
+\qquad
+\hat{\tilde b}_s^\dagger\equiv\hat b_{\bar s}^\dagger.
+\end{equation}
+This redefinition preserves the canonical commutation
+relations, since
+\begin{equation}
+\comm\big{\hat{\tilde b}_s}{\hat{\tilde b}_r^\dagger}
+=\delta_{sr},
+\end{equation}
+and the redefined operators continue to commute with all
+the $a$-operators.
+
+Starting from the Fourier expansions of the field and
+conjugate momentum in the Schr\"odinger picture, and
+relabelling the index in the $b$-mode contributions, we obtain
+\begin{equation}
+\hat\phi_j
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\frac1{\sqrt{2\omega_s}}
+\left(
+\hat a_s e^{ik_sx_j}
++\hat{\tilde b}_s^\dagger e^{-ik_sx_j}
+\right)
++\frac{\hat\Phi_N}{\sqrt N},
+\end{equation}
+\begin{equation}
+\hat\pi_j
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+-i\sqrt{\frac{\omega_s}{2}}
+\left(
+\hat{\tilde b}_s e^{ik_sx_j}
+-\hat a_s^\dagger e^{-ik_sx_j}
+\right)
++\frac{\hat\Pi_N}{\sqrt N}.
+\end{equation}
+In the Heisenberg picture, these expansions acquire the
+corresponding time dependence:
+\begin{equation}
+\hat\phi_j(t)
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\frac1{\sqrt{2\omega_s}}
+\left\{
+\hat a_s e^{-i(\omega_st-k_sx_j)}
++\hat{\tilde b}_s^\dagger e^{+i(\omega_st-k_sx_j)}
+\right\}
++\frac{\hat\Phi_N(t)}{\sqrt N},
+\end{equation}
+\begin{equation}
+\hat\pi_j(t)
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+-i\sqrt{\frac{\omega_s}{2}}
+\left\{
+\hat{\tilde b}_s e^{-i(\omega_st-k_sx_j)}
+-\hat a_s^\dagger e^{i(\omega_st-k_sx_j)}
+\right\}
++\frac{\hat\Pi_N}{\sqrt N}.
+\end{equation}
+
+The effect of this redefinition is particularly clear from
+the transformation of the creation operators under lattice
+translations, which now reads
+\begin{equation}
+\hat T_\Delta\hat a_s^\dagger\hat T_\Delta^\dagger=e^{-ik_s\Delta}\hat a_s^\dagger,\qquad
+\hat T_\Delta\hat{\tilde b}_s^\dagger\hat T_\Delta^\dagger
+=
+\hat T_\Delta\hat b_{\bar s}^\dagger\hat T_\Delta^\dagger
+=e^{+ik_{\bar s}\Delta}\hat b_{\bar s}^\dagger
+=e^{-ik_s\Delta}\hat{\tilde b}_s^\dagger.
+\end{equation}
+Thus, the two families of creation operators transform in
+the same way under lattice translations. Correspondingly,
+their commutation relations with the additive lattice
+momentum operator are
+\begin{equation}
+\comm\big{\hat P_\Delta^{\mathrm{add}}}{\hat a_s^\dagger}
+=k_s'\hat a_s^\dagger,
+\qquad
+\comm\big{\hat P_\Delta^{\mathrm{add}}}{\hat{\tilde b}_s^\dagger}
+=k_s'\hat{\tilde b}_s^\dagger.
+\end{equation}
+Consequently, the two creation operators create quanta
+with the same reduced lattice momentum $k_s'$, while
+their charges remain opposite. This difference in charge
+is unaffected by the redefinition, which only changes the
+labelling of the $b$-operators.
+
+\subsection{Summary of the main operators in the redefined notation}
+
+We conclude by summarising the expressions of the
+Hamiltonian, the additive lattice momentum and the total
+$U(1)$ charge in the redefined notation. An important point
+is that the redefinition ${\tilde b}_s\equiv b_{\bar s}$
+changes the pairing of the operators within each normal-mode
+sector. More precisely, the original contribution of mode $s$
+involves $a_s$ and $b_s={\tilde b}_{\bar s}$,
+rather than $a_s$ and ${\tilde b}_s$. However, since
+we are considering sums over all oscillatory modes, we can
+relabel the dummy summation index and reorganise the total
+operators in terms of pairs $( a_s,{\tilde b}_s)$.
+We denote these regrouped contributions by calligraphic
+symbols, to distinguish them from the original normal-mode
+contributions. Throughout this subsection, the index $s$
+runs over the oscillatory modes, $s=1,\ldots,N-1$.
+
+The Hamiltonian is initially decomposed into the
+oscillatory-mode and free-mode contributions:
+\begin{equation}
+\hat H=\sum_{s=1}^{N-1}\hat H_s+\hat H_N,
+\qquad
+\hat H_s=
+\hat\Pi_s^\dagger\hat\Pi_s
++\omega_s^2\hat\Phi_s^\dagger\hat\Phi_s,
+\qquad
+\hat H_N=\hat\Pi_N^\dagger\hat\Pi_N.
+\end{equation}
+In terms of the redefined operators, each original
+normal-mode contribution reads
+\begin{equation}
+\hat H_s
+=\omega_s\left(
+\hat N_{a,s}+\hat N_{b,s}+1
+\right)
+=\omega_s\left(
+\hat N_{a,s}+\hat N_{\tilde b,\bar s}+1
+\right).
+\end{equation}
+Using $\omega_{\bar s}=\omega_s$ and relabelling the dummy
+summation index in the contribution involving the
+$\tilde b$-number operators, we can equivalently reorganise
+the total Hamiltonian as
+\begin{equation}
+\hat H=\sum_{s=1}^{N-1}\hat{\mathcal H}_s+\hat H_N,
+\qquad
+\hat{\mathcal H}_s
+\equiv
+\omega_s\left(
+\hat N_{a,s}+\hat N_{\tilde b,s}+1
+\right).
+\end{equation}
+The contributions $\hat{\mathcal H}_s$ therefore correspond
+to the regrouped pairs $( a_s,{\tilde b}_s)$, and
+should not be confused with the original normal-mode
+contributions $\hat H_s$. The commutation relations with
+the creation operators are
+\begin{equation}
+\comm\big{\hat H}{\hat a_s^\dagger}
+=\omega_s\hat a_s^\dagger,
+\qquad
+\comm\big{\hat H}{\hat{\tilde b}_s^\dagger}
+=\omega_s\hat{\tilde b}_s^\dagger.
+\end{equation}
+
+The additive lattice momentum can be reorganised in the
+same way. Starting from its original decomposition,
+\begin{equation}
+\hat P_\Delta^{\mathrm{add}}
+=
+\sum_{s=1}^{N-1}
+\left(
+k_s'\hat N_{a,s}
++k_{\bar s}'\hat N_{b,s}
+\right)
++\hat P_{\Delta,N}^{\mathrm{add}},
+\qquad
+\hat P_{\Delta,N}^{\mathrm{add}}=0,
+\end{equation}
+and using $\hat N_{b,s}=\hat N_{\tilde b,\bar s}$,
+we can relabel the dummy index in the second term and obtain
+\begin{equation}
+\hat P_\Delta^{\mathrm{add}}
+=\sum_{s=1}^{N-1}\hat{\mathcal P}_s,
+\qquad
+\hat{\mathcal P}_s
+\equiv
+k_s'\left(
+\hat N_{a,s}+\hat N_{\tilde b,s}
+\right).
+\end{equation}
+Both families of creation operators consequently satisfy
+\begin{equation}
+\comm\big{\hat P_\Delta^{\mathrm{add}}}{\hat a_s^\dagger}
+=k_s'\hat a_s^\dagger,
+\qquad
+\comm\big{\hat P_\Delta^{\mathrm{add}}}{\hat{\tilde b}_s^\dagger}
+=k_s'\hat{\tilde b}_s^\dagger.
+\end{equation}
+Moreover, each regrouped contribution is separately
+conserved:
+\begin{equation}
+\comm\big{\hat H}{\hat{\mathcal P}_s}
+=\comm\big{\hat{\mathcal H}_s}{\hat{\mathcal P}_s}
+=0.
+\end{equation}
+
+Finally, the total $U(1)$ charge, originally written as
+\begin{equation}
+\hat Q=\sum_{s=1}^{N-1}\hat Q_s+\hat Q_N,
+\qquad
+\hat Q_s=\hat N_{a,s}-\hat N_{b,s}
+=\hat N_{a,s}-\hat N_{\tilde b,\bar s},
+\qquad
+\hat Q_N=-i\left(
+\hat\Phi_N\hat\Pi_N
+-\hat\Phi_N^\dagger\hat\Pi_N^\dagger
+\right),
+\end{equation}
+can be expressed, after the same redefinition and
+relabelling of the dummy summation index, as
+\begin{equation}
+\hat Q=\sum_{s=1}^{N-1}\hat{\mathcal Q}_s+\hat Q_N,
+\qquad
+\hat{\mathcal Q}_s
+\equiv
+\hat N_{a,s}-\hat N_{\tilde b,s},
+\end{equation}
+and we have
+\begin{equation}
+\comm\big{\hat H}{\hat{\mathcal Q}_s}
+=\comm\big{\hat{\mathcal H}_s}{\hat{\mathcal Q}_s}
+=0,
+\qquad
+\comm\big{\hat{\mathcal P}_s}{\hat{\mathcal Q}_s}
+=0.
+\end{equation}
+Its commutation relations with the creation operators are
+\begin{equation}
+\comm\big{\hat Q}{\hat a_s^\dagger}
+=+\hat a_s^\dagger,
+\qquad
+\comm\big{\hat Q}{\hat{\tilde b}_s^\dagger}
+=-\hat{\tilde b}_s^\dagger.
+\end{equation}
+
+The above commutation relations allow us to identify the
+quantum numbers associated with the quanta created by the
+two families of operators:
+\begin{itemize}
+    \item $\hat a_s^\dagger$ creates a quantum with energy
+    $\omega_s$, reduced lattice momentum $k_s'$ and charge
+    $+1$; 
+    $\hat a_s$ annihilates such a quantum;
+
+    \item $\hat{\tilde b}_s^\dagger$ creates a quantum with
+    energy $\omega_s$, reduced lattice momentum $k_s'$ and
+    charge $-1$;
+    $\hat{\tilde b}_s$ annihilates such
+    a quantum.
+\end{itemize}
+Thus, the redefinition allows us to associate each pair
+$( a_s,{\tilde b}_s)$ with two types of quanta
+having the same energy and lattice momentum, but opposite
+charges. The free mode $N$ remains separate, with its
+contributions given by $\hat H_N$, $\hat P_{\Delta,N}^{\mathrm{add}}=0$
+and $\hat Q_N$, as discussed above.
+
+If a mass term is introduced, so that
+$\omega_N\equiv\Omega_0>0$, the mode $N$ also becomes an
+ordinary harmonic oscillator and admits its own creation
+and annihilation operators. Since $\bar N=N$ and $k_N'=0$,
+the sums above can be extended to include $s=N$, yielding
+\begin{equation}
+\hat H_N = \hat{\mathcal H}_N =\Omega_0
+\left(\hat N_{a,N}+\hat N_{\tilde b,N}+1\right),
+\qquad
+\hat Q_N= \hat{\mathcal Q}_N=\hat N_{a,N}-\hat N_{\tilde b,N},
+\qquad
+\hat P_{\Delta,N}^{\mathrm{add}}= \hat{\mathcal P}_N=0.
+\end{equation}
+Its contribution to the lattice momentum nevertheless
+remains zero, since the mode is invariant under lattice
+translations.
+
+\subsection[Brief digression on interactions]{Brief digression on interactions \textnormal{\small (preliminary draft)}}
+
+In our free theory, time evolution does not create quanta, nor mix sectors with different $s$. It does not even transfer them between the $a$ and $b$ modes within the same $s$ sector. Then $n_s$ and $m_s$ are conserved for each $s$, implying that also $n\equiv\sum_{s=1}^{N-1}n_s$ and $m\equiv\sum_{s=1}^{N-1}m_s$ are conserved. In an interacting theory, different sectors can mix: thus $n_s$ and $m_s$ are no longer conserved. However, $n$ and $m$ might remain constant, but we need to clarify a few points.
+\begin{itemize}
+    \item  Even in the free theory, the proper labels for the Hamiltonian eigenstates would be
+\begin{equation}
+E_s\equiv\omega_s(n_s+1),\quad\text{since}\quad\hat H_s=\omega_s(\hat N_s+1),
+\end{equation}
+but we use $n_s$ for the sake of simplicity. In an interacting theory, however, $\hat N_s$ need not
+commute with the full Hamiltonian $\hat H$, so the number
+of quanta in each sector is not necessarily conserved. Moreover, since in general $\comm\big{\hat H}{\hat N}\ne0$, the total number of quanta is not generally conserved either, and therefore becomes a dynamical variable.
+\item By contrast, $m_s$ is the eigenvalue of the operator $\hat Q_s$. In an interacting theory, even if $m_s$ is not conserved, $m$ is constant if the associated operator $\hat Q$ commutes with $\hat H$. A suitable basis of eigenstates of $\hat H$ should then look like $\ket{E,m;\ldots}$, where the numbers $E$ and $m$ denote the eigenvalues of $\hat H$ and $\hat Q$. There may be other quantum numbers to specify as well.
+\item For example, as in SQED, we could introduce a ``discrete gauge field'' to implement a local $U(1)$ symmetry acting on the site variables $\phi_j$, namely $\phi_j \longrightarrow e^{-i\alpha_j}\phi_j$. The corresponding symmetry group would then be $U(1)^N$, with the transformations defined in the site basis rather than in the normal-mode basis. In this case, the $U(1)^N$ symmetry associated with the normal modes would no longer be preserved, while the global $U(1)$ symmetry could be kept intact, giving rise to the corresponding global Noether charge $\hat Q$. Therefore, since $\hat Q=\hat N_a-\hat N_b$ with $\hat N_a=\sum_s\hat N_{a_s}$ and $\hat N_b=\sum_s\hat N_{b_s}$, the eigenvalue $m$ depends only on the difference $n_a-n_b$. At fixed $m$, we can create pairs of type-$a$ and type-$b$ quanta without changing the total charge. The total energy, however, must remain equal to $E$, since we started from an initial state $\ket{E,m,\ldots}$. 
+\end{itemize}
+A few remarks.
+\begin{itemize}
+\item In an interacting theory, in general, the Fourier decomposition no longer decouples the system. The free normal modes can now mix.
+\item We have introduced a new field -- the discrete gauge field -- which carries energy and, depending on the theory, possibly charge. Its quanta must be included in the quantum state $\ket{E,m,\ldots}$.
+\item In SQED and in our model, there are only two types of elementary charged quanta, with charges $+1$ and $-1$. The gauge field itself is not charged. More precisely, its quanta do not carry charge and therefore do not contribute to the charge balance. They do, however, carry energy, which must be taken into account.
+\item In the free theory, the $U(1)^N$ symmetry discussed above is formally analogous to a local $U(1)$ symmetry in Fourier space, namely $\Phi_s \longrightarrow e^{-i\theta_s}\Phi_s$.
+\end{itemize}
+This discussion is intended only to suggest some possible ideas, and some of these observations may require further refinement. I am not entirely sure that all the statements are correct or that they have been presented in the most appropriate way.
+
+\subsection[The real-field case]{The real-field case \textnormal{\small (preliminary draft)}}
+
+The discussion in this section is intentionally less rigorous
+and less detailed than in the preceding sections. Our aim is to briefly collect the main results for the real-field case,
+mainly by imposing the reality condition on the results already
+obtained for the more general complex-field theory, while also
+drawing on the results derived directly for the real harmonic chain model.
+
+We require both
+the field and its canonical conjugate momentum to be
+Hermitian:
+\begin{equation}
+\phi_j^*=\phi_j,
+\quad
+\pi_j^*=\pi_j
+\quad\longrightarrow\quad
+\hat\phi_j^\dagger=\hat\phi_j,
+\quad
+\hat\pi_j^\dagger=\hat\pi_j.
+\end{equation}
+This implies
+the following reality conditions on the normal-mode
+coordinates and conjugate momenta:
+\begin{equation}
+\Phi_{\bar s}=\Phi_s^*,
+\quad
+\Pi_{\bar s}=\Pi_s^*
+\quad\longrightarrow\quad
+\hat\Phi_{\bar s}=\hat\Phi_s^\dagger,
+\quad
+\hat\Pi_{\bar s}=\hat\Pi_s^\dagger,
+\end{equation}
+The mode $s=N$ is always self-conjugate, i.e. real,
+as well as the mode $s=N/2$
+when $N$ is even. The remaining modes are organised into the
+non-self-conjugate pairs $(s,\bar s)$, with $s=1,\ldots,\left\lfloor\frac{N-1}2\right\rfloor$.
+Recalling the classical equations of motion,
+for $s=1,\ldots,N-1$ we can write
+\begin{equation}
+\Phi_s(t)=A_se^{-i\omega_st}+B_s^*e^{+i\omega_st},
+\qquad
+\Phi_s^*(t)=A_s^*e^{+i\omega_st}+B_se^{-i\omega_st}.
+\end{equation}
+The reality condition $\Phi_{\bar s}=\Phi_s^*$
+then requires
+\begin{equation}
+A_{\bar s}=B_s,
+\qquad
+B_{\bar s}^*=A_s^*.
+\end{equation}
+Thus, the amplitudes associated with each non-self-conjugate
+pair of modes $(s,\bar s)$ are not independent. When $N$ is even, the self-conjugate mode
+$s=N/2$ satisfies $A_{N/2}=B_{N/2}$, so that its solution
+is real.
+Substituting these solutions into the Fourier expansion
+of the field, we obtain
+\begin{equation}
+\begin{aligned}
+    \phi_j(t)&=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\Big\{A_se^{-i\omega_st}+B_s^*e^{+i\omega_st}\Big\}e^{ik_sx_j}
++\frac{\Phi_N(t)}{\sqrt N}\\
+&
+\begin{split}
+    =\frac1{\sqrt N}\sum_{s=1}^{\left\lfloor\frac{N-1}2\right\rfloor}
+\Big\{
+A_se^{-i(\omega_st-k_sx_j)}
++A_s^*e^{i(\omega_st-k_sx_j)}
++
+B_s^*e^{+i(\omega_st+k_sx_j)}
++B_se^{-i(\omega_st+k_sx_j)}
+\Big\}\\
++\frac1{\sqrt N}\Big\{\Phi_N(t)+ (-1)^j\Phi_{N/2}(t)\,\delta_{N\mathrm{mod}2}\Big\}
+\end{split}\\
+&=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\Big\{A_se^{-i(\omega_st-k_sx_j)}+B_s^*e^{+i(\omega_st+k_sx_j)}\Big\}
++\frac{\Phi_N(t)}{\sqrt N}\\
+&=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\Big\{A_se^{-i(\omega_st-k_sx_j)}+B_{\bar s}^*e^{+i(\omega_st-k_sx_j)}\Big\}
++\frac{\Phi_N(t)}{\sqrt N}\\
+&=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\Big\{A_se^{-i(\omega_st-k_sx_j)}+A_s^*e^{+i(\omega_st-k_sx_j)}\Big\}
++\frac{\Phi_N(t)}{\sqrt N}.
+\end{aligned}
+\end{equation}
+
+Upon quantisation, the corresponding amplitudes are
+identified as
+\begin{equation}
+A_s\longrightarrow\frac{\hat a_s}{\sqrt{2\omega_s}},
+\qquad
+B_{\bar s}^*\longrightarrow
+\frac{\hat{\tilde b}_s^\dagger}{\sqrt{2\omega_s}}.
+\end{equation}
+The reality condition therefore gives
+\begin{equation}
+\hat{\tilde b}_s=\hat a_s,
+\qquad
+\hat{\tilde b}_s^\dagger=\hat a_s^\dagger.
+\end{equation}
+Consequently, only one family of independent creation and
+annihilation operators is needed to describe the real field.
+The normal-mode operators become
+\begin{equation}
+\hat\Phi_s=
+\frac1{\sqrt{2\omega_s}}
+\left(\hat a_s+\hat a_{\bar s}^\dagger\right),
+\qquad
+\hat\Pi_s=
+-i\sqrt{\frac{\omega_s}{2}}
+\left(\hat a_{\bar s}-\hat a_s^\dagger\right).
+\end{equation}
+As expected, the normal-mode operators associated with
+the self-conjugate modes are Hermitian: this applies to
+$\hat\Phi_N$ and $\hat\Pi_N$, and, when $N$ is even,
+also to $\hat\Phi_{N/2}$ and $\hat\Pi_{N/2}$.
+
+Thus, the field and conjugate momentum operators in the
+Schr\"odinger picture are
+\begin{equation}
+\hat\phi_j
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\frac1{\sqrt{2\omega_s}}
+\left(
+\hat a_se^{ik_sx_j}
++\hat a_s^\dagger e^{-ik_sx_j}
+\right)
++\frac{\hat\Phi_N}{\sqrt N},
+\end{equation}
+\begin{equation}
+\hat\pi_j
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+-i\sqrt{\frac{\omega_s}{2}}
+\left(
+\hat a_se^{ik_sx_j}
+-\hat a_s^\dagger e^{-ik_sx_j}
+\right)
++\frac{\hat\Pi_N}{\sqrt N}.
+\end{equation}
+In the Heisenberg picture, the corresponding expansions
+are
+\begin{equation}
+\hat\phi_j(t)
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+\frac1{\sqrt{2\omega_s}}
+\left\{
+\hat a_se^{-i(\omega_st-k_sx_j)}
++\hat a_s^\dagger e^{+i(\omega_st-k_sx_j)}
+\right\}
++\frac{\hat\Phi_N(t)}{\sqrt N},
+\end{equation}
+\begin{equation}
+\hat\pi_j(t)
+=\frac1{\sqrt N}\sum_{s=1}^{N-1}
+-i\sqrt{\frac{\omega_s}{2}}
+\left\{
+\hat a_se^{-i(\omega_st-k_sx_j)}
+-\hat a_s^\dagger e^{+i(\omega_st-k_sx_j)}
+\right\}
++\frac{\hat\Pi_N(t)}{\sqrt N},
+\end{equation}
+where
+\begin{equation}
+\hat\Phi_N(t)=\hat\Phi_N(0)+\hat\Pi_Nt,
+\qquad
+\hat\Pi_N(t)=\hat\Pi_N(0).
+\end{equation}
+
+We can now express the Hamiltonian in terms of the
+independent creation and annihilation operators. For the
+real field, it is
+\begin{equation}
+\hat H^{\mathrm{real}} \equiv
+\frac12\sum_{s=1}^{N}
+\hat H_s
+=
+\frac12\sum_{s=1}^{N-1}
+\hat{\mathcal{H}}_s + \frac12\hat H_N.
+\end{equation}
+For each non-self-conjugate pair $(s,\bar s)$, the
+corresponding contribution is precisely
+\begin{equation}
+    \hat H_s =
+\hat\Pi_s^\dagger\hat\Pi_s
++\omega_s^2\hat\Phi_s^\dagger\hat\Phi_s
+=  \omega_s\left(\hat N_{a,s} + \hat N_{a,\bar s} + 1\right) \quad\implies\quad \hat H_{(s,\bar s)}^{\mathrm{real}}
+\equiv \frac12 \left(\hat H_s + \hat H_{\bar s}\right) = \hat H_s
+\end{equation}
+\begin{equation}
+    \hat{\mathcal{H}}_{s}= \omega_s\left(\hat N_{a,s} + \hat N_{\tilde b,s} + 1\right) = 2\omega_s\left(\hat N_{a,s} + \frac12\right) \quad\implies\quad
+    \hat{\mathcal{H}}_{(s,\bar s)}^{\mathrm{real}} \equiv 
+\frac12 \left(\hat{\mathcal{H}}_{s} + \hat{\mathcal{H}}_{\bar s}\right) = \hat H_s
+\end{equation}
+where $\hat N_{a,s}=\hat a_s^\dagger\hat a_s$.
+The mode $N$ contributes
+\begin{equation}
+\hat H_N^{\mathrm{real}}\equiv\frac12\hat H_N=\frac12\hat\Pi_N^2.
+\end{equation}
+When $N$ is even, the self-conjugate mode $N/2$
+contributes an additional harmonic-oscillator Hamiltonian:
+\begin{equation}
+\hat H_{N/2}^{\mathrm{real}}
+\equiv \frac12 \hat H_{N/2} = \frac12\left(
+\hat\Pi_{N/2}^2+\omega_{N/2}^2\hat\Phi_{N/2}^2
+\right)
+=\omega_{N/2}
+\left(\hat N_{a,N/2}+\frac12\right)=\frac12\hat{\mathcal{H}}_{N/2}.
+\end{equation}
+Collecting the contributions of the independent modes,
+the Hamiltonian of the real field becomes
+\begin{equation}
+    \hat H^{\mathrm{real}} = \sum_{s=1}^{\left\lfloor\frac{N-1}{2}\right\rfloor} \hat H_s + \frac12\hat H_N+\frac12\hat H_{N/2}\delta_{N\mathrm{mod}2}.
+\end{equation}
+
+We define the additive lattice momentum operator as
+\begin{equation}
+\hat P_\Delta^{\mathrm{add,\,real}}
+\equiv\frac12\sum_{s=1}^{N-1} \hat{\mathcal{P}}_s,
+\qquad
+\hat{\mathcal P}_s
+=k_s'\left(\hat N_{a,s}+\hat N_{\tilde b,s}\right)
+=2k_s'\hat N_{a,s}.
+\end{equation}
+In particular, for a non-self-conjugate pair, i.e. $s=1,\ldots,\left\lfloor\frac{N-1}{2}\right\rfloor$, we have
+$k_s'=k_s$ and $k_{\bar s}'=-k_s$, so that
+\begin{equation}
+\hat P_{\Delta,(s,\bar s)}^{\mathrm{add,\,real}}
+\equiv \frac12 \left(\hat{\mathcal{P}}_s + \hat{\mathcal{P}}_{\bar s}\right) = k_s\left(
+\hat N_{a,s}-\hat N_{a,\bar s}
+\right) = \hat P_{\Delta,s}^{\mathrm{add}}.
+\end{equation}
+If $N$ is even, the mode $N/2$ provides the additional
+contribution
+\begin{equation}
+\hat P_{\Delta,N/2}^{\mathrm{add,\,real}}
+\equiv \frac12 \hat{\mathcal{P}}_{N/2}=\frac{\pi}{\Delta}\hat N_{a,N/2}=\frac12 \hat P_{\Delta,N/2}^{\mathrm{add}}.
+\end{equation}
+The mode $N$ carries no lattice momentum. Accounting only for the independent contributions, the additive lattice momentum operator of the real field is then
+\begin{equation}
+    \hat P_\Delta^{\mathrm{add,\,real}}
+=\sum_{s=1}^{\left\lfloor\frac{N-1}{2}\right\rfloor} \hat P_{\Delta,s}^{\mathrm{add}} +\frac12\hat P_{\Delta,N/2}^{\mathrm{add}}\delta_{N\mathrm{mod}2}
+\end{equation}
+
+We finally note that the global $U(1)$ charge of the complex-field
+theory vanishes in the real-field limit. In fact, $\hat{\tilde b}_s=\hat a_s$ implies
+\begin{equation}
+\hat{\mathcal{Q}}_s
+=
+\hat N_{a,s}-\hat N_{\tilde b,s}
+=0,
+\end{equation}
+whereas
+\begin{equation}
+    \hat Q_N= i\left(
+\hat\Phi_N^\dagger\hat\Pi_N^\dagger
+-\hat\Phi_N\hat\Pi_N
+\right) = 0
+\end{equation}
+since both $\hat\Phi_N$ and $\hat\Pi_N$ are
+Hermitian. As a consequence, we obtain that
+\begin{equation}
+    \hat Q = \sum_{s=1}^{N-1}\hat{\mathcal{Q}}_s + \hat Q_N = 0.
+    \end{equation}
+
+Nevertheless, each non-self-conjugate pair
+$(s,\bar s)$ possesses its own continuous rotational
+symmetry. In terms of the normal-mode operators, this
+corresponds to
+\begin{equation}
+\hat\Phi_s\longrightarrow e^{i\theta_s}\hat\Phi_s,
+\qquad
+\hat\Pi_s\longrightarrow e^{-i\theta_s}\hat\Pi_s,
+\end{equation}
+and the associated conserved generator is
+\begin{equation}
+\hat Q_{(s,\bar s)}
+=i\left(
+\hat\Phi_s^\dagger\hat\Pi_s^\dagger-\hat\Phi_s\hat\Pi_s
+\right)=\hat N_{a,s}-\hat N_{a,\bar s},
+\qquad
+\comm\big{\hat H}{\hat Q_{(s,\bar s)}}=0.
+\end{equation}
+It measures the difference between the numbers of quanta
+with opposite lattice momenta in the pair $(s,\bar s)$.
+In particular,
+\begin{equation}
+\comm\big{\hat Q_{(s,\bar s)}}{\hat a_s^\dagger}
+=\hat a_s^\dagger,
+\qquad
+\comm\big{\hat Q_{(s,\bar s)}}{\hat a_{\bar s}^\dagger}
+=-\hat a_{\bar s}^\dagger.
+\end{equation}
+The corresponding unitary transformation is generated by
+$\hat U_{(s,\bar s)}(\theta_s)
+=e^{-i\theta_s\hat Q_{(s,\bar s)}}$.
+
+The connection between these conserved generators and
+the lattice momentum is now explicit. Combining the
+contributions of all non-self-conjugate pairs, we obtain
+\begin{equation}
+\hat P_\Delta^{\mathrm{add,\,real}}
+=
+\sum_{s=1}^{\left\lfloor\frac{N-1}{2}\right\rfloor}k_s\hat Q_{(s,\bar s)}
++ \frac{\pi}{\Delta}\hat N_{a,N/2}\delta_{N\mathrm{mod}2}.
+\end{equation}
+Thus, apart from the possible contribution of the
+self-conjugate mode $N/2$, the lattice momentum is a
+linear combination of the conserved generators associated
+with the rotational symmetries of the non-self-conjugate
+normal-mode pairs.
+
+\subsection[The continuum limit]{The continuum limit \textnormal{\small (working notes)}}
+
+In the continuum limit, the Lagrangian becomes
+\begin{equation}
+    L = \int_\ell \dd x \,\left(
+\left|{\partial_t\phi(x,t)}\right|^2
+-v^2\left|{\partial_x\phi(x,t)}\right|^2
+\right)
+\end{equation} 
+and describes a free (real or complex) scalar field, whose equation of motion is precisely the d'Alembert equation 
+\begin{equation}
+{\partial_t^2\phi(x,t)}=v^2{\partial_x^2\phi(x,t)} \quad\iff\quad \Box\,\phi(x,t)= 0.
+\end{equation}
+As is well known, the superposition principle holds for such a theory: two waves can be superposed without interacting. This is a consequence of the linearity of the equation of motion, which in turn reflects the fact that the theory is free. The theory is also massless, meaning that it contains no mass term. The corresponding real theory describes, for example, the propagation of massless scalar waves. Upon quantisation, we get the d'Alembert quantum field. The real field gives rise to neutral, massless quanta. In the complex case, instead, the quanta come in two types, carrying opposite charges, which can be interpreted as particles and antiparticles or, in a two-dimensional mechanical model, simply as quanta of angular momentum.
+
+A natural generalisation is provided by the Klein-Gordon theory, which describes free scalar fields with a non-zero mass. Its equation of motion is
+\begin{equation}
+(\Box + m^2)\phi=0,
+\end{equation}
+in natural units. Upon quantisation, the corresponding quanta acquire the mass $m$. Our model can therefore be regarded as a discrete analogue of the massless Klein-Gordon theory.

@@ -1,0 +1,121 @@
+\section{The real harmonic chain}
+
+Consider a system of $N$ real oscillators, labelled by $j=1,\ldots,N$, each coupled to its nearest neighbours. Their equilibrium positions are equally spaced along the $x$-axis, with coordinates $x_j \equiv \Delta j$. We study their displacements $\phi_j(t)$ along a fixed direction, say the $y$-axis.
+
+When we generalise the model to complex oscillators, we slightly abstract the problem, since the mechanical interpretation no longer applies. Such an abstraction, however, also applies to the real case.
+
+The Lagrangian of the system is 
+\begin{equation}
+L=\frac12\sum_{j=1}^N\left[\dot \phi_j^2-
+\frac{v^2}{\Delta^2}(\phi_j-\phi_{j+1})^2\right],
+\end{equation}
+with the periodic boundary condition
+\begin{equation}
+\phi_j=\phi_{j+ N},
+\end{equation}
+and $v$ depends on the coupling strength. The equation of motion is
+\begin{equation}
+\ddot \phi_j=-\frac{v^2}{\Delta^2}(2\phi_j-\phi_{j+1}-\phi_{j-1}).
+\end{equation}
+We diagonalise this system using the discrete Fourier transform:
+\begin{equation}
+\Phi_s \equiv \tilde{\phi}_s \equiv \frac1{\sqrt N}\sum_{j=1}^N
+e^{-ik_sx_j}\phi_j,
+\quad\text{with}\quad k_s\equiv\frac{2\pi}{\ell}s,\quad \ell\equiv N\Delta,
+\end{equation}
+where $s=1,\ldots,N$, so that $k_s$ takes values from ${2\pi}/\ell$ to ${2\pi}/\Delta$. From now on, mode indices $s$ are understood modulo $N$, and wave numbers $k_s$ modulo ${2\pi}/\Delta$. The periodicity of $\phi_j$ implies $\Phi_s=\Phi_{s+N}$. The inverse transform is:
+\begin{equation}
+\phi_j=\frac1{\sqrt N}\sum_{s=1}^Ne^{ik_sx_j}\Phi_s .
+\end{equation}
+Define $\bar s\equiv N-s$. Then
+\begin{equation}
+k_{\bar s}=2\pi/\Delta-k_s \quad\implies\quad e^{ik_{\bar s}x_j}=e^{-ik_sx_j}.
+\end{equation}
+Hence, $\bar s$ labels the mode whose wave vector yields the opposite phase to that of mode $s$. Moreover, the reality of $\phi_j$ reads $\phi_j=\phi_j^*$, which implies the fundamental ``reality condition''
+\begin{equation}
+\Phi_{\bar s}=\Phi_s^*.
+\end{equation}
+Thus, not all Fourier modes are independent, and this makes sense because the $\Phi_s$ are complex quantities: if they were independent, we would have $2N$ real degrees of freedom instead of $N$.
+
+The mode $s=N$ is self-conjugate, i.e. $\Phi_N=\Phi_N^*$ (since $\bar N=N$ modulo $N$) meaning that $\Phi_N$ is real. It corresponds to a spatially uniform configuration, with zero wave number: $k_N = 2\pi/\Delta \implies e^{ik_Nx_j}=1$.
+If $N$ is even, the mode $s=N/2$ is also self-conjugate, so $\Phi_{N/2}$ is real. It corresponds to the edge of the Brillouin zone, i.e. to the maximum wave number allowed by the lattice, namely $k_{N/2} = \pi/\Delta \implies e^{ik_{N/2}x_j}=(-1)^j$. Both modes are therefore real, as follows from the reality condition.
+
+Finally we can write
+\begin{equation}
+\begin{aligned}
+    \phi_j&=\frac1{\sqrt N}\sum_{s=1}^{\left\lfloor \frac{N-1}2\right\rfloor}
+\left(e^{ik_sx_j}\Phi_s+e^{ik_{\bar s} x_j}\Phi_{\bar s}\right)
++\frac1{\sqrt N}\Big\{\Phi_N+ (-1)^j\Phi_{N/2}\,\delta_{N\mathrm{mod}2}\Big\}\\
+&=\frac1{\sqrt N}\sum_{s=1}^{\left\lfloor \frac{N-1}2\right\rfloor}
+\left(e^{ik_sx_j}\Phi_s+e^{-ik_sx_j}\Phi_s^*\right)
++\frac1{\sqrt N}\Big\{\Phi_N+ (-1)^j\Phi_{N/2}\,\delta_{N\mathrm{mod}2}\Big\},
+\end{aligned}
+\end{equation}
+where the reality of $\phi_j$ is manifest. The symbol $\delta_{N\mathrm{mod}2}$ is equal to $1$ if $N$ is even, and $0$ if it is odd. Moving to the normal coordinates, the Lagrangian becomes
+\begin{equation}
+\begin{aligned}
+L&=\frac12\sum_{s=1}^N\left[|\dot{\Phi}_s|^2-\omega_s^2|\Phi_s|^2\right]\\ &=\sum_{s=1}^{\left\lfloor \frac{N-1}2\right\rfloor}\left[|\dot{\Phi}_s|^2-\omega_s^2|\Phi_s|^2\right] + \frac12\dot{\Phi}_{N}^2 + \frac12\left[\dot{\Phi}_{N/2}^2-\omega_{N/2}^2\Phi_{N/2}^2\right]\delta_{N\mathrm{mod}2},
+\end{aligned}
+\end{equation}
+where we defined the dispersion relation
+\begin{equation}
+\omega_s^2\equiv\frac{4v^2}{\Delta^2}
+\sin^2\left(\frac{k_s\Delta}{2}\right),
+\qquad
+\omega_s=\omega_{\bar s}.
+\end{equation}
+The latter relation proves crucial when we discuss the symmetries of the system. The Fourier-space Lagrangian and the dispersion relation retain the same form when $\phi_j$ is complex, although the reality condition relating opposite Fourier modes no longer applies. In that case, all Fourier modes are independent, and the sum runs over all $N$ modes without separating out the self-conjugate ones. The overall factor $1/2$ must also be removed to recover the normalisation adopted for the complex model.
+
+Finally, we note that $\omega_N=0$, since the corresponding mode has zero wave number modulo $2\pi/\Delta$. This means that the mode $N$ is not a harmonic oscillator, but a free degree of freedom describing a uniform displacement of the entire chain. Its Hamiltonian contains only a kinetic term, and therefore it has no normalisable ground state, as we shall see. The same issue is discussed more explicitly in the complex model, where we also examine the system's dynamics.
+
+Such an issue can be resolved by introducing a mass term, corresponding to a restoring potential, for example $V_0\equiv\frac12\Omega_0^2\phi_j^2$ (in the real case) at each lattice site, which would give rise to $\omega_N\ne 0$.
+
+\subsection{Symmetries of the real harmonic chain}
+
+We discuss the symmetries only briefly, focusing on the $U(1)$ transformations, although the real chain has other symmetries as well. Keep in mind that symmetries do not depend on the choice of coordinates, but a suitable choice can make them manifest.
+
+\begin{itemize}
+  \item There is no global $U(1)$ symmetry, since $e^{-i\theta}\phi_j\in\R\iff\theta=0,\pi$. If $\theta=0$ we have the identity, whereas if $\theta=\pi$ we have parity ($\phi_j\longrightarrow-\phi_j$), which is discrete.
+  \item There is no independent $U(1)$ symmetry for individual modes, since $s$ and $\bar s$ are not independent.
+  \item Since $\omega_s=\omega_{\bar s}$, we can write the transformed Lagrangian in terms of the independent $\Phi_s$,
+  \begin{equation}
+  L=\sum_{s=1}^{\left\lfloor \frac{N-1}2\right\rfloor}\left[|\dot{\Phi}_s|^2-\omega_s^2|\Phi_s|^2\right] + \frac12|\dot{\Phi}_{N}|^2 + \frac12\left[|\dot{\Phi}_{N/2}|^2-\omega_{N/2}^2|\Phi_{N/2}|^2\right]\delta_{N\mathrm{mod}2}
+  \end{equation}
+  and, for $s=1,\ldots,\left\lfloor\frac{N-1}2\right\rfloor$, define the momenta
+  \begin{equation}
+  \Pi_s \equiv p_{\Phi_s}\equiv\frac{\partial L}{\partial\dot{\Phi}_s}=\dot{\Phi}_s^* = \Pi_{\bar s}^*,
+  \qquad p_{\Phi_s^*}\equiv\frac{\partial L}{\partial\dot{\Phi}_s^*}=\dot{\Phi}_s = \Pi_s^*.
+  \end{equation}
+  Thus, for all $s=1,\ldots,\left\lfloor\frac{N-1}2\right\rfloor$,
+  \begin{equation}
+  Q_s=-i(\Phi_s\Pi_s-\Phi_s^*\Pi_s^*)
+  \end{equation}
+  is the Noether charge associated with
+  \begin{equation}
+      \Phi_s\longrightarrow e^{-i\theta_s}\Phi_s
+      ,\qquad
+      \Phi_{\bar s}=\Phi_s^*\longrightarrow e^{i\theta_s}\Phi_s^*=e^{i\theta_s}\Phi_{\bar s},\quad\text{ i.e. }\theta_{\bar s}=-\theta_s.
+  \end{equation}
+These are mode symmetries, and the corresponding charges can be nonzero even when the total charge $Q$ vanishes identically. In fact, for each $s = 1,\ldots,\left\lfloor\frac{N-1}{2}\right\rfloor$, one finds that $Q_s$ is related to $Q_{\bar s}$ (with $\bar s = N-1,\ldots, \left\lceil\frac{N+1}{2}\right\rceil$):
+\begin{equation}
+Q_s = -i(\Phi_s\Pi_s-\Phi_s^*\Pi_s^*) =
+-i(\Phi_{\bar s}^*\Pi_{\bar s}^*- \Phi_{\bar s} \Pi_{\bar s})
+= -Q_{\bar s}
+\quad\implies\quad
+Q_s + Q_{\bar s} = 0.
+\end{equation}
+The total charge is easily found to be identically zero:
+\begin{equation}
+\begin{aligned}
+Q=\sum_{\substack{s=1\\s\ne N/2}}^{N-1} Q_s&=\sum_{s=1}^{\left\lfloor\frac{N-1}{2}\right\rfloor}Q_s
++\sum_{s=\left\lceil\frac{N+1}{2}\right\rceil}^{N-1}Q_s
+=\sum_{s=1}^{\left\lfloor\frac{N-1}{2}\right\rfloor}Q_s
++\sum_{s=1}^{\left\lfloor\frac{N-1}{2}\right\rfloor}Q_{\bar s}\\
+&= \sum_{s=1}^{\left\lfloor\frac{N-1}{2}\right\rfloor} (Q_s+Q_{\bar s}) = 0.
+\end{aligned}
+\end{equation}
+This fact can also be seen by writing the $\Phi_s$ in Cartesian components.
+
+For the real chain, we have a single conserved quantity for each pair $(s,\bar s)$. We denote it by $Q_{(s,\bar s)}\equiv Q_s = -Q_{\bar s}$. An arbitrary sum of the $Q_{(s,\bar s)}$ is conserved. We have $Q=0$ because of a redundancy, which we remove by considering only the independent $Q_s$. Such a family of symmetries, which is manifest in the normal coordinates $\Phi_s$, already exists in the site coordinates $\phi_j$, although it is hidden, more difficult to express, and acts non-locally. Moreover, there are other symmetries for the pair $(s,\bar s)$, in addition to rotations ($U(1)\cong SO(2)$).
+  \end{itemize}
+For the real harmonic chain, we have therefore identified a $U(1)^{\left\lfloor\frac{N-1}{2}\right\rfloor}$ symmetry.

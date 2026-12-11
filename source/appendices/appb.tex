@@ -1,0 +1,385 @@
+\section[Additive ambiguities of charge and lattice momentum]{Additive ambiguities of charge and lattice momentum \textnormal{\small (AI-drafted)}}
+\label{app:vacuum-quantum-numbers}
+
+This appendix examines the phases acquired by the vacuum states under the global $U(1)$ symmetry and lattice translations, together with the associated ambiguities in their generators. We first construct common generalised energy and charge eigenstates for the zero mode, and determine the charge of the oscillatory vacuum from the phase symmetries of the individual modes. We then express a lattice translation as a particular combination of these mode transformations and distinguish the freedom in its unitary implementation from the freedom in the additive lattice momentum. The final comparison relates the different charge and momentum spectra to the groups $U(1)$ and $\mathbb Z_N$.
+
+\subsection{The zero-mode charge and the oscillatory vacuum}
+\label{app:charge-vacuum-zero-mode}
+
+\displayparagraph{Charge eigenstates of the zero mode}
+
+\noindent The generalised momentum eigenstates $\ket{\pi}_N$ introduced above are also eigenstates of the zero-mode Hamiltonian, with eigenvalue $|\pi|^2$. However, they are not, in general, eigenstates of the charge $\hat Q_N$. Since $\comm\big{\hat H_N}{\hat Q_N}=0$, we can instead construct common generalised eigenstates by taking suitable superpositions of momentum eigenstates with the same energy.
+For a fixed energy $E>0$, write
+\begin{equation}
+    \pi=\sqrt E\,e^{i\alpha},
+\end{equation}
+and denote the corresponding momentum eigenstates by
+\begin{equation}
+    \ket{E,\alpha}_N
+    \equiv \ket{\sqrt E\,e^{i\alpha}}_N.
+\end{equation}
+A generalised state with sharp energy $E$ can then be expressed as
+\begin{equation}
+    \ket{\psi_E}_N
+    =\int_0^{2\pi}\dd\alpha\,
+    f_E(\alpha)\ket{E,\alpha}_N,
+\end{equation}
+where $f_E(\alpha)$ specifies the superposition over the degenerate momentum eigenstates.
+
+To determine the states with definite charge, consider the unitary operator
+\begin{equation}
+    \hat U_N(\theta)=e^{-i\theta\hat Q_N}.
+\end{equation}
+The canonical commutation relations and the definition of $\hat Q_N$ imply
+\begin{equation}
+    \comm\big{\hat Q_N}{\hat\Phi_N}
+    =-\hat\Phi_N,
+    \qquad
+    \comm\big{\hat Q_N}{\hat\Pi_N}
+    =+\hat\Pi_N,
+\end{equation}
+together with the corresponding Hermitian-conjugate relations. Hence,
+\begin{equation}
+    \begin{aligned}
+        \hat U_N(\theta)\hat\Phi_N\hat U_N^\dagger(\theta)
+        &=e^{+i\theta}\hat\Phi_N,
+        &
+        \hat U_N(\theta)\hat\Pi_N\hat U_N^\dagger(\theta)
+        &=e^{-i\theta}\hat\Pi_N,
+        \\
+        \hat U_N(\theta)\hat\Phi_N^\dagger\hat U_N^\dagger(\theta)
+        &=e^{-i\theta}\hat\Phi_N^\dagger,
+        &
+        \hat U_N(\theta)\hat\Pi_N^\dagger\hat U_N^\dagger(\theta)
+        &=e^{+i\theta}\hat\Pi_N^\dagger.
+    \end{aligned}
+\end{equation}
+In particular, the above relations imply
+\begin{equation}
+    \hat U_N(\theta)\ket{E,\alpha}_N
+    =\ket{\sqrt E\,e^{i(\alpha+\theta)}}_N
+    =\ket{E,\alpha+\theta}_N,
+\end{equation}
+where the phases of the generalised momentum eigenstates have been chosen consistently. Consequently,
+\begin{align}
+    \hat U_N(\theta)\ket{\psi_E}_N
+    &=\int_0^{2\pi}\dd\alpha\,
+    f_E(\alpha)\ket{E,\alpha+\theta}_N
+    \nonumber\\
+    &=\int_0^{2\pi}\dd\alpha\,
+    f_E(\alpha-\theta)\ket{E,\alpha}_N,
+\end{align}
+where periodicity allows us to keep the integration interval unchanged.
+
+A state has definite charge $q$ if
+\begin{equation}
+    \hat U_N(\theta)\ket{\psi_E}_N
+    =e^{-iq\theta}\ket{\psi_E}_N
+\end{equation}
+for every $\theta$. Comparing the two expressions, we obtain
+\begin{equation}
+    f_E(\alpha-\theta)=e^{-iq\theta}f_E(\alpha),
+\end{equation}
+whose solutions are
+\begin{equation}
+    f_E(\alpha)=C\,e^{iq\alpha}.
+\end{equation}
+Since $\alpha$ parametrises a circle, periodicity requires $q\in\mathbb Z$. The common generalised eigenstates of energy and charge are therefore
+\begin{equation}
+    \ket{E,q}_N
+    \propto
+    \int_0^{2\pi}\dd\alpha\,
+    e^{iq\alpha}\ket{\sqrt E\,e^{i\alpha}}_N,
+    \qquad E>0,\quad q\in\mathbb Z.
+\end{equation}
+By construction,
+\begin{equation}
+    \hat H_N\ket{E,q}_N
+    =E\ket{E,q}_N,
+    \qquad
+    \hat Q_N\ket{E,q}_N
+    =q\ket{E,q}_N.
+\end{equation}
+Thus, definite-charge states arise as superpositions of momentum eigenstates with the same energy, the different charge sectors being the Fourier components of the angular variable labelling the complex momentum. All the states appearing in this construction are generalised, rather than normalisable, eigenstates.
+
+The case $E=0$ is special, since the circle of momentum eigenvalues collapses to the single point $\pi=0$. The corresponding generalised momentum eigenstate satisfies
+\begin{equation}
+    \hat\Pi_N\ket{\pi=0}_N
+    =\hat\Pi_N^\dagger\ket{\pi=0}_N=0.
+\end{equation}
+Using the explicit Noether expression for the charge, we therefore find
+\begin{equation}
+    \hat Q_N\ket{\pi=0}_N=0
+    \qquad\implies\qquad
+    \hat U_N(\theta)\ket{\pi=0}_N=\ket{\pi=0}_N.
+\end{equation}
+Thus, in the convention adopted here, the zero-momentum state provides a natural reference state of zero charge. This does not restrict the charge spectrum at positive energy, where all integer values of $q$ occur. As with the other generalised eigenstates of the free zero mode, this state is not normalisable.
+
+There is, nevertheless, a freedom in the choice of the additive constant in the charge generator. The commutation relations with the canonical operators are unchanged under
+\begin{equation}
+    \hat Q_N\longrightarrow\hat Q_N+n_N\mathbbm1,
+    \qquad n_N\in\mathbb Z,
+\end{equation}
+which amounts to multiplying $\hat U_N(\theta)$ by the character $e^{-in_N\theta}$. Such a change shifts all charge eigenvalues by the same integer, without modifying the transformation of the canonical operators. The explicit Noether expression for $\hat Q_N$ adopted in the main text fixes this additive constant to zero.
+
+For comparison, lattice translations act trivially on the zero-mode canonical operators:
+\begin{equation}
+    \hat T_\Delta\hat\Phi_N\hat T_\Delta^\dagger
+    =\hat\Phi_N,
+    \qquad
+    \hat T_\Delta\hat\Pi_N\hat T_\Delta^\dagger
+    =\hat\Pi_N.
+\end{equation}
+Thus, with the trivial representation on the zero-mode Hilbert space adopted in the main text, the generalised momentum eigenstates of this mode are invariant under lattice translations and carry zero lattice momentum, although they can carry a non-vanishing $U(1)$ charge.
+
+\displayparagraph{The charge of the oscillatory vacuum}
+
+\noindent We now consider the action of the same symmetry on the oscillatory sector. The independent phase transformations of the normal modes give rise to a $U(1)^{N-1}$ symmetry, with one generator $\hat Q_s$ for each mode $s=1,\ldots,N-1$. We define the corresponding unitary transformations as
+\begin{equation}
+    \hat U_s(\theta_s)=e^{-i\theta_s\hat Q_s}.
+\end{equation}
+Since $\comm\big{\hat H_s}{\hat Q_s}=0$ and the ground state $\ket{0,0}_s$ of each oscillatory mode is non-degenerate, it must also be an eigenstate of its charge operator. We can therefore write
+\begin{equation}
+    \hat Q_s\ket{0,0}_s
+    =q_{s,0}\ket{0,0}_s,
+\end{equation}
+so that
+\begin{equation}
+    \hat U_s(\theta_s)\ket{0,0}_s
+    =e^{-i\theta_s q_{s,0}}\ket{0,0}_s.
+\end{equation}
+The periodicity of each $U(1)$ factor requires
+\begin{equation}
+    \hat U_s(2\pi)=\mathbbm1_s
+    \qquad\implies\qquad
+    q_{s,0}\in\mathbb Z.
+\end{equation}
+Thus, symmetry and non-degeneracy alone allow each oscillatory vacuum to carry an arbitrary integer charge.
+
+The full oscillatory vacuum is the tensor product of the individual mode vacua,
+\begin{equation}
+    \ket0_{\mathcal F}
+    =\bigotimes_{s=1}^{N-1}\ket{0,0}_s.
+\end{equation}
+Under the independent $U(1)^{N-1}$ transformations, it therefore acquires the phase
+\begin{equation}
+    \begin{aligned}
+    \hat U_{\mathcal F}(\{\theta_s\})\ket0_{\mathcal F}
+    & =
+    \exp\left(-i\sum_{s=1}^{N-1}\theta_s q_{s,0}\right)
+    \ket0_{\mathcal F},
+    \\
+    \hat U_{\mathcal F}(\{\theta_s\})
+    &\equiv
+    \exp\left(-i\sum_{s=1}^{N-1}\theta_s\hat Q_s\right).
+    \end{aligned}
+\end{equation}
+Restricting to the diagonal global $U(1)$ subgroup of
+the oscillatory $U(1)^{N-1}$ symmetry amounts to setting
+$\theta_s=\theta$ for every $s$. The corresponding
+generator is
+\begin{equation}
+    \hat Q_{\mathcal F}
+    \equiv\sum_{s=1}^{N-1}\hat Q_s,
+\end{equation}
+and the phase acquired by the oscillatory vacuum becomes
+\begin{equation}
+    \hat U_{\mathcal F}(\theta)\ket0_{\mathcal F}
+    =e^{-i\theta q_{\mathcal F,0}}\ket0_{\mathcal F},
+    \qquad
+    q_{\mathcal F,0}
+    \equiv\sum_{s=1}^{N-1}q_{s,0}.
+\end{equation}
+Hence, the charge of the oscillatory vacuum under the global $U(1)$ symmetry is the sum of the charges of the individual mode vacua.
+
+The commutators with the creation operators, derived in the main text, are
+\begin{equation}
+    \comm\big{\hat Q_s}{\hat a_s^\dagger}
+    =+\hat a_s^\dagger,
+    \qquad
+    \comm\big{\hat Q_s}{\hat b_s^\dagger}
+    =-\hat b_s^\dagger.
+\end{equation}
+They determine the charge increments associated with the two types of excitation. In the irreducible Fock representation, they imply
+\begin{equation}
+    \hat Q_s
+    =\hat N_{a,s}-\hat N_{b,s}
+    +q_{s,0}\mathbbm1_s.
+\end{equation}
+Indeed, subtracting the number-operator difference from $\hat Q_s$ gives an operator commuting with all the creation and annihilation operators, and hence proportional to the identity. The corresponding constant is precisely the charge of the vacuum $\ket{0,0}_s$.
+
+The explicit Noether expression, with the ordering prescription adopted in the main text, gives
+\begin{equation}
+    \hat Q_s=\hat N_{a,s}-\hat N_{b,s}.
+\end{equation}
+Comparing the two expressions, we conclude that
+\begin{equation}
+    q_{s,0}=0
+    \qquad\forall s=1,\ldots,N-1.
+\end{equation}
+Thus, in the convention adopted in the main text, each individual oscillatory vacuum is neutral, and not merely their tensor product. Consequently,
+\begin{equation}
+    \hat U_{\mathcal F}(\theta)\ket0_{\mathcal F}
+    =\ket0_{\mathcal F},
+    \qquad
+    \hat Q_{\mathcal F}
+    =\sum_{s=1}^{N-1}
+    \left(\hat N_{a,s}-\hat N_{b,s}\right).
+\end{equation}
+
+After the redefinition $\hat{\tilde b}_s\equiv\hat b_{\bar s}$ introduced in the main text, we can relabel the dummy summation index in the second number-operator sum and write the same total charge as
+\begin{equation}
+    \hat Q_{\mathcal F}
+    =\sum_{s=1}^{N-1}
+    \left(\hat N_{a,s}-\hat N_{\tilde b,s}\right)
+    =\sum_{s=1}^{N-1}\hat{\mathcal Q}_s.
+\end{equation}
+The contributions $\hat{\mathcal Q}_s$ in this expression are the regrouped terms of the total charge in the redefined notation, and should not be confused individually with the original mode generators $\hat Q_s$.
+
+With this normalisation, an arbitrary occupation-number state has global oscillatory charge
+\begin{equation}
+    q_{\mathcal F}
+    =\sum_{s=1}^{N-1}
+    \bigl(n_{a,s}-n_{\tilde b,s}\bigr).
+\end{equation}
+Since both types of excitation can occur in arbitrary numbers, the oscillatory charge spectrum contains every integer. The full charge is the sum of the oscillatory and zero-mode contributions,
+\begin{equation}
+    \hat Q=\hat Q_{\mathcal F}+\hat Q_N.
+\end{equation}
+The explicit Noether expressions adopted in the main text fix the additive constants in both sectors to zero. If only the global $U(1)$ symmetry were considered, only the sum of the individual oscillatory vacuum charges would enter its representation. Here, however, the free theory possesses the larger $U(1)^{N-1}$ symmetry, so the individual constants $q_{s,0}$ can be discussed separately. The chosen Noether normalisation fixes each of them, as well as the zero-mode constant, independently.
+
+\subsection{Lattice translations and the additive lattice momentum}
+\label{app:momentum-vacuum-branch}
+
+\displayparagraph{The action of lattice translations on the vacuum}
+
+\noindent We can relate lattice translations to the normal-mode phase symmetries discussed above. Recall that their action on the canonical operators is
+\begin{equation}
+    \hat T_\Delta\hat\Phi_s\hat T_\Delta^\dagger
+    =e^{+ik_s\Delta}\hat\Phi_s,
+    \qquad
+    \hat T_\Delta\hat\Pi_s\hat T_\Delta^\dagger
+    =e^{-ik_s\Delta}\hat\Pi_s,
+    \qquad \forall s=1,\ldots,N-1.
+\end{equation}
+Comparing these transformations with those generated by $\hat U_s(\theta_s)$, we see that a lattice translation by one spacing corresponds to the particular choice
+\begin{equation}
+    \theta_s=k_s\Delta=\frac{2\pi s}{N}.
+\end{equation}
+Thus, a natural implementation of a one-step translation on the oscillatory sector is
+\begin{equation}
+    \hat T_{\Delta,\mathcal F}^{\mathrm{nat}}
+    \equiv
+    \prod_{s=1}^{N-1}\hat U_s(k_s\Delta)
+    =e^{-i\Delta\sum_{s=1}^{N-1}k_s\hat Q_s} 
+    =e^{-i\tfrac{2\pi}{N}\sum_{s=1}^{N-1}s \hat Q_{s}}.
+\end{equation}
+On the full Hilbert space, the corresponding operator is $\hat T_{\Delta,\mathcal F}^{\mathrm{nat}}\otimes\mathbbm1_N$. It reproduces the required adjoint action on all oscillatory canonical operators and leaves the zero-mode operators unchanged, in accordance with the choice made in the main text.
+
+Using the vacuum charges introduced above, its action on the oscillatory vacuum is
+\begin{equation}
+    \hat T_{\Delta,\mathcal F}^{\mathrm{nat}}\ket0_{\mathcal F}
+    =e^{-i\Delta\sum_{s=1}^{N-1}k_s q_{s,0}}
+    \ket0_{\mathcal F}
+    =e^{-i\tfrac{2\pi}{N}\sum_{s=1}^{N-1}s q_{s,0}}
+    \ket0_{\mathcal F}.
+\end{equation}
+Since each $\hat Q_s$ has integer eigenvalues, the natural implementation also satisfies
+\begin{equation}
+    \left(\hat T_{\Delta,\mathcal F}^{\mathrm{nat}}\right)^N
+    =\prod_{s=1}^{N-1}\hat U_s(2\pi s)
+    =\mathbbm1_{\mathcal F}.
+\end{equation}
+A shift $\hat Q_s\longrightarrow\hat Q_s+n_s\mathbbm1_s$, with $n_s\in\mathbb Z$, changes this natural implementation by the character $e^{-i\tfrac{2\pi}{N}\sum_s s n_s}$. Thus, the additive choices for the individual mode generators can affect the translation phase induced by their product.
+
+Once the generators $\hat Q_s$ have been fixed, however, any other unitary operator $\hat T_{\Delta,\mathcal F}$ with the same adjoint action on the canonical operators differs from $\hat T_{\Delta,\mathcal F}^{\mathrm{nat}}$ by an overall phase. This follows from the irreducibility of the canonical representation on $\mathcal F$. The condition $\hat T_\Delta^N=\mathbbm1$ restricts this phase to an $N$-th root of unity. We can therefore write
+\begin{equation}
+    \hat T_{\Delta,\mathcal F}
+    =e^{-i\tfrac{2\pi}{N}r}
+    \hat T_{\Delta,\mathcal F}^{\mathrm{nat}},
+    \qquad r\in\mathbb Z_N.
+\end{equation}
+The general phase acquired by the oscillatory vacuum is consequently
+\begin{equation}
+    \hat T_\Delta\ket0_{\mathcal F}
+    =e^{-i\tfrac{2\pi}{N}\left(r+\sum_{s=1}^{N-1}s q_{s,0}\right)}
+    \ket0_{\mathcal F}.
+\end{equation}
+In the convention adopted in the main text, the explicit Noether expressions give $q_{s,0}=0$ for every oscillatory mode. The natural implementation therefore leaves the vacuum invariant, and the remaining phase is simply $e^{-i\tfrac{2\pi}{N}r}$. The choice made in the main text corresponds to the trivial character, $r=0$, so that
+\begin{equation}
+    \hat T_\Delta\ket0_{\mathcal F}
+    =\ket0_{\mathcal F}.
+\end{equation}
+
+\displayparagraph{The remaining freedom in the additive lattice momentum}
+
+\noindent Once the translation operator itself has been fixed, there remains a distinct freedom in the choice of its self-adjoint generator. The commutation relations defining the additive lattice momentum $\hat P_\Delta^{\mathrm{add}}$ specify the momentum increments associated with the creation operators, but leave its vacuum eigenvalue undetermined. Within the oscillatory Fock sector, if two generators
+satisfy the same commutation relations, their difference
+commutes with all creation and annihilation operators.
+By irreducibility of the Fock representation, it must
+therefore be proportional to the identity. The
+zero-mode contribution is fixed separately by the
+choice of translation representation discussed above. Requiring them to exponentiate to the same translation operator then restricts this constant to an integer multiple of the reciprocal lattice vector:
+\begin{equation}
+    \hat P_\Delta^{\mathrm{add},(l)}
+    =\hat P_\Delta^{\mathrm{add}}
+    +\frac{2\pi l}{\Delta}\mathbbm1,
+    \qquad l\in\mathbb Z.
+\end{equation}
+Indeed,
+\begin{equation}
+    \begin{aligned}
+        e^{-i\Delta\hat P_\Delta^{\mathrm{add},(l)}}
+        &=e^{-i2\pi l}
+        e^{-i\Delta\hat P_\Delta^{\mathrm{add}}}
+        \\
+        &=e^{-i\Delta\hat P_\Delta^{\mathrm{add}}}.
+    \end{aligned}
+\end{equation}
+This shift therefore leaves the translation operator itself unchanged. It changes the vacuum eigenvalue by the same amount as the eigenvalue of every other state, while leaving all momentum increments unchanged. The convention adopted in the main text, $\hat P_\Delta^{\mathrm{add}}\ket0_{\mathcal F}=0$, corresponds to $l=0$. More general self-adjoint logarithms of the translation operator need not satisfy the same additive commutation relations.
+
+\subsection{The charge and lattice momentum spectra}
+\label{app:charge-momentum-spectra}
+
+The preceding discussion highlights an important difference between the charge and the lattice momentum, despite the similarities in the ambiguities affecting their generators. Both quantities have discrete spectra, but the origin of this discreteness and the corresponding equivalence relations are different.
+
+The global $U(1)$ symmetry is a compact continuous group. Its irreducible unitary representations are characterised by the characters
+\begin{equation}
+    \theta\longmapsto e^{-iq\theta},
+    \qquad q\in\mathbb Z.
+\end{equation}
+Distinct integer values of $q$ correspond to inequivalent characters: in particular, $q$ and $q+n$ do not define the same character for a non-zero integer $n$. Thus, although the charge spectrum is discrete, there is no analogue of reducing it modulo a fixed integer. In the present model, every integer value occurs both in the zero-mode sector and, for $N\ge2$, in the oscillatory Fock space.
+
+By contrast, lattice translations form the finite cyclic group $\mathbb Z_N$, whose irreducible unitary representations are characterised by
+\begin{equation}
+    r\longmapsto e^{-i\tfrac{2\pi r}N},
+    \qquad r\in\mathbb Z_N.
+\end{equation}
+Two lattice momentum values differing by a reciprocal lattice vector,
+\begin{equation}
+    p\longrightarrow p+\frac{2\pi l}{\Delta},
+    \qquad l\in\mathbb Z,
+\end{equation}
+produce the same phase under every lattice translation, since
+\begin{equation}
+    e^{-i\Delta\left(p+\tfrac{2\pi l}\Delta\right)}
+    =e^{-i\Delta p}.
+\end{equation}
+Consequently, the eigenvalues of the additive lattice momentum are not restricted to the first Brillouin zone, but their equivalence classes can be represented by the eigenvalues of the reduced lattice momentum.
+
+It is useful to distinguish two different ambiguities in the construction of the lattice momentum. First, multiplying the translation operator by a character of $\mathbb Z_N$ changes its representation while preserving its adjoint action on the canonical operators. Relative to the trivial-character convention, this shifts the generator by $2\pi r/(N\Delta)$ and changes the phase acquired by the vacuum. Second, once the translation operator itself has been fixed, its additive generator can still be shifted by an integer multiple of the reciprocal lattice vector,
+\begin{equation}
+    \hat P_\Delta^{\mathrm{add}}
+    \longrightarrow
+    \hat P_\Delta^{\mathrm{add}}
+    +\frac{2\pi l}{\Delta}\mathbbm1,
+    \qquad l\in\mathbb Z,
+\end{equation}
+without changing the translation operator.
+
+For the global $U(1)$ symmetry, shifting the charge generator by an integer multiple of the identity,
+\begin{equation}
+    \hat Q\longrightarrow\hat Q+n\mathbbm1,
+    \qquad n\in\mathbb Z,
+\end{equation}
+multiplies its unitary implementation by the character $e^{-in\theta}$. This changes the unitary representation on state vectors, while leaving its adjoint action on the canonical operators unchanged. It does not identify distinct charge eigenvalues modulo an integer. Once the origin of the charge has been fixed by the Noether expression, every charge eigenvalue is therefore unambiguously specified.

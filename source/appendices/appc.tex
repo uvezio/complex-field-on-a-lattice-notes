@@ -1,0 +1,585 @@
+\section[Lattice momentum and continuous translations]{Lattice momentum and continuous translations \textnormal{\small (AI-drafted)}}
+\label{app:supplementary-momentum-charge}
+
+The discussion in this appendix develops the relation between the additive lattice momentum and the phase symmetries of the normal modes. We first express the additive momentum in terms of the canonical mode variables, and then show how lattice translations arise as a particular combination of normal-mode phase rotations. A suitable Fourier interpolation will allow us to interpret a continuous family of such rotations as spatial translations of an interpolating field profile.
+
+\subsection{The additive momentum in terms of normal-mode variables}
+\label{app:momentum-normal-coordinates}
+
+So far, the additive lattice momentum has been written in terms of occupation-number operators. It is natural to ask whether we can recover an expression in terms of the normal coordinates and their conjugate momenta, just as we did for the charge operators. We shall work with the unrelabelled $b_s$ operators, since the sector contribution to the additive momentum was defined before introducing ${\tilde b}_s=b_{\bar s}$.
+
+For an oscillatory mode $s=1,\ldots,N-1$, the additive momentum contribution is
+\begin{equation}
+    \hat P_{\Delta,s}^{\mathrm{add}}
+    =k_s'\hat N_{a,s}+k_{\bar s}'\hat N_{b,s},
+\end{equation}
+whereas the Hamiltonian and the $U(1)$ charge of the same mode are
+\begin{equation}
+    \hat H_s=\omega_s\bigl(\hat N_{a,s}+\hat N_{b,s}+1\bigr),
+    \qquad
+    \hat Q_s=\hat N_{a,s}-\hat N_{b,s}.
+\end{equation}
+The Hamiltonian and charge therefore give the sum and the difference of the occupation numbers. Solving these relations for the individual number operators yields
+\begin{equation}
+\begin{aligned}
+    \hat N_{a,s}
+    &=\frac12\left(\frac{\hat H_s}{\omega_s}-1+\hat Q_s\right),\\
+    \hat N_{b,s}
+    &=\frac12\left(\frac{\hat H_s}{\omega_s}-1-\hat Q_s\right).
+\end{aligned}
+\end{equation}
+Substituting into the definition of $\hat P_{\Delta,s}^{\mathrm{add}}$, we obtain
+\begin{equation}
+\begin{aligned}
+    \hat P_{\Delta,s}^{\mathrm{add}}
+    ={}&\frac{k_s'+k_{\bar s}'}{2}
+    \left(\frac{\hat H_s}{\omega_s}-1\right)
+    +\frac{k_s'-k_{\bar s}'}{2}\hat Q_s.
+\end{aligned}
+\label{eq:additive-momentum-HQ}
+\end{equation}
+This is the desired expression in terms of the Hamiltonian and the charge. Using their expressions in normal coordinates,
+\begin{equation}
+    \hat H_s=\hat\Pi_s^\dagger\hat\Pi_s
+    +\omega_s^2\hat\Phi_s^\dagger\hat\Phi_s,
+    \qquad
+    \hat Q_s=-i\bigl(\hat\Phi_s\hat\Pi_s
+    -\hat\Phi_s^\dagger\hat\Pi_s^\dagger\bigr),
+\end{equation}
+we can write the additive momentum entirely in terms of the canonical variables:
+\begin{equation}
+\begin{aligned}
+    \hat P_{\Delta,s}^{\mathrm{add}}
+    ={}&\frac{k_s'+k_{\bar s}'}{2}
+    \left[
+        \frac{\hat\Pi_s^\dagger\hat\Pi_s
+        +\omega_s^2\hat\Phi_s^\dagger\hat\Phi_s}{\omega_s}-1
+    \right]\\
+    &-\frac{i(k_s'-k_{\bar s}')}{2}
+    \bigl(\hat\Phi_s\hat\Pi_s
+    -\hat\Phi_s^\dagger\hat\Pi_s^\dagger\bigr).
+\end{aligned}
+\end{equation}
+
+For every mode satisfying $s\ne\bar s$, our choice of reduced representatives gives $k_{\bar s}'=-k_s'$. The first term in \eqref{eq:additive-momentum-HQ} then vanishes, and the result simplifies to
+\begin{equation}
+    \hat P_{\Delta,s}^{\mathrm{add}}
+    =k_s'\hat Q_s
+    =-ik_s'\bigl(\hat\Phi_s\hat\Pi_s
+    -\hat\Phi_s^\dagger\hat\Pi_s^\dagger\bigr).
+\end{equation}
+Thus, for these modes, the additive lattice momentum is simply proportional to the corresponding $U(1)$ charge. The proportionality coefficient is the reduced momentum assigned to the excitation.
+
+There is one further case when $N$ is even. The Nyquist mode $s=N/2$ is fixed by the map $s\mapsto\bar s$, so that
+\begin{equation}
+    \bar s=s=\frac N2,
+    \qquad
+    k_s'=k_{\bar s}'=\frac{\pi}{\Delta}.
+\end{equation}
+Although this mode is fixed by the index map, it remains an independent complex degree of freedom in the complex-field theory. The two types of excitation in this sector have therefore both been assigned the same reduced momentum, and their contribution is instead
+\begin{equation}
+\begin{aligned}
+    \hat P_{\Delta,N/2}^{\mathrm{add}}
+    &=\frac{\pi}{\Delta}
+    \bigl(\hat N_{a,N/2}+\hat N_{b,N/2}\bigr)\\
+    &=\frac{\pi}{\Delta}
+    \left(\frac{\hat H_{N/2}}{\omega_{N/2}}-1\right).
+\end{aligned}
+\end{equation}
+At the edge of the reduced Brillouin zone, $+\pi/\Delta$ and $-\pi/\Delta$ produce the same phase under a translation by one lattice spacing. Our convention assigns the representative $+\pi/\Delta$ to both types of excitation; this explains why the sum, rather than the difference, of their occupation numbers appears.
+
+\displayparagraph{The zero mode}
+
+\noindent The preceding inversion relies on the oscillator relation $\hat H_s=\omega_s(\hat N_{a,s}+\hat N_{b,s}+1)$ and is therefore valid only when $\omega_s>0$. The definitions of the ladder operators themselves contain $\omega_s^{-1/2}$, so they do not apply for $s=N$, where $\omega_N=0$. This sector is not an ordinary oscillator: it is a free complex degree of freedom, described directly by $\hat\Phi_N$ and $\hat\Pi_N$, with $\hat H_N=\hat\Pi_N^\dagger\hat\Pi_N$.
+
+The zero mode must consequently be treated using its
+transformation under lattice translations, rather than by
+taking a zero-frequency limit of the oscillator formula.
+Both $\hat\Phi_N$ and $\hat\Pi_N$ are invariant under
+$\hat T_\Delta$. Since the canonical representation on
+$\mathcal H_N$ is irreducible, the translation operator
+acts on this sector as a multiple of the identity. We
+choose the trivial representation and, consistently with
+the additive prescription adopted in the main text, the
+zero branch of its generator. Hence,
+\begin{equation}
+    \hat P_{\Delta,N}^{\mathrm{add}}=0.
+\end{equation}
+This concerns lattice translations only: the zero mode
+can still carry a non-vanishing $U(1)$ charge, as discussed
+in Appendix~\ref{app:charge-vacuum-zero-mode}.
+
+\subsection{Lattice translations as phase rotations of the normal modes}
+\label{app:translations-phase-rotations}
+
+The relation $\hat P_{\Delta,s}^{\mathrm{add}}=k_s'\hat Q_s$ for modes with $s\ne\bar s$ suggests that lattice translations may be related to the phase symmetries of the normal modes. We now make this relation explicit.
+
+Each oscillatory mode has its own $U(1)$ phase symmetry,
+\begin{equation}
+    \Phi_s\longrightarrow e^{-i\theta_s}\Phi_s,
+    \qquad
+    \Pi_s\longrightarrow e^{+i\theta_s}\Pi_s,
+\end{equation}
+with Noether charge $Q_s$. The corresponding unitary operator is
+\begin{equation}
+    \hat U_s(\theta_s)=e^{-i\theta_s\hat Q_s}.
+\end{equation}
+Using the same operator-transformation convention as in the main text, we have
+\begin{equation}
+\begin{aligned}
+    \hat U_s(\theta_s)\hat\Phi_s\hat U_s(\theta_s)^\dagger
+    &=e^{+i\theta_s}\hat\Phi_s,
+    \\
+    \hat U_s(\theta_s)\hat\Pi_s\hat U_s(\theta_s)^\dagger
+    &=e^{-i\theta_s}\hat\Pi_s.
+\end{aligned}
+\end{equation}
+On the other hand, a one-site translation acts on the same normal coordinates as
+\begin{equation}
+    \hat T_\Delta\hat\Phi_s\hat T_\Delta^\dagger
+    =e^{+ik_s\Delta}\hat\Phi_s,
+    \qquad
+    \hat T_\Delta\hat\Pi_s\hat T_\Delta^\dagger
+    =e^{-ik_s\Delta}\hat\Pi_s.
+\end{equation}
+The two transformations coincide when
+\begin{equation}
+    \theta_s=k_s\Delta\pmod{2\pi}.
+\end{equation}
+Thus, on the oscillatory sector, a translation by one lattice spacing is represented by a particular element of the product group $U(1)^{N-1}$ of independent normal-mode phase rotations. More precisely, the natural implementation is
+\begin{equation}
+    \hat T_{\Delta,\mathcal F}^{\mathrm{nat}}
+    \equiv
+    \prod_{s=1}^{N-1}\hat U_s(k_s\Delta)
+    =e^{-i\Delta\sum_{s=1}^{N-1}k_s\hat Q_s}.
+\end{equation}
+It has the required adjoint action on all oscillatory canonical operators. The actual translation operator can differ from this implementation by an overall character of $\mathbb Z_N$, as discussed in Appendix~\ref{app:vacuum-quantum-numbers}. In the convention adopted in the main text, the vacuum is invariant and the trivial character is chosen. The mode $N$ is also left invariant, in accordance with the trivial representation selected for its Hilbert space.
+
+The same observation allows us to introduce a continuous family of phase rotations. We choose the phase of each mode to be proportional to a common length parameter $d$,
+\begin{equation}
+    \theta_s(d)=d k_s',
+\end{equation}
+where $k_s'$ is the reduced representative already assigned to the corresponding one-particle state. The associated generator and unitary operator are
+\begin{equation}
+    \hat P_\Delta^{(U(1))}
+    =\sum_{s=1}^{N-1}k_s'\hat Q_s,
+    \qquad
+    \hat U(d)=e^{-id\hat P_\Delta^{(U(1))}}.
+\end{equation}
+For $d=\Delta$, the phases agree with those of the one-site translation because $k_s'$ and $k_s$ differ by integer multiples of $2\pi/\Delta$. With the trivial character and the trivial zero-mode representation adopted in the main text, we therefore have
+\begin{equation}
+    \hat U(\Delta)=\hat T_\Delta.
+\end{equation}
+For a generic $d$, however, this is at this stage only a continuous family of internal phase rotations of the normal modes. We shall see below how it acquires a spatial interpretation once we choose an interpolation of the field between the lattice sites.
+
+\displayparagraph{Comparison with the additive momentum}
+
+\noindent For every mode satisfying $s\ne\bar s$, the corresponding contribution to $\hat P_\Delta^{(U(1))}$ coincides with the additive contribution. At the Nyquist mode, when $N$ is even, the two operators instead give
+\begin{equation}
+\begin{aligned}
+    \hat P_{\Delta,N/2}^{(U(1))}
+    &=\frac{\pi}{\Delta}
+    \bigl(\hat N_{a,N/2}-\hat N_{b,N/2}\bigr),\\
+    \hat P_{\Delta,N/2}^{\mathrm{add}}
+    &=\frac{\pi}{\Delta}
+    \bigl(\hat N_{a,N/2}+\hat N_{b,N/2}\bigr).
+\end{aligned}
+\end{equation}
+Their difference is
+\begin{equation}
+    \hat P_{\Delta,N/2}^{\mathrm{add}}
+    -\hat P_{\Delta,N/2}^{(U(1))}
+    =\frac{2\pi}{\Delta}\hat N_{b,N/2}.
+\end{equation}
+Since the eigenvalues of the number operator are integers, this difference does not affect the exponential for a translation by one lattice spacing, or by any integer multiple of it. The two generators therefore give the same discrete lattice translations, although they define different continuous families for generic values of $d$. This is a consequence of the fact that $+\pi/\Delta$ and $-\pi/\Delta$ are equivalent as lattice momenta, but not as ordinary momenta of a continuously translated profile.
+
+\subsection{Continuous interpolation and spatial translations}
+\label{app:continuous-interpolation}
+
+The phase rotations introduced above form a continuous family, whose member at $d=\Delta$ reproduces a one-site lattice translation. We now examine when and in what sense this family can be interpreted as a spatial translation. It is useful to begin with the continuum expression for spatial momentum, then consider what a translation means for the discrete lattice, and finally construct an interpolation that connects the two descriptions.
+
+\displayparagraph{The continuum reference}
+
+\noindent For a complex field $\phi(x,t)$ with canonical momentum $\pi(x,t)=\dot\phi^*(x,t)$, consider an active spatial translation of the field profile. With the convention used here,
+\begin{equation}
+    \phi(x)\longrightarrow\phi(x+d).
+\end{equation}
+In canonical variables, the corresponding classical generator is
+\begin{equation}
+    P_{\mathrm{cont}}
+    =-\int_{\mathcal I}\dd x\,
+    \left[
+        \pi(x)\partial_x\phi(x)
+        +\pi^*(x)\partial_x\phi^*(x)
+    \right].
+\end{equation}
+Note that, since the complex field describes two independent real degrees of freedom, the translation generator receives contributions from both the field and its complex conjugate.
+Upon quantisation, an ordering prescription must be specified.
+We adopt symmetric ordering, obtaining
+\begin{equation}
+    \hat P_{\mathrm{cont}}
+    =-\frac12\int_{\mathcal I}\dd x\,
+    \left[
+    \begin{aligned}
+        &\hat\pi(x)\partial_x\hat\phi(x)
+        +\partial_x\hat\phi(x)\hat\pi(x)\\
+        &+\hat\pi^\dagger(x)\partial_x\hat\phi^\dagger(x)
+        +\partial_x\hat\phi^\dagger(x)\hat\pi^\dagger(x)
+    \end{aligned}
+    \right].
+\end{equation}
+This prescription makes the Hermiticity of the generator
+manifest. With a symmetric Fourier regularisation, the
+difference between this expression and the Hermitian-conjugate
+ordering is a c-number proportional to the sum of the
+wave numbers, which vanishes. We can therefore equivalently
+write
+\begin{equation}
+    \hat P_{\mathrm{cont}}
+    =-\int_{\mathcal I}\dd x\,
+    \left[
+        \hat\pi(x)\partial_x\hat\phi(x)
+        +\partial_x\hat\phi^\dagger(x)\hat\pi^\dagger(x)
+    \right].
+\end{equation}
+The corresponding unitary operator is
+\begin{equation}
+    \hat U_{\mathrm{cont}}(d)
+    =e^{-id\hat P_{\mathrm{cont}}},
+\end{equation}
+and its action is
+\begin{equation}
+    \hat U_{\mathrm{cont}}(d)\hat\phi(x)
+    \hat U_{\mathrm{cont}}^\dagger(d)
+    =\hat\phi(x+d).
+\end{equation}
+For the oscillatory modes, the same generator takes the familiar additive form
+\begin{equation}
+    \hat P_{\mathrm{cont}}
+    =\int\frac{\dd k}{2\pi}\,k\,
+    \left[
+        \hat a^\dagger(k)\hat a(k)
+        +\hat b^\dagger(k)\hat b(k)
+    \right],
+\end{equation}
+where the antiparticle operators are labelled by their physical momenta. On a circle of circumference $\ell$, the integral is replaced by a sum over $k_n=2\pi n/\ell$. This is the continuum expression that we shall try to recover from the discrete model.
+
+There is also a freedom in the momentum assigned to the vacuum. If the action of the continuous translation group on the fields is fixed, adding a constant $c\mathbbm1$ to its generator changes the unitary operator only by an overall phase:
+\begin{equation}
+    e^{-id(\hat P_{\mathrm{cont}}+c\mathbbm1)}
+    =e^{-icd}e^{-id\hat P_{\mathrm{cont}}}.
+\end{equation}
+On the infinite line, any real $c$ defines such a phase character. On a circle of circumference $\ell$, periodicity requires $e^{-ic\ell}=1$, so $c=2\pi l/\ell$ with $l\in\mathbb Z$. The usual translationally invariant Fock representation chooses the vacuum to be invariant under all translations, fixing its momentum to zero. Compactness quantises the possible overall phase characters, but does not by itself require a non-zero vacuum momentum.
+
+For comparison, on our periodic lattice, preserving an already fixed one-site translation after shifting its generator by a constant requires $c=2\pi l/\Delta$, with $l\in\mathbb Z$. These shifts form a restricted subset of the characters allowed for continuous translations on the circle, since $2\pi l/\Delta=2\pi(lN)/\ell$. This distinction reflects the fact that the lattice construction fixes the action of a single discrete translation, whereas the continuum construction specifies a whole continuous family of translations.
+
+\displayparagraph{Translations of the discrete lattice}
+
+\noindent Let us return to the discrete field, whose sites are embedded in the spatial line at
+\begin{equation}
+    x_j=j\Delta,
+    \qquad j=1,\ldots,N,
+\end{equation}
+with periodic identification over the total length $\ell=N\Delta$. There are two possible transformations one might consider, and it is important not to confuse them.
+
+First, a rigid displacement of all site coordinates,
+\begin{equation}
+    x_j\longrightarrow x_j+d,
+\end{equation}
+preserves the distance between neighbouring sites:
+\begin{equation}
+    (x_{j+1}+d)-(x_j+d)=\Delta.
+\end{equation}
+However, it maps the set of lattice sites onto itself only when $d=m\Delta$, with $m\in\mathbb Z$ (understood modulo the circumference $\ell$). For a generic displacement, the shifted lattice is a different set of points in the embedding space. Thus, although the lattice is embedded in a continuous space, its geometric translation subgroup is discrete.
+
+A change of the spacing is a different operation. Indeed,
+\begin{equation}
+    \Delta\longrightarrow\Delta+\delta
+    \qquad\Longrightarrow\qquad
+    x_j\longrightarrow j(\Delta+\delta)
+    =x_j+j\delta.
+\end{equation}
+The displacement now depends on the site, and neighbouring sites are separated by $\Delta+\delta$ rather than by $\Delta$. This is a deformation of the lattice, or a change of its discretisation, not a rigid translation.
+
+\displayparagraph{A continuous interpolation of the discrete field}
+
+\noindent The geometric argument shows that arbitrary spatial translations do not map the set of lattice sites onto itself. Nevertheless, the field values at the sites contain enough information to construct a continuous function that agrees with them at those sites. To do so, we use the reduced wave-number representatives $k_s'$ introduced in the main text. We set $k_N'=0$ for the zero mode and choose representatives in the first Brillouin zone, with $k_{N/2}'=+\pi/\Delta$ when $N$ is even. By construction,
+\begin{equation}
+    e^{ik_s'x_j}=e^{ik_sx_j}
+    \qquad\text{for every lattice site }x_j.
+\end{equation}
+We can therefore define the trigonometric interpolants
+\begin{equation}
+\begin{aligned}
+    \hat\phi_{\mathrm{int}}(x)
+    &\equiv\frac{1}{\sqrt N}
+    \sum_{s=1}^{N}\hat\Phi_s e^{ik_s'x},\\
+    \hat\pi_{\mathrm{int}}(x)
+    &\equiv\frac{1}{\sqrt N}
+    \sum_{s=1}^{N}\hat\Pi_s e^{-ik_s'x}.
+\end{aligned}
+\end{equation}
+By construction, the interpolants reproduce exactly the
+field and momentum operators at the original lattice sites:
+\begin{equation}
+    \hat\phi_{\mathrm{int}}(x_j)=\hat\phi_j,
+    \qquad
+    \hat\pi_{\mathrm{int}}(x_j)=\hat\pi_j.
+\end{equation}
+Indeed, this follows directly from
+$e^{ik_s'x_j}=e^{ik_sx_j}$ for every lattice site. Thus,
+the interpolants provide a continuous representation of
+the same $N$ degrees of freedom, without introducing any
+additional ones.
+
+To recover the normal-mode operators from the interpolants,
+we use the orthogonality of the selected Fourier harmonics.
+Since the wave numbers $k_s'$ form a complete set of $N$
+distinct Fourier modes over the interval of length $\ell$,
+we have
+\begin{equation}
+    \int_0^\ell\dd x\,
+    e^{i(k_s'-k_r')x}
+    =\ell\delta_{sr}.
+\end{equation}
+Consequently,
+\begin{equation}
+\begin{aligned}
+    \hat\Phi_s
+    &=\frac{\sqrt N}{\ell}
+    \int_0^\ell\dd x\,
+    \hat\phi_{\mathrm{int}}(x)e^{-ik_s'x},
+    \\
+    \hat\Pi_s
+    &=\frac{\sqrt N}{\ell}
+    \int_0^\ell\dd x\,
+    \hat\pi_{\mathrm{int}}(x)e^{+ik_s'x}.
+\end{aligned}
+\end{equation}
+These expressions are equivalent to the original discrete
+Fourier transform.
+
+It is sometimes useful to adopt the continuum normalisation
+by defining
+\begin{equation}
+    \hat\phi_{\mathrm c}(x)
+    \equiv\frac{\hat\phi_{\mathrm{int}}(x)}{\sqrt\Delta},
+    \qquad
+    \hat\pi_{\mathrm c}(x)
+    \equiv\frac{\hat\pi_{\mathrm{int}}(x)}{\sqrt\Delta}.
+\end{equation}
+Using $\ell=N\Delta$, their Fourier expansions become
+\begin{equation}
+\begin{aligned}
+    \hat\phi_{\mathrm c}(x)
+    &=\frac1{\sqrt\ell}
+    \sum_{s=1}^N\hat\Phi_s e^{ik_s'x},
+    \\
+    \hat\pi_{\mathrm c}(x)
+    &=\frac1{\sqrt\ell}
+    \sum_{s=1}^N\hat\Pi_s e^{-ik_s'x},
+\end{aligned}
+\end{equation}
+and the inverse relations take the familiar form
+\begin{equation}
+\begin{aligned}
+    \hat\Phi_s
+    &=\frac1{\sqrt\ell}
+    \int_0^\ell\dd x\,
+    \hat\phi_{\mathrm c}(x)e^{-ik_s'x},
+    \\
+    \hat\Pi_s
+    &=\frac1{\sqrt\ell}
+    \int_0^\ell\dd x\,
+    \hat\pi_{\mathrm c}(x)e^{+ik_s'x}.
+\end{aligned}
+\end{equation}
+
+The interpolants are periodic with period $\ell=N\Delta$.
+The choice of representatives matters away from the
+lattice sites: adding a reciprocal-lattice vector
+$G=2\pi/\Delta$ to an individual representative leaves
+all sampled values unchanged, but changes the
+interpolating function between sites. Restricting the
+representatives to the first Brillouin zone selects a
+natural interpolation; for even $N$, the choice of sign
+at the Nyquist mode is part of that convention.
+
+At finite $N$, however, these are still finite Fourier
+series rather than unrestricted continuous fields. In
+particular, their equal-time canonical commutator is
+\begin{equation}
+    \comm\big{\hat\phi_{\mathrm c}(x)}
+    {\hat\pi_{\mathrm c}(y)}
+    =
+    \frac{i}{\ell}\sum_{s=1}^N e^{ik_s'(x-y)},
+\end{equation}
+which is a finite Fourier kernel rather than a Dirac
+delta. In the limit $\Delta\to0$ at fixed $\ell$, the
+allowed wave numbers fill the set
+$2\pi\mathbb Z/\ell$, and the kernel converges, in the
+distributional sense, to the periodic Dirac delta:
+\begin{equation}
+    \comm\big{\hat\phi_{\mathrm c}(x)}
+    {\hat\pi_{\mathrm c}(y)}
+    \longrightarrow i\delta_\ell(x-y),
+    \qquad
+    \delta_\ell(z)
+    =\frac1\ell\sum_{n\in\mathbb Z}
+    e^{2\pi inz/\ell}.
+\end{equation}
+
+We can now ask whether the continuous phase family introduced above acts as a spatial translation of these interpolants. Define
+\begin{equation}
+    \hat P_{\mathrm{int}}
+    \equiv\hat P_\Delta^{(U(1))}
+    =\sum_{s=1}^{N-1}k_s'\hat Q_s,
+    \qquad
+    \hat U_{\mathrm{int}}(d)
+    =e^{-id\hat P_{\mathrm{int}}}.
+\end{equation}
+Since each reduced wave number is an integer multiple of
+$2\pi/\ell$ and the eigenvalues of the mode charges are
+integers, this family satisfies
+\begin{equation}
+    \hat U_{\mathrm{int}}(\ell)=\mathbbm1.
+\end{equation}
+The commutation relations of the mode charges give
+\begin{equation}
+    \comm\big{\hat P_{\mathrm{int}}}{\hat\Phi_s}
+    =-k_s'\hat\Phi_s,
+    \qquad
+    \comm\big{\hat P_{\mathrm{int}}}{\hat\Pi_s}
+    =+k_s'\hat\Pi_s.
+\end{equation}
+Using the Baker-Campbell-Hausdorff formula, or equivalently exponentiating these commutators, we obtain
+\begin{equation}
+\begin{aligned}
+    \hat U_{\mathrm{int}}(d)\hat\Phi_s
+    \hat U_{\mathrm{int}}^\dagger(d)
+    &=e^{+ik_s'd}\hat\Phi_s,\\
+    \hat U_{\mathrm{int}}(d)\hat\Pi_s
+    \hat U_{\mathrm{int}}^\dagger(d)
+    &=e^{-ik_s'd}\hat\Pi_s.
+\end{aligned}
+\end{equation}
+The phases are exactly those needed to translate the Fourier interpolants. Substituting them into their definitions gives
+\begin{equation}
+\begin{aligned}
+    \hat U_{\mathrm{int}}(d)\hat\phi_{\mathrm{int}}(x)
+    \hat U_{\mathrm{int}}^\dagger(d)
+    &=\hat\phi_{\mathrm{int}}(x+d),\\
+    \hat U_{\mathrm{int}}(d)\hat\pi_{\mathrm{int}}(x)
+    \hat U_{\mathrm{int}}^\dagger(d)
+    &=\hat\pi_{\mathrm{int}}(x+d).
+\end{aligned}
+\end{equation}
+Thus $\hat P_{\mathrm{int}}$ generates an ordinary spatial shift of the chosen interpolating functions. In particular, for $d=\Delta$ we have $e^{ik_s'\Delta}=e^{ik_s\Delta}$, and, with the trivial representation already chosen on the zero-mode sector and the oscillatory vacuum,
+\begin{equation}
+    \hat U_{\mathrm{int}}(\Delta)=\hat T_\Delta.
+\end{equation}
+The same equality holds for every integer multiple of the lattice spacing.
+
+For a generic value of $d$, the shifted point $x_j+d$ is not a site of the original lattice. The transformation is still well-defined on the finite set of site operators, but it is no longer a permutation of the sites. Indeed, using the inverse discrete Fourier transform, we find
+\begin{equation}
+        \hat U_{\mathrm{int}}(d)\hat\phi_j
+    \hat U_{\mathrm{int}}^\dagger(d)
+    =\sum_{r=1}^{N}K_{jr}(d)\hat\phi_r,
+    \qquad\text{where}\qquad
+    K_{jr}(d)=\frac1N\sum_{s=1}^{N}
+    e^{ik_s'(x_j+d-x_r)}.
+\end{equation}
+For $d=m\Delta$, the kernel reduces to the cyclic shift of the site labels. For a generic displacement it mixes the values at different sites. The continuous transformation is therefore non-local when written in site coordinates: it translates the interpolating function in the embedding space, but it does not translate the discrete set of sites into itself except at integer multiples of $\Delta$.
+
+There is also a useful way to compare this generator
+directly with the continuum expression. The interpolants
+allow us to write it as an integral over one period:
+\begin{equation}
+    \hat P_{\mathrm{int}}
+    =-\frac1{2\Delta}\int_0^{\ell}\dd x\,
+    \left[
+    \begin{aligned}
+        &\hat\pi_{\mathrm{int}}(x)
+        \partial_x\hat\phi_{\mathrm{int}}(x)
+        +\partial_x\hat\phi_{\mathrm{int}}(x)
+        \hat\pi_{\mathrm{int}}(x)
+        \\
+        &+\hat\pi_{\mathrm{int}}^\dagger(x)
+        \partial_x\hat\phi_{\mathrm{int}}^\dagger(x)
+        +\partial_x\hat\phi_{\mathrm{int}}^\dagger(x)
+        \hat\pi_{\mathrm{int}}^\dagger(x)
+    \end{aligned}
+    \right].
+\end{equation}
+To verify this relation, we substitute the finite Fourier
+expansions and use the orthogonality of the Fourier modes:
+\begin{equation}
+\begin{aligned}
+    &\frac12\int_0^{\ell}\dd x\,
+    \left[
+    \begin{aligned}
+        &\hat\pi_{\mathrm{int}}\partial_x\hat\phi_{\mathrm{int}}
+        +\partial_x\hat\phi_{\mathrm{int}}\hat\pi_{\mathrm{int}}
+        \\
+        &+\hat\pi_{\mathrm{int}}^\dagger
+        \partial_x\hat\phi_{\mathrm{int}}^\dagger
+        +\partial_x\hat\phi_{\mathrm{int}}^\dagger
+        \hat\pi_{\mathrm{int}}^\dagger
+    \end{aligned}
+    \right]
+    \\
+    &\qquad=
+    \frac{i\Delta}{2}
+    \sum_{s=1}^{N-1}k_s'
+    \left[
+        \hat\Pi_s\hat\Phi_s
+        +\hat\Phi_s\hat\Pi_s
+        -\hat\Pi_s^\dagger\hat\Phi_s^\dagger
+        -\hat\Phi_s^\dagger\hat\Pi_s^\dagger
+    \right]\\
+    &\qquad=
+    i\Delta\sum_{s=1}^{N-1}k_s'
+    \left(
+        \hat\Phi_s\hat\Pi_s
+        -\hat\Phi_s^\dagger\hat\Pi_s^\dagger
+    \right)
+    =-\Delta\hat P_{\mathrm{int}}.
+\end{aligned}
+\end{equation}
+In the second equality, we have used the canonical
+commutation relations
+\begin{equation}
+    \comm\big{\hat\Phi_s}{\hat\Pi_s}=i,
+    \qquad
+    \comm\big{\hat\Phi_s^\dagger}{\hat\Pi_s^\dagger}=i.
+\end{equation}
+The ordering corrections cancel between the two
+conjugate contributions. The factor $1/\Delta$ therefore
+appears because the interpolants reproduce the lattice
+variables with the discrete normalisation $1/\sqrt N$,
+rather than the continuum normalisation.
+
+If we instead use the continuum-normalised interpolants
+$\hat\phi_{\mathrm c}$ and $\hat\pi_{\mathrm c}$ introduced
+above, the factor $1/\Delta$ is absorbed and the
+expression takes precisely the same form as the
+continuum momentum integral. The lattice construction
+therefore reproduces the familiar spatial-momentum
+formula, but only after an interpolation has been chosen.
+
+This interpretation also clarifies the scope of the symmetry.
+The generator is exactly conserved in the free harmonic
+model because it is a linear combination of the conserved
+mode charges $\hat Q_s$. It is not a consequence of the
+geometry of the lattice alone. In an interacting theory,
+it remains conserved only if the interaction preserves
+the particular weighted phase transformation generated
+by $\hat P_{\mathrm{int}}$. Thus, breaking the full
+$U(1)^N$ symmetry does not necessarily destroy this
+particular continuous symmetry: individual mode charges
+may cease to be conserved while their weighted
+combination remains conserved. The continuous family
+constructed here is therefore an extension of the
+discrete translation symmetry selected by the Fourier
+interpolation and by the representatives chosen in the
+first Brillouin zone. In particular, the Nyquist distinction discussed above means that the additive momentum and the interpolation generator, although they generate the same translations at integer multiples of $\Delta$, need not generate the same transformations for generic $d$.

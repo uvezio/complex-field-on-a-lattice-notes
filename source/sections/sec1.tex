@@ -1,0 +1,792 @@
+\section{The complex quantum harmonic oscillator}
+
+A classical complex harmonic oscillator is described by a complex displacement $z \equiv z(t) \in \C$, whose dynamics is determined by the Lagrangian
+\begin{equation}
+L=|\dot z|^2-\omega^2|z|^2=\dot z^{*}\dot z-\omega^2z^{*}z.
+\end{equation}
+Our goal is to quantise this theory. To do so, we decompose $z$ into its real and imaginary parts:
+\begin{equation}
+z \equiv \frac{x+iy}{\sqrt{2}} \;,\quad x,y \equiv x(t),y(t) \in \R,
+\end{equation}
+where the $\sqrt{2}$ normalisation is arbitrary and will prove useful later on. The system decomposes into two independent real oscillators,
+\begin{equation}
+L = \left( \frac12 \dot x^2 -\frac12 \omega^2 x^2 \right) + \left( \frac12 \dot y^2 -  \frac12 \omega^2 y^2 \right).
+\end{equation}
+The conjugate momenta are
+\begin{equation}
+p_x \equiv \frac{\partial L}{\partial\dot x} = \dot x
+,\qquad
+p_y \equiv \frac{\partial L}{\partial\dot y} = \dot y.
+\end{equation}
+By performing a Legendre transform of $L$, we obtain the Hamiltonian
+\begin{equation}
+H = H_x + H_y =
+\left( \frac12 p_x^2 + \frac12 \omega^2 x^2 \right) +
+\left( \frac12 p_y^2 + \frac12 \omega^2 y^2 \right).
+\end{equation}
+Since $(x,p_x)$ and $(y,p_y)$ are two pairs of conjugate coordinates and there are no mixed terms in the Hamiltonian, $H_x$ and $H_y$ describe two non-interacting systems.
+
+\subsection{Canonical quantisation and a first look at classical symmetries}
+
+We proceed by quantising the two pairs as follows:
+\begin{equation}
+\begin{aligned}
+(x,p_x) \longrightarrow (\hat x,\hat p_x) \quad\text{s.t.}\quad \poissonbracket\big{x}{p_x} = 1 \longrightarrow \comm\big{\hat x}{\hat p_x} = i,\\
+(y,p_y) \longrightarrow (\hat y,\hat p_y) \quad\text{s.t.}\quad \poissonbracket\big{y}{p_y} = 1 \longrightarrow \comm\big{\hat y}{\hat p_y} = i,
+\end{aligned}
+\end{equation}
+and all mixed commutators are fixed to zero. In general, we quantise a classical system by substituting $\poissonbracket\big{\cdot}{\cdot} \longrightarrow -i \comm\big{\cdot}{\cdot}$. The four operators correspond to real observables, so they are Hermitian by definition.
+
+The associated creation and annihilation operators are defined as
+\begin{equation}
+\begin{aligned}
+\hat a_x \equiv \sqrt{\frac{\omega}{2}} \hat x + \frac{i}{\sqrt{2\omega}} \hat p_x
+,\qquad
+\hat a_x^{\dagger} = \sqrt{\frac{\omega}{2}} \hat x - \frac{i}{\sqrt{2\omega}} \hat p_x,\\
+\hat a_y \equiv \sqrt{\frac{\omega}{2}} \hat y + \frac{i}{\sqrt{2\omega}} \hat p_y
+,\qquad
+\hat a_y^{\dagger} = \sqrt{\frac{\omega}{2}} \hat y - \frac{i}{\sqrt{2\omega}} \hat p_y.
+\end{aligned}
+\end{equation}
+Thus,
+\begin{equation}
+\comm\big{\hat a_x}{\hat a_x^{\dagger}} = 1 ,\qquad \comm\big{\hat a_y}{\hat a_y^{\dagger}} = 1,
+\end{equation}
+while the mixed commutators vanish.
+
+The two Hamiltonian operators become
+\begin{equation}
+\hat H_x = \omega \left( \hat N_x + \frac12 \right) ,\qquad \hat H_y = \omega \left( \hat N_y + \frac12 \right),
+\end{equation}
+where we defined the number operators
+\begin{equation}
+\hat N_x \equiv \hat a_x^{\dagger} \hat a_x ,\qquad
+\hat N_y \equiv \hat a_y^{\dagger} \hat a_y.
+\end{equation}
+The total Hamiltonian is
+\begin{equation}
+\hat H = \omega (\hat N + 1) ,\qquad \hat N \equiv \hat N_x + \hat N_y.
+\end{equation}
+
+Note that, because both oscillators descend from the same complex one, $\omega$ is the same in both $H_x$ and $H_y$. For a ``native'' 2D real oscillator, we have a priori $\omega_x \ne \omega_y$; thus excitations in different directions carry different energies. In the former case, we have a so-called $U(1)$ ``internal symmetry'', since the two real degrees of freedom do not represent spatial directions (they are indeed ``internal''). In the ``native'' 2D case, if $\omega_x \ne \omega_y$ we have no symmetry at all; however, if $\omega_x = \omega_y$ we recover the rotational symmetry, which is isomorphic to the ``internal'' complex one, but now descending from the $SO(2)$ spatial symmetry. If the 2D oscillator represents a physical point-like particle subject to a harmonic potential in the $\R^2$ space, the conserved quantity associated with the $SO(2)$ symmetry is its angular momentum.
+
+Interpreting a symmetry of a system, or the physical meaning of its conserved quantities, is not trivial, especially when the meaning of the variables themselves is not well defined. Note, however, that the concept of energy is always unambiguous, since it is defined by the Hamiltonian.
+
+At this point, one might wonder what the variable $z$ (and its associated operator $\hat z$) represents:
+\begin{equation}
+z = \frac{x + iy}{\sqrt2} \longrightarrow
+\hat z \equiv \frac{\hat x + i\hat y}{\sqrt2} 
+,\qquad
+z^* = \frac{x - iy}{\sqrt2} \longrightarrow
+\hat z^* = \frac{\hat x - i\hat y}{\sqrt2} = \hat z^{\dagger},
+\end{equation}
+\begin{equation*}
+\hat z \ne \hat z^{\dagger} \implies \hat z \text{ is not Hermitian.}
+\end{equation*}
+Then $\hat z$ is not an observable, at least in a canonical sense. In fact, observables in QM are represented by Hermitian operators so that they have a real spectrum. By contrast, here $\hat z$ is not Hermitian and has a complex spectrum, as we show in a moment.
+
+The Hilbert space of the system is $\mathcal H = \mathcal H_x \otimes \mathcal H_y$. A state of the total system is the tensor product of a state in $\mathcal H_x$ and a state in $\mathcal H_y$ (we assume that the state is not entangled):
+\begin{equation*}
+\ket{\psi} = \ket{\psi_x}_x \otimes \ket{\psi_y}_y \equiv \ket{\psi_x,\psi_y}_{xy} \;\text{ or, if clear from the context, simply } \ket{\psi_x,\psi_y}.
+\end{equation*}
+A generic product operator is $\hat A = (\hat A_x)_x \otimes (\hat A_y)_y$, such that its action on $\ket\psi$ is
+\begin{equation*}
+\hat A \ket\psi = (\hat A_x \ket{\psi_x})_x \otimes (\hat A_y\ket{\psi_y})_y.
+\end{equation*}
+An operator acting only on $\mathcal H_x$ will be labelled with an ``$x$'', and similarly for $\mathcal H_y$. For example, we denote:
+\begin{equation*}
+\hat a_x \equiv \hat a_x \otimes \mathbbm1
+,\qquad
+\hat a_y \equiv \mathbbm1 \otimes \hat a_y,
+\end{equation*}
+\begin{equation*}
+\hat x \equiv \hat x \otimes \mathbbm1
+,\qquad
+\hat y \equiv \mathbbm1 \otimes \hat y.
+\end{equation*}
+Operators $\hat x$ and $\hat y$ commute, hence they can be diagonalised simultaneously. A basis of $\mathcal H$ could be $\ket{x,y}_{xy} \equiv \ket{x}_x \otimes \ket y_y$, where $\ket x$ and $\ket y$ are respectively eigenstates of $\hat x$ and $\hat y$. We can write
+\begin{equation}
+\hat x \ket{x,y} = x \ket{x,y},
+\quad
+\hat y \ket{x,y} = y\ket{x,y}
+\quad\implies\quad
+\hat z \ket{x,y} = \frac{x+iy}{\sqrt2} \ket{x,y} = z \ket{x,y}.
+\end{equation}
+
+From the 2D real oscillator perspective, $\hat z$ represents nothing but the position of the oscillator in the plane, expressed as a complex number instead of as a 2-vector $\vec r \equiv (x,y)/\sqrt2$: it is equivalent to the position operator $\hat{\vec r} \equiv (\hat x, \hat y)/\sqrt2$ so that $\hat{\vec r} \ket{\vec r} = \vec r \ket{\vec r}$. Hence, in a certain sense, $\hat z$ is an observable, as it represents the position of the 2D oscillator in the plane as a complex number. More precisely, we could say that $\hat z$ is not a single Hermitian observable, but rather encodes the two compatible observables $x,y$. In this context, the system has an $SO(2)$ symmetry under spatial rotations, and its conserved charge is the angular momentum
+\begin{equation*}
+L_z = x p_y - y p_x.
+\end{equation*}
+If the oscillator is intrinsically complex, its symmetry is $U(1)$ and it is not related to spatial transformations; the conserved charge is
+\begin{equation*}
+Q = i (z \dot z^* - z^*\dot z) = x \dot y -y \dot x.
+\end{equation*}
+Note that here $x$ and $y$ label two internal degrees of freedom of the complex oscillator, not coordinates in the $\R^2$ plane.
+
+\subsection{New creation and annihilation operators}
+
+Expanding $\hat z$ in terms of the already defined, ``Cartesian'' creation and annihilation operators,
+\begin{equation}
+\begin{aligned}
+\hat z = \frac{1}{\sqrt{2\omega}}
+\left( \frac{\hat a_x + \hat a_x ^{\dagger}}{\sqrt2} + i \frac{\hat a_y + \hat a_y^{\dagger}}{\sqrt2} \right)
+= \frac{1}{\sqrt{2\omega}} \left(
+\frac{\hat a_x + i\hat a_y}{\sqrt2}
++ \frac{\hat a_x^{\dagger} + i\hat a_y^{\dagger}}{\sqrt2} \right),\\
+\hat z^\dagger = \frac{1}{\sqrt{2\omega}}
+\left( \frac{\hat a_x + \hat a_x ^{\dagger}}{\sqrt2} - i \frac{\hat a_y + \hat a_y^{\dagger}}{\sqrt2} \right)
+= \frac{1}{\sqrt{2\omega}} \left(
+\frac{\hat a_x - i\hat a_y}{\sqrt2}
++ \frac{\hat a_x^{\dagger} - i\hat a_y^{\dagger}}{\sqrt2} \right).
+\end{aligned}
+\end{equation}
+and defining the new operators
+\begin{equation}
+\hat a \equiv \frac{\hat a_x + i\hat a_y}{\sqrt2} 
+,\qquad
+\hat a^{\dagger} = \frac{\hat a_x^{\dagger} - i\hat a_y^{\dagger}}{\sqrt2}
+,\qquad
+\hat b \equiv \frac{\hat a_x - i\hat a_y}{\sqrt2}
+,\qquad
+\hat b^{\dagger} = \frac{\hat a_x^{\dagger} + i\hat a_y^{\dagger}}{\sqrt2},
+\end{equation}
+we obtain
+\begin{equation}
+\hat z = \frac{1}{\sqrt{2\omega}} (\hat a + \hat b^{\dagger})
+,\qquad
+\hat z^{\dagger} = \frac{1}{\sqrt{2\omega}} (\hat b + \hat a^{\dagger}).
+\end{equation}
+The classical momenta conjugate to $z$ and $z^*$ are
+\begin{equation}
+p_z \equiv \frac{\partial L}{\partial\dot z} = \dot z^*
+,\qquad
+p_{z^*} \equiv \frac{\partial L}{\partial\dot z^*} = \dot z = p_z^*,
+\end{equation}
+so the two pairs of conjugate coordinates are $(z,p_z)$ and $(z^*,p_z^*)$. They can be promoted to operators by specifying their components:
+\begin{equation}
+\begin{aligned}
+p_z = \frac{\dot x - i\dot y}{\sqrt2} = \frac{p_x -ip_y}{\sqrt2}
+\;&\longrightarrow\;
+\hat p_z = \frac{\hat p_x - i\hat p_y}{\sqrt2}
+= -i \sqrt{\frac\omega2} (\hat b -\hat a^{\dagger}),\\
+p_{z^*} = \frac{\dot x + i\dot y}{\sqrt2} = \frac{p_x + i p_y}{\sqrt2}
+\;&\longrightarrow\;
+\hat p_{z^*} = \frac{\hat p_x + i\hat p_y}{\sqrt2}
+= -i\sqrt{\frac\omega2}(\hat a - \hat b^{\dagger}) = \hat p_z^{\dagger}.
+\end{aligned}
+\end{equation}
+We can compute the commutators between the coordinates. As expected, the results are
+\begin{equation}
+\comm\big{\hat z}{\hat p_z} = i = \comm\big{\hat z^{\dagger}}{\hat p_z^\dagger},
+\end{equation}
+and all the other commutators vanish. These results reflect the fact that $z$ and $p_z$ are conjugate coordinates. One can also calculate the commutators
+\begin{equation}
+\comm\big{\hat a}{\hat a^\dagger} = 1 = \comm\big{\hat b}{\hat b^\dagger}
+,\qquad
+\comm\big{\hat a}{\hat b} = 0 = \comm\big{\hat a^{\dagger}}{\hat b}=\comm\big{\hat b}{\hat a^{\dagger}}=\comm\big{\hat a^{\dagger}}{\hat b^{\dagger}}.
+\end{equation}
+Thus, $\hat a,\hat b,\hat a^{\dagger}, \hat b^{\dagger}$ are properly defined creation and annihilation operators. In a moment we will show their action on quantum states. Define
+\begin{equation}
+\begin{aligned}
+\hat N_a \equiv \hat a^{\dagger} \hat a = \frac12 (\hat a_x^{\dagger} - i\hat a_y^{\dagger})(\hat a_x + i\hat a_y) =\frac12 (\hat N_x + \hat N_y) + \frac{i}{2}(\hat a_x^{\dagger}\hat a_y -\hat a_y^{\dagger}\hat a_x) = \hat N_a^\dagger,\\
+\hat N_b \equiv \hat b^{\dagger} \hat b = \frac12 (\hat a_x^{\dagger} + i\hat a_y^{\dagger})(\hat a_x - i\hat a_y) =\frac12 (\hat N_x+\hat N_y) - \frac{i}{2}(\hat a_x^{\dagger}\hat a_y -\hat a_y^{\dagger}\hat a_x) = \hat N_b^\dagger.
+\end{aligned}
+\end{equation}
+Thus,
+\begin{equation}
+\hat N_a + \hat N_b = \hat N_x + \hat N_y = \hat N
+\quad\implies\quad
+\hat H = \omega(\hat N_a + \hat N_b + 1).
+\end{equation}
+
+We now focus on the action of all these operators on quantum states. Let's choose the energy-eigenstate basis in the ``Cartesian'' form. An eigenstate is labelled by $\ket{n_x,n_y}$:
+\begin{equation}
+\hat H\ket{n_x,n_y}
+=\omega\left[\hat N_x\ket{n_x,n_y}+\hat N_y\ket{n_x,n_y}+\ket{n_x,n_y}\right]
+=\omega(n_x+n_y+1)\ket{n_x,n_y},
+\end{equation}
+and we denote by $n\equiv n_x+n_y=n_a+n_b$ the eigenvalue of $\hat N$, i.e. the total number of quanta.
+
+Creation and annihilation operators act as follows:
+\begin{equation}
+\begin{aligned}
+\hat a\ket{n_x,n_y} 
+&= \frac1{\sqrt2}(\hat a_x+i\hat a_y)\ket{n_x,n_y} 
+=& \frac1{\sqrt2}\sqrt{n_x}\ket{n_x-1,n_y} &+\frac{i}{\sqrt2}\sqrt{n_y}\ket{n_x,n_y-1},
+\\
+\hat a^{\dagger}\ket{n_x,n_y} 
+&= \frac1{\sqrt2}(\hat a_x^{\dagger}-i\hat a_y^{\dagger})\ket{n_x,n_y} 
+=& \frac1{\sqrt2}\sqrt{n_x+1}\ket{n_x+1,n_y} &-\frac{i}{\sqrt2}\sqrt{n_y+1}\ket{n_x,n_y+1},
+\\
+\hat b\ket{n_x,n_y} 
+&= \frac1{\sqrt2}(\hat a_x-i\hat a_y)\ket{n_x,n_y} 
+=& \frac1{\sqrt2}\sqrt{n_x}\ket{n_x-1,n_y} &-\frac{i}{\sqrt2}\sqrt{n_y}\ket{n_x,n_y-1},
+\\
+\hat b^{\dagger}\ket{n_x,n_y} 
+&= \frac1{\sqrt2}(\hat a_x^{\dagger}+i\hat a_y^{\dagger})\ket{n_x,n_y} 
+=& \frac1{\sqrt2}\sqrt{n_x+1}\ket{n_x+1,n_y} &+\frac{i}{\sqrt2}\sqrt{n_y+1}\ket{n_x,n_y+1}.
+\end{aligned}
+\end{equation}
+
+All of them create a superposition of eigenstates. For example, $\hat a$ and $\hat b$ map a state with $n$ quanta into one with $n-1$; the resulting state is a superposition of the only two possible outcomes: either oscillator $x$ or oscillator $y$ loses a quantum. Conversely, $\hat a^{\dagger}$ and $\hat b^{\dagger}$ transform a state with $n$ quanta into one with $n+1$. Hence, we say that $\hat a$ and $\hat b$ annihilate a quantum, whereas $\hat a^{\dagger}$ and $\hat b^{\dagger}$ create one. The difference between $\hat a$ and $\hat b$ (and between $\hat a^{\dagger}$ and $\hat b^{\dagger}$) is the relative phase of the resulting state. This phase difference is related to the conserved Noether charge, which in the $\R^2$ interpretation happens to be the angular momentum.
+
+\subsection{Quantum numbers, energy eigenstates, and the charge operator}
+
+We saw that $\hat N_a$ and $\hat N_b$ are Hermitian and commute with the Hamiltonian. On a Cartesian eigenstate their eigenvalues $n_a,n_b$ are such that $n_a+n_b=n=n_x+n_y$. But what do $n_a$ and $n_b$ represent? Besides energy, what other physical information do they encode? We found
+\begin{equation}
+\hat N_a=\frac12(\hat N+\hat M)
+,\qquad
+\hat N_b=\frac12(\hat N-\hat M),
+\end{equation}
+where we defined
+\begin{equation}
+\hat N\equiv\hat N_x+\hat N_y = \hat N_a+\hat N_b
+,\qquad
+\hat M\equiv i(\hat a_x^{\dagger}\hat a_y -\hat a_y^{\dagger}\hat a_x)=\hat N_a-\hat N_b.
+\end{equation}
+Again, $\hat N$ is the total-number-of-quanta operator and the energy depends solely on it. How the $n$ quanta are distributed among the degrees of freedom does not affect the energy. We say that the total-energy eigenstates are degenerate. For each fixed $n$, we have $n+1$ degenerate basis vectors in the Cartesian basis:
+\begin{equation*}
+n=n_x+n_y \quad\text{fixed}
+\quad\implies\quad
+\ket{n,0},\ket{n-1,1},\ldots,\ket{1,n-1},\ket{0,n}.
+\end{equation*}
+If we choose $n$ as our first quantum number, it is necessary to find another quantum number in order to uniquely determine the state. Moreover, such an operator -- whose eigenvalues would be our second quantum number -- must commute with $\hat H$ and therefore it must preserve the total number of quanta. Once $n$ is fixed, the operators with this property are precisely the linear combinations and products of
+\begin{equation*}
+\hat a^{\dagger}\hat a,\quad \hat a^{\dagger}\hat b,\quad \hat b^{\dagger}\hat a,\quad \hat b^{\dagger}\hat b,\quad\mathbbm1.
+\end{equation*}
+For example, $\hat N_a$ and $\hat N_b$ would be sufficient to resolve the degeneracy of the energy eigenvalues. Note that $\hat a^{\dagger}\hat b$ and $\hat b^{\dagger}\hat a$ are not Hermitian.
+
+We choose the operator $\hat M=\hat N_a-\hat N_b$. As is the case for $\hat H$, the eigenstates of $\hat M$ are also eigenstates of both $\hat N_a$ and $\hat N_b$. Note that (the absolute value is intended only to provide an intuitive idea)
+\begin{equation*}
+\hat N_x+\hat N_y=\hat N_a+\hat N_b
+\quad\text{but}\quad
+|\hat N_x-\hat N_y|\ne|\hat N_a-\hat N_b|.
+\end{equation*}
+The spectra of $\hat N_a, \hat N_b$ and $\hat N$ are non-negative integers; the eigenvalues of $\hat M$ can also be negative.
+
+The simultaneous eigenstates of $\hat H$ and $\hat M$ are labelled by $\ket{n,m}$; they are also simultaneous eigenstates of $\hat N_a,\hat N_b$, so we could also label them $\ket{n_a,n_b}$. In fact,
+\begin{equation}
+\begin{aligned}
+\hat H\ket{n,m}&=\omega(n+1)\ket{n,m}
+=\omega(n_a+n_b+1)\ket{n_a,n_b}
+=\omega(\hat N_a+\hat N_b+1)\ket{n_a,n_b},\\
+\hat M\ket{n,m}&= m\ket{n,m}
+=(n_a-n_b)\ket{n_a,n_b}
+=(\hat N_a-\hat N_b)\ket{n_a,n_b}.
+\end{aligned}
+\end{equation}
+Then we find
+\begin{equation*}
+n=n_a+n_b,\quad m=n_a-n_b
+\quad\implies\quad \exists
+\text{ bijective map between }(n_a,n_b)\text{ and }(n,m).
+\end{equation*}
+In general, we could use any pair of labels among $n,m,n_a,n_b$. As we expected, for a fixed $n$, the other variables can take $n+1$ values:
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c||cccccc}
+    \toprule
+    $n_a$ & $n$ & $n-1$ & $n-2$ & $\ldots$ & $1$ & $0$ \\
+    \midrule
+    $n_b$ & $0$ & $1$ & $2$ & $\ldots$ & $n-1$ & $n$ \\
+    \midrule
+    $m$ & $n$ & $n-2$ & $n-4$ & $\ldots$ & $2-n$ & $-n$ \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\noindent Note that the steps in $m$ are of size two, highlighting how a quantum contributes to it either with a $+1$ or $-1$. Thus, $m$ behaves as a ``total charge''. Each quantum in $n_a$ has a ``charge'' $+1$, whereas a quantum in $n_b$ has ``charge'' $-1$. Moreover,
+\begin{equation*}
+m=0\quad\iff\quad n_a=n_b \quad\implies\quad n \text{ is even}.
+\end{equation*}
+This means that, for $m$ to be zero, there must be as many $+1$ charges as $-1$ charges. Note that the overall sign of the charge is completely arbitrary, since it follows directly from the overall sign of $\hat M$.
+
+\subsection{The total Hilbert space}
+
+So far, when we wrote $\ket{n_a,n_b}$ or $\ket{n,m}$ we were not using the shorthand notation for the Cartesian basis $\ket{\cdot,\cdot}_{xy}$. In fact, we were just dealing with generic states $\ket\psi$  uniquely determined by two quantum numbers, without specifying the tensor product decomposition of the total Hilbert space $\mathcal H$. The fact that they are energy and ``charge'' eigenstates is relevant only for understanding the meaning of $n$ and $m$, which otherwise could be anything.
+
+We first observe that the vacuum is unique, owing to its defining properties. We therefore denote it simply by $\ket{0,0}$, without specifying the decomposition of the total Hilbert space.
+
+If we choose $\mathcal H = \mathcal H_x \otimes \mathcal H_y$ (the ``Cartesian'' decomposition), a generic energy eigenstate can be defined by applying the creation operators to the vacuum:
+\begin{equation}
+\ket{n_x,n_y}_{xy}\equiv\frac{(\hat a_x^{\dagger})^{n_x}(\hat a_y^{\dagger})^{n_y}}
+{\sqrt{n_x!n_y!}}\ket{0,0}.
+\end{equation}
+As we show below, such eigenstates have a well-defined value of $n=n_x+n_y$, but are superpositions of states with different values of $m$.
+
+How, then, do we explicitly construct energy eigenstates that also have a well-defined $m$? This also means that $n_a$ and $n_b$ are fixed, so writing $\ket{n_a,n_b}$ or $\ket{n,m}$ makes no difference: they represent the same states. Hence, we can follow the same procedure as before, applying the creation operators to the vacuum:
+\begin{equation}
+\ket{n_a,n_b}\equiv
+\frac{(\hat a^{\dagger})^{n_a}(\hat b^{\dagger})^{n_b}}{\sqrt{n_a!\,n_b!}}\ket{0,0}.
+\end{equation}
+The first thing we notice is that this definition is formally the same as the Cartesian one. Hence, one can naively guess (and he would be right) a similar decomposition into $\mathcal H = \mathcal H_a \otimes \mathcal H_b$, and a generic non-entangled state can be written as
+\begin{equation*}
+\ket{\psi} = \ket{\psi_a}_a \otimes \ket{\psi_b}_b \equiv \ket{\psi_a,\psi_b}_{ab} \;\text{ or, if clear from the context, simply } \ket{\psi_a,\psi_b}.
+\end{equation*}
+So, we just discovered that $\ket{n_a, n_b} \equiv \ket{n,m}$ is just a shorthand (totally justified) for $\ket{n_a, n_b}_{ab}$, implicitly encoding the above tensor product decomposition. We will return to this decomposition later, associating a Hamiltonian with each ``mode'' $a$ and $b$. We find that $\hat H = \hat H_a + \hat H_b$, with $\hat H_a$ and $\hat H_b$ having exactly the same form as $\hat H_x$ and $\hat H_y$.
+
+States $\ket{n_a,n_b}_{ab}$ can also be expressed in terms of the $\ket{n_x,n_y}_{xy}$ basis:
+\begin{equation}
+\begin{aligned}
+\ket{n_a,n_b}_{ab}
+&=\frac{(\hat a_x^{\dagger}-i\hat a_y^{\dagger})^{n_a}
+(\hat a_x^{\dagger}+i\hat a_y^{\dagger})^{n_b}}
+{2^{\frac{n_a+n_b}2}\sqrt{n_a!n_b!}}\ket{0,0}\\
+&=\frac{1}{2^{\frac n2}\sqrt{n_a!n_b!}}
+\sum_{r=0}^{n_a}\sum_{s=0}^{n_b}
+\binom{n_a}{r}\binom{n_b}{s}(-1)^r i^{r+s}
+(\hat a_y^{\dagger})^{r+s}(\hat a_x^{\dagger})^{n-r-s}\ket{0,0},
+\end{aligned}
+\end{equation}
+and we can now insert the definition of $\ket{n_x,n_y}_{xy}$ into the expression, obtaining
+\begin{equation}
+\ket{n_a,n_b}_{ab}=\frac{1}{2^{\frac n2}\sqrt{n_a!n_b!}}
+\sum_{r=0}^{n_a}\sum_{s=0}^{n_b}
+\binom{n_a}{r}\binom{n_b}{s}(-1)^r i^{r+s}
+\sqrt{(n-r-s)!(r+s)!}\,
+\ket{n-r-s,r+s}_{xy}.
+\end{equation}
+A few elementary examples are provided below.
+\begin{itemize}
+    \item If $n_a=n_b=0=n= m$ (hence $n_x=n_y=0$) we recover $\ket{0,0}=\ket{0,0}_{ab}=\ket{0,0}_{xy}$.
+    \item If $n=1$, $m=\pm1$ and we can have $n_a=1,n_b=0$ or $n_a=0,n_b=1$. We expect the states to be a superposition of $\ket{1,0}_{xy}$ and $\ket{0,1}_{xy}$; in fact, respectively for $m=+1$ and $m=-1$, one can calculate
+\begin{equation*}
+\ket{1,0}_{ab}=\frac1{\sqrt2}(\ket{1,0}_{xy}-i\ket{0,1}_{xy})
+,\qquad
+\ket{0,1}_{ab}=\frac1{\sqrt2}(\ket{1,0}_{xy}+i\ket{0,1}_{xy}).
+\end{equation*}
+Note the relative phase.
+\item If $n=2$, $m=-2,0,+2$. For $m=0$ we find
+\begin{equation*}
+\ket{1,1}_{ab}=\frac12\big[(\hat a_x^{\dagger})^2+(\hat a_y^{\dagger})^2\big]\ket{0,0}_{xy}
+=\frac12(\ket{2,0}_{xy}+\ket{0,2}_{xy}).
+\end{equation*}
+It has no relative phase. For comparison, consider $\ket{2,0}_{ab} \,(m=+2)$ or $\ket{0,2}_{ab} \,(m=-2)$.
+\end{itemize}
+From now on, unless there is ambiguity, we omit the labels ``$xy$'' and ``$ab$''.
+
+The action of $\hat a,\hat a^{\dagger},\hat b,\hat b^{\dagger}$ on $\ket{n_a,n_b} \equiv \ket{n,m}$ states is:
+\begin{equation}
+\begin{alignedat}{2}
+\hat a\ket{n_a,n_b} &= \sqrt{n_a}\ket{n_a-1,n_b},
+&\qquad \hat a\ket{n,m} &= \frac1{\sqrt2}\sqrt{n+m}\ket{n-1,m-1},\\
+\hat a^{\dagger}\ket{n_a,n_b} &= \sqrt{n_a+1}\ket{n_a+1,n_b},
+&\qquad \hat a^{\dagger}\ket{n,m} &= \frac1{\sqrt2}\sqrt{n+m+2}\ket{n+1,m+1},\\
+\hat b\ket{n_a,n_b} &= \sqrt{n_b}\ket{n_a,n_b-1},
+&\qquad \hat b\ket{n,m} &= \frac1{\sqrt2}\sqrt{n-m}\ket{n-1,m+1},\\
+\hat b^{\dagger}\ket{n_a,n_b} &= \sqrt{n_b+1}\ket{n_a,n_b+1},
+&\qquad \hat b^{\dagger}\ket{n,m} &= \frac1{\sqrt2}\sqrt{n-m+2}\ket{n+1,m-1}.
+\end{alignedat}
+\end{equation}
+In the $\ket{n,m}$ notation it is clear that each created or destroyed quantum changes both the energy and the charge $m$. As we observed, linear combinations of $\hat a^{\dagger}\hat a$, $\hat b^{\dagger}\hat b$, $\hat a^{\dagger}\hat b$ and $\hat b^{\dagger}\hat a$ do not change the total number of quanta and hence the energy.
+
+Operators $\hat a^{\dagger}\hat a$ and $\hat b^{\dagger}\hat b$ are diagonal in the $\ket{n_a,n_b}$ basis:
+\begin{equation}
+\begin{alignedat}{2}
+\hat a^{\dagger}\hat a\ket{n_a,n_b} &= n_a\ket{n_a,n_b},
+&\qquad \hat a^{\dagger}\hat a\ket{n,m} &= \frac12(n+m)\ket{n,m},\\
+\hat b^{\dagger}\hat b\ket{n_a,n_b} &= n_b\ket{n_a,n_b},
+&\qquad \hat b^{\dagger}\hat b\ket{n,m} &= \frac12(n-m)\ket{n,m},
+\end{alignedat}
+\end{equation}
+and they are also Hermitian. The sum of their eigenvalues is the total number of quanta; the difference is the total charge (up to a sign).
+
+Operators $\hat a^{\dagger}\hat b$ and $\hat b^{\dagger}\hat a$ are not Hermitian and transfer a quantum from one mode to the other:
+\begin{equation}
+\begin{alignedat}{2}
+\hat a^{\dagger}\hat b\ket{n_a,n_b}
+&= \sqrt{(n_a+1)n_b}\ket{n_a+1,n_b-1},
+&\qquad a^{\dagger}\hat b\ket{n,m} &= \frac12\sqrt{(n+m+2)(n-m)}\ket{n,m+2},\\
+\hat b^{\dagger}\hat a\ket{n_a,n_b}
+&= \sqrt{n_a(n_b+1)}\ket{n_a-1,n_b+1},
+&\qquad \hat b^{\dagger}\hat a\ket{n,m} &= \frac12\sqrt{(n+m)(n-m+2)}\ket{n,m-2}.
+\end{alignedat}
+\end{equation}
+Hence operators $\hat a^{\dagger}\hat b$ and $\hat b^{\dagger}\hat a$ behave as ladder operators for $\hat M$. 
+
+\subsection{Charge ladder operators and their $\mathfrak{su}(2)$ algebra}
+
+As in QM, we define
+\begin{equation}
+\hat J_+\equiv\hat a^{\dagger}\hat b
+,\qquad
+\hat J_-\equiv\hat b^{\dagger}\hat a
+,\qquad
+\hat J_z\equiv\frac{\hat M}{2}=\frac12(\hat N_a-\hat N_b)
+=\frac{i}{2}(\hat a_x^{\dagger}\hat a_y-\hat a_y^{\dagger}\hat a_x).
+\end{equation}
+In terms of Cartesian operators,
+\begin{equation}
+\begin{aligned}
+\hat a^{\dagger}\hat b
+&=\frac12(\hat a_x^{\dagger}-i\hat a_y^{\dagger})(\hat a_x-i\hat a_y)
+=\frac12(\hat N_x-\hat N_y)
+-\frac{i}{2}(\hat a_x^{\dagger}\hat a_y+\hat a_y^{\dagger}\hat a_x)
+\equiv\frac12(\hat R-i\hat S),\\
+\hat b^{\dagger}\hat a
+&=\frac12(\hat a_x^{\dagger}+i\hat a_y^{\dagger})(\hat a_x+i\hat a_y)
+=\frac12(\hat N_x-\hat N_y)
++\frac{i}{2}(\hat a_x^{\dagger}\hat a_y+\hat a_y^{\dagger}\hat a_x)
+\equiv\frac12(\hat R+i\hat S),
+\end{aligned}
+\end{equation}
+with
+\begin{equation}
+\hat R\equiv\hat N_x-\hat N_y=\hat a^{\dagger}\hat b+\hat b^{\dagger}\hat a
+,\qquad
+\hat R=\hat R^{\dagger},
+\end{equation}
+\begin{equation}
+\hat S\equiv\hat a_x^{\dagger}\hat a_y+\hat a_y^{\dagger}\hat a_x
+=i(\hat a^{\dagger}\hat b-\hat b^{\dagger}\hat a)
+,\qquad
+\hat S=\hat S^{\dagger}.
+\end{equation}
+One can check that $\hat S$ mixes the Cartesian modes symmetrically: the two superposed states are both real and they both get the same sign. Its action on $\ket{n_a,n_b}$ or $\ket{n,m}$ eigenstates introduces a phase difference. In terms of Cartesian coordinate operators,
+\begin{equation}
+\hat S=\omega\hat x\hat y+\frac1\omega\hat p_x\hat p_y.
+\end{equation}
+This is a rather interesting result. The expressions of the other relevant operators, such as $\hat N$ and $\hat R$, are trivial in terms of the Hamiltonians $\hat H_x$ and $\hat H_y$. The expressions of $\hat a,\hat a^{\dagger},\hat b,\hat b^{\dagger}$ in terms of Cartesian coordinate operators are left to the reader (I may add some further details to these notes in the future).
+
+In QM, ladder operators are defined (in the theory of angular momentum) as a pair of Hermitian-conjugate operators,
+\begin{equation}
+\hat J_+=\hat J_x+i\hat J_y
+,\qquad
+\hat J_- =\hat J_x-i\hat J_y.
+\end{equation}
+In fact $\hat J_x=\hat J_x^{\dagger}$, $\hat J_y=\hat J_y^{\dagger}\implies\hat J_\pm=\hat J_\mp^{\dagger}$. Here, operators $\hat J_x,\hat J_y,\hat J_z$ have the precise meaning of angular momentum operators in the 3D space $\R^3$. They are also the generators of $SO(3)$ and satisfy the $\mathfrak{so}(3)$ algebra
+\begin{equation}
+\comm\big{\hat J_i}{\hat J_j}=i{\epsilon_{ij}}^k\hat J_k,
+\end{equation}
+which is the same as the algebra of $SU(2)$.
+
+Inspired by the theory of angular momentum, we define two Hermitian operators $\hat J_x,\hat J_y$ such that we recover $\hat J_+, \hat J_-$, and verify that the commutation relations reproduce the $\mathfrak{su}(2)\simeq \mathfrak{so}(3)$ Lie algebra:
+\begin{equation}
+\hat J_x\equiv\frac12(\hat J_++\hat J_-)
+,\qquad
+\hat J_y\equiv\frac1{2i}(\hat J_+-\hat J_-)
+\quad\implies\quad
+\begin{aligned}
+\hat J_x&=\frac{\hat R}2=\frac12(\hat N_x-\hat N_y),\\
+\hat J_y&=-\frac{\hat S}2=-\frac12(\hat a_x^{\dagger}\hat a_y+\hat a_y^{\dagger}\hat a_x),
+\end{aligned}
+\end{equation}
+and one can verify that $\hat J_x,\hat J_y,\hat J_z$ satisfy the $\mathfrak{su}(2)$ algebra
+\begin{equation}
+\comm\big{\hat J_i}{\hat J_j}=i{\epsilon_{ij}}^k\hat J_k.
+\end{equation}
+We discovered that the theory of the complex harmonic oscillator encodes the same mathematical structure as quantum angular momentum and spin.
+
+This is known as the \textit{Schwinger representation}: two independent bosonic modes allow us to construct operators satisfying the $\mathfrak{su}(2)$ algebra. It is essential that $\omega_x=\omega_y=\omega$, which does not hold in general for a 2D real oscillator. But why do we encounter this symmetry?
+
+Given the Hamiltonian $\hat H=\omega(\hat N+1)$, it is trivial that $\comm\big{\hat H}{\hat J_i}=0\ \forall i$. Hence $\comm\big{\hat H}{\hat J}=0$ for each $J \in \operatorname{Span}\big\{\hat J_x, \hat J_y, \hat J_z\big\}$. Such an operator $\hat J$ does not change the total number of quanta, i.e. the total energy. Moreover, it does more than simply preserve the total number of quanta $n$: in the most general case, its action on a state $\ket{n,m}$ produces a superposition of $\ket{n,m}$, $\ket{n, m-2}$, $\ket{n, m+2}$.
+
+Note that, in this construction, each operator $\hat J$ is a linear combination of $\big\{\hat a^{\dagger}\hat b,\,\hat b^{\dagger}\hat a,\,\hat a^{\dagger}\hat a -\hat b^{\dagger}\hat b\big\}$; here we are in the subspace where $\hat N=\hat a^{\dagger}\hat a+\hat b^{\dagger}\hat b$ is diagonal. Hence $\hat N$ acts as the identity in this subspace and we can write $\mathbbm1=\hat N/n$. In general, an operator acting on a (degenerate) subspace with eigenvalue $\lambda$ can be expressed as $\lambda\mathbbm1$.
+
+We could also include $\hat N$ in the set of generators, defining $\hat J_0\equiv\hat N/2$, which commutes with all the $\hat J_i$ (on a fixed-$n$ subspace it is a multiple of $\mathbbm1$): the resulting algebra is $\mathfrak u(2)$, which can be expressed as $\mathfrak{su}(2)\oplus\mathfrak u(1)$. Adding $\hat J_0$ is equivalent to adding the $U(1)$ generator that implements a global phase to all the states in the fixed-$n$ subspace. If we consider the total space, then $\hat J_0$ is no longer a multiple of the identity and its action adds a relative phase to states with different $n$.
+
+On each eigenspace of $\hat N$, which is a ($n$+$1$)-dimensional subspace of the total space, generators $\hat J_x,\hat J_y,\hat J_z$ realise a spin $s=n/2$ representation of $SU(2)$; in fact its dimension is $2s+1=n+1$, equal to the dimension of the degenerate subspace. The $\ket{n,m}$ basis, with $m=-n,-n+2,\ldots,+n$, is exactly the one that diagonalises $\hat J_z$ (and $\hat J_0$).
+
+\subsection{Quantum symmetries, Noether charges, and the $U(1)$ charge operator}
+
+Let's now return to the meaning of the operator $\hat M$ and its eigenvalue $m$.
+
+The complex harmonic oscillator has a $U(1)$ symmetry (equivalently, in Cartesian coordinates, the symmetry is $SO(2)$):
+\begin{equation}
+z\longrightarrow z' = e^{-i\theta}z\quad\Longrightarrow\quad L'=L.
+\end{equation}
+The associated Noether charge is
+\begin{equation}
+Q\equiv -i(zp_z-z^*p_{z}^*)=2\Im{zp_z}=-(xp_y-yp_x)
+,\qquad \frac{\dd Q}{\dd t}=0,
+\end{equation}
+where the overall sign and factor is arbitrary.
+In the Hamiltonian formulation, the classical time evolution is determined by
+\begin{equation}
+\frac{\dd Q}{\dd t}=\poissonbracket\big{Q}{H}+\cancel{\frac{\partial Q}{\partial t}} \quad\implies\quad \poissonbracket\big{Q}{H} = 0,
+\end{equation}
+Moreover, in the Hamiltonian formalism, a Noether charge generates precisely the symmetry transformation associated with it, as we now show for the present case. In general, given a function $G(q_i,p_i)$ on the phase space, the infinitesimal transformation generated by $G$ is defined by
+\begin{equation}
+\delta q_i\equiv\alpha\poissonbracket\big{q_i}{G}
+,\qquad
+\delta p_i\equiv\alpha\poissonbracket\big{p_i}{G}.
+\end{equation}
+In our case, we have $q_1\equiv z$, $q_2\equiv z^*$, $p_1\equiv p_z$, $p_2\equiv p_{z}^*$ and we choose $G\equiv Q$:
+\begin{equation}
+\delta z\equiv\theta\poissonbracket\big{z}{Q}=-i\theta z
+,\qquad
+\delta z^*\equiv\theta\poissonbracket\big{z^*}{Q}=i\theta z^*.
+\end{equation}
+They are exactly the infinitesimal $U(1)$ transformations, as one may check, and this is not a coincidence. In the Hamiltonian formulation of Noether's theorem, rather than the Lagrangian one, a Noether charge is the Hamiltonian generator of the symmetry from which it arises.
+
+We now have to quantise this Noether charge $Q$ by promoting it to an (Hermitian) operator $\hat Q$,
+\begin{equation}
+Q\longrightarrow\hat Q=i(\hat z^{\dagger}\hat p_z^{\dagger} - \hat z\hat p_z)
+,\qquad
+\hat Q=\hat Q^{\dagger}.
+\end{equation}
+This is not necessary here, but in general we may need to symmetrise products of conjugate variables in the expression to obtain a Hermitian operator.
+We compute commutators with $\hat z$ and $\hat z^{\dagger}$:
+\begin{equation}
+\comm\big{\hat Q}{\hat z}=-i\comm\big{\hat z\hat p_z}{\hat z}
+=-i\hat z\comm\big{\hat p_z}{\hat z}=-\hat z
+,\qquad
+\comm\big{\hat Q}{\hat z^{\dagger}}=\hat z^{\dagger}.
+\end{equation}
+These relations are analogous to those obtained in the classical case, with the Poisson bracket replaced by the commutator according to the correspondence $\poissonbracket\big{\cdot}{\cdot}\longrightarrow -i\comm\big{\cdot}{\cdot}$.
+
+Moreover, in QM a continuous symmetry is represented by a continuous family of unitary operators. Given its generator $\hat Q$, the family of operators can be expressed as a function of a parameter $\theta$:
+\begin{equation}
+\hat U(\theta)=e^{-i\theta\hat Q},
+\qquad
+\hat U(\theta)^{-1} = \hat U(\theta)^\dagger
+\end{equation}
+An observable operator transforms under this symmetry as
+\begin{equation}
+\hat z\longrightarrow\hat U (\theta) \hat z \hat U(\theta)^{\dagger}
+\overset{\theta\ll 1}{\simeq} \hat z-i\theta\comm\big{\hat Q}{\hat z}+O(\theta^2).
+\end{equation}
+If $\hat Q$ is defined as above, then the commutator $\comm\big{\hat Q}{\hat z}$ is simply $-\hat z$. Finally we find
+\begin{equation}
+\hat z \overset{\theta\ll 1}{\longrightarrow} \hat z+i\theta\hat z+O(\theta^2)
+\quad\implies\quad
+\hat z\longrightarrow e^{i\theta}\hat z
+,\quad
+\delta\hat z=-i\theta\comm\big{\hat Q}{\hat z} = i\theta \hat z.
+\end{equation}
+Hence, in QM, the Noether charge operator $\hat Q$ generates precisely the classical $U(1)$ symmetry. However, this is not sufficient to establish that $\hat U$ is also a symmetry of the dynamics. We need to check if
+\begin{equation}
+\hat H\longrightarrow\hat U\hat H\hat U^{\dagger}=\hat H
+\quad\iff\quad\comm\big{\hat H}{\hat Q}=0.
+\end{equation}
+Moreover, if $\hat Q$ does not depend explicitly on time, in the Heisenberg picture we get
+\begin{equation}
+\frac{\dd\hat Q}{\dd t}=i\comm\big{\hat H}{\hat Q}=0
+\quad\implies\quad
+\hat Q\text{ is associated with a conserved quantity.}
+\end{equation}
+Therefore, $\hat H$ and $\hat Q$ admit a common eigenbasis. In particular, time evolution preserves the eigenspaces of $\hat Q$, without mixing states with different charge eigenvalues. It is now clear why the generator of the symmetry is also a conserved quantity, although in general these two properties are logically independent.
+
+Let's express $\hat Q$ in terms of creation and annihilation operators:
+\begin{equation}
+\begin{aligned}
+\hat Q&=i(\hat z^{\dagger}\hat p_z^{\dagger} - \hat z\hat p_z)
+=\frac12\left[(\hat b+\hat a^{\dagger})(\hat a-\hat b^{\dagger})
++(\hat a + \hat b^{\dagger})(-\hat b + \hat a^{\dagger})\right]\\
+&=\frac12\left[\cancel{\hat b\hat a} - \hat b\hat b^{\dagger}+\hat a^{\dagger}\hat a - \bcancel{\hat a^{\dagger}\hat b^{\dagger}} -\cancel{\hat a\hat b} +\hat a\hat a^{\dagger} -\hat b^{\dagger}\hat b + \bcancel{\hat b^{\dagger}\hat a^\dagger}\right]\\
+&=\frac12\left[\hat a^{\dagger}\hat a+\hat a^{\dagger}\hat a + \cancel{\mathbbm1}-\hat b^{\dagger}\hat b - \cancel{\mathbbm1} -\hat b^{\dagger}\hat b\right]\\
+&=\hat a^{\dagger}\hat a-\hat b^{\dagger}\hat b\\
+&=\hat N_a-\hat N_b
+=i(\hat a_x^{\dagger}\hat a_y-\hat a_y^{\dagger}\hat a_x)=\hat M.
+\end{aligned}
+\end{equation}
+The Noether charge $\hat Q$ is precisely the operator $\hat M$, which behaves like a total charge, as noted above. Its interpretation depends strongly on the context. The relation $\comm\big{\hat H}{\hat Q}=0$ fixes the values of $n$ and $m$ during time evolution, and hence those of $n_a$ and $n_b$.
+
+For example, if we consider a ``native'' 2D real oscillator in physical space, we should prefer the Cartesian description:
+\begin{equation}
+\hat Q=i(\hat z^{\dagger}\hat p_z^{\dagger} - \hat z\hat p_z)=-(\hat x\hat p_y-\hat y\hat p_x).
+\end{equation}
+where it is clear that $-\hat Q$ coincides with the angular momentum operator $\hat L_z$; in fact, $\hat L_z$ is the generator of $SO(2)$ transformations. To see this, consider the classical case. For a rotation by an angle $\theta$ in the $x$-$y$ plane, the infinitesimal transformations for $x$ and $y$ are
+\begin{equation}
+\delta x=-\theta y
+,\qquad
+\delta y=\theta x.
+\end{equation}
+Defining the classical angular momentum, $L_z=xp_y-yp_x$, we find
+\begin{equation}
+\poissonbracket\big{x}{L_z}=-y,\qquad \poissonbracket\big{y}{L_z}=x
+\quad\Longrightarrow\quad
+\delta x=\theta\poissonbracket\big{x}{L_z},\quad\delta y=\theta\poissonbracket\big{y}{L_z},
+\end{equation}
+hence $L_z$ is the generator of $SO(2)$.
+In the quantum description,
+\begin{equation}
+\comm\big{\hat L_z}{\hat x}=i\hat y,\qquad
+\comm\big{\hat L_z}{\hat y}=-i\hat x.
+\end{equation}
+The operator that realises the rotation is
+\begin{equation}
+\hat U(\theta)=e^{-i\theta\hat L_z},
+\end{equation}
+thus,
+\begin{equation}
+\hat x\longrightarrow\hat x+\theta\hat y,
+\qquad
+\hat y\longrightarrow\hat y-\theta\hat x
+\qquad(\theta\ll1).
+\end{equation}
+
+Based on this example, one could interpret $n_a$ as the number of quanta rotating clockwise in the plane, while $n_b$ would then be the number of quanta rotating anticlockwise. However, one should be careful, because the concept of rotation (and its direction) is essentially classical: it could be misleading in the context of QM, despite providing a good intuition in the case of a particle in the 2D or 3D space. In the case of an intrinsically complex oscillator, this interpretation completely loses its meaning: we should look for a new interpretation, based on the context.
+
+Note that, to find symmetries, we could start directly from the quantum theory by looking for a unitary operator $\hat U$ such that $\hat U\hat H\hat U^{\dagger}=\hat H$. More specifically, for a continuous symmetry we look for a Hermitian generator $\hat Q$ such that $\hat U(\theta)=e^{-i\theta\hat Q}$ and $\comm\big{\hat H}{\hat Q}=0$. However, not all quantum symmetries correspond to a classical symmetry of the same type. After quantisation, in some systems, new symmetries may emerge or, conversely, a classical symmetry may no longer occur.
+
+For the complex harmonic oscillator, we have found many operators that commute with $\hat H$, but not all of them have the same interpretation as generators of a given symmetry. We know that, if an operator commutes with $\hat H$, it is conserved. However, not all conserved operators represent a Noether charge associated with a continuous classical symmetry: some of them may be associated with other symmetries, degeneracies, and so on.
+
+In our system, energy eigenspaces are labelled only by $n=n_x+n_y=n_a+n_b$. Each eigenspace has dimension $n+1$, because it does not distinguish how the quanta are distributed among the modes (Cartesian modes $\ket{n_x,n_y}$ or ``circular'' modes $\ket{n_a,n_b}$). Throughout the discussion, we have mainly used circular modes, since they are simultaneous eigenstates for $\hat H$ and $\hat Q \equiv \hat M$  (in fact we have also labelled them by $\ket{n,m}$). Similar arguments to the following could also be given for Cartesian modes, since from a formal point of view they have the same structure, in terms of creation and annihilation operators, although their meaning is slightly different. An operator commutes with $\hat H$ if it preserves $n$: in a fixed-$n$ eigenspace, such operators are a linear combination of $\hat N_a,\hat N_b,\,\hat a^{\dagger}\hat b$ and $\hat b^{\dagger}\hat a$ (do not consider their products, I don't want to think to the implications). One might think that, the dimension of such a symmetry group is four, and in fact it does. However, on a fixed-$n$, subspace the operator $\hat N$ acts trivially: $\hat N=n\mathbbm1$. We therefore focus temporarily on the remaining generators, which provide three independent parameters. We define $\hat J_x,\hat J_y,\hat J_z$ as we did before, where $\hat J_z=\hat Q/2$; they satisfy the $\mathfrak{su}(2)$ algebra. Reinserting the common phase generator, $\hat J_0 \equiv \hat N/2$, we obtain the $\mathfrak{u}(2)$ algebra. The same algebra can be obtained by substituting $\hat a\to\hat a_x$ and $\hat b\to\hat a_y$, and it would encode the same information.
+
+The transformations implemented by the $J_i$ are not ``generalised rotations'' in some ``generalised physical space'' the oscillator lives in (unlike those generated by $\hat Q$, whatever their interpretation could be): they are ``rotations'' or ``mixings'' in mode space. What are the differences between the four generators $\hat J_i$?
+\begin{enumerate}
+\item $\hat J_z\propto\hat Q\equiv\hat M\equiv-\hat L_z$ is the Noether charge operator associated with spatial symmetries. Here, space is not necessarily the physical space, but the mathematical space in which the oscillator lives. $\hat Q$ is the generator of the spatial symmetry $\hat U\hat z\hat U^{\dagger}=e^{i\theta}\hat z$ and satisfies $\comm\big{\hat Q}{\hat z}=-\hat z$, $\comm\big{\hat H}{\hat Q}=0$.
+\item $\hat J_\pm=\hat a^{\dagger}\hat b,\,\hat b^{\dagger}\hat a$ are ``transfer'' operators. They transfer a quantum from one mode to the other, keeping constant the total number of quanta $n$ but modifying the charge $m$. Together with $\hat J_z$, they generate the $SU(2)$ dynamical symmetries (they commute with $\hat H$). Their exponential do not correspond to any classical transformations; so, unlike $\hat J_z$, they do not generate any (generalised) spatial transformations: they are symmetries in mode space.
+\item $\hat J_0\propto\hat N$ acts as a multiple of the identity in each energy eigenspace. At fixed $n$, it extends the $SU(2)$ algebra to $U(2)$. Its exponential introduces a relative phase between states of different energy eigenvalues.
+\end{enumerate}
+
+Classically, a continuous symmetry leads to a Noether charge. In QM, generators of continuous symmetries can be regarded as Noether charges when they correspond to an appropriate classical charge. In addition, there may be other conserved operators, associated with other symmetries or dynamical properties. A Noether charge operator is simply a particular conserved operator, characterised by its role as a generator of a specific classical symmetry.
+
+\subsection{Fixed-energy $SU(2)$ symmetry and fixed-charge $\mathfrak{su}(1,1)$ dynamics}
+
+So far, we focused on the symmetries of $\hat H=\omega(\hat N+1)$, i.e. transformations $\hat U(\theta)=e^{-i\theta \hat G}$ such that $\hat U\hat H\hat U^{\dagger}=\hat H$. This requires us to find a generator $\hat G$ such that $\comm\big{\hat H}{\hat G}=0\Longrightarrow\comm\big{\hat N}{\hat G}=0$, which provides an additional quantum number, beyond $n$, that is conserved in time and needed to resolve the degeneracy of the energy eigenstates. Considering fixed-$n$ subspaces is therefore not a completely arbitrary choice, since they are invariant under time evolution.
+
+We are therefore interested in generators mapping states $\ket{n,\cdot}$ into states with the same value of $n$. We have found that such generators $\hat G$ are spanned by $\hat J_x,\hat J_y,\hat J_z$, which form a Lie algebra $\mathfrak{su}(2)$. The $n$-th energy eigenspace is therefore invariant under the action of these generators and, consequently, under the corresponding unitary transformations $\hat U(\vec\theta) \equiv e^{-i\sum_k\theta_k\hat J_k}$. Moreover, since in general it cannot be decomposed into smaller invariant subspaces under the action of $\hat U(\vec\theta)$, it is an irreducible representation of $SU(2)$ of dimension $n+1$. This is also a unitary representation. Irreducible representations of $SU(2)$ are labelled by non-negative half-integer values, called the spin, $j=0,\frac12,1,\frac32,2,\ldots$ and have dimension $2j+1$. Therefore, the representation of dimension $n+1$ has spin $j=n/2$.
+
+Now, it is interesting to ask whether a similar approach can be adopted by fixing a quantum number other than the energy. For example, one could study the symmetries of $\hat Q$ instead of those of $\hat H$. In polar coordinates, the energy eigenstates of the two-dimensional real harmonic oscillator (assuming $\omega_x=\omega_y$) have energies
+\begin{equation}
+E_{n_r,m}=\omega(2n_r+|m|+1)
+\quad\Longleftrightarrow\quad
+n=2n_r+|m|.
+\end{equation}
+Let us fix $m$ and allow $n_r$ to vary. We introduce $\hat K_0\equiv\hat H/(2\omega)$ and the ladder operators $\hat K_\pm$, which increase or decrease $n_r$ while keeping $m$ fixed. The operators $\hat K_\pm$ can be constructed from coordinates and momenta. They satisfy the algebra
+\begin{equation}
+\comm\big{\hat K_0}{\hat K_\pm}=\pm\hat K_\pm,
+\qquad \comm\big{\hat K_+}{\hat K_-}=-2\hat K_0.
+\end{equation}
+Defining $\hat K_1,\hat K_2$ through $\hat K_\pm=\hat K_1\pm i\hat K_2$, we obtain
+\begin{equation}
+\comm\big{\hat K_1}{\hat K_2}=-i\hat K_0,\qquad
+\comm\big{\hat K_0}{\hat K_1}=i\hat K_2,\qquad
+\comm\big{\hat K_2}{\hat K_0}=i\hat K_1,
+\end{equation}
+which are the commutation relations of the Lie algebra $\mathfrak{su}(1,1)$. Thus, $\hat K_0$ and $\hat K_\pm$ preserve $m$. However, $\hat K_\pm$ change the energy and are therefore not symmetries of $\hat H$. Rather, they generate a ``dynamical'' or ``spectrum-generating'' algebra.
+
+The moral of the story is that, by fixing a quantum number, we can identify a set of transformations that leave it unchanged, i.e. symmetries of its associated operator. Depending on the operator considered, these transformations may or may not be symmetries of the Hamiltonian itself. In the latter case, they generate transitions between different energy eigenstates.
+
+\subsection{Circular modes as a canonical transformation}
+
+We now discuss a decomposition of $\hat H$ into two independent terms. So far, in Cartesian coordinates, we have seen that $\hat H=\hat H_x+\hat H_y$, where $\hat H_x$ and $\hat H_y$ describe two independent subsystems of the complex quantum oscillator. Such a decomposition can be expressed in terms of the number of quanta of the two subsystems,
+\begin{equation}
+\hat H=\omega(\hat N_x+\hat N_y+1).
+\end{equation}
+We have found a similar form in terms of the number of quanta in the two circular modes:
+\begin{equation}
+\hat H=\omega(\hat N_a+\hat N_b+1).
+\end{equation}
+At this point, one could decompose
+\begin{equation}
+\hat H=\hat H_a+\hat H_b,\qquad
+\hat H_a=\omega\left(\hat N_a+\frac12\right),\qquad
+\hat H_b=\omega\left(\hat N_b+\frac12\right),
+\end{equation}
+in perfect analogy with the Cartesian case. Following the reverse path, one could define new variables through a change of variables in phase space that produces such a decomposition. Let's introduce the new (Hermitian) coordinate operators:
+\begin{equation}
+\begin{aligned}
+\hat q_a&=\frac1{\sqrt{2\omega}}(\hat a+\hat a^{\dagger}),
+\quad&
+\hat p_a&=-i\sqrt{\frac\omega2}(\hat a-\hat a^{\dagger})
+&\quad \longrightarrow\quad\comm\big{\hat q_a}{\hat p_a}=i,\\
+\hat q_b&=\frac1{\sqrt{2\omega}}(\hat b+\hat b^{\dagger}),
+\quad&
+\hat p_b&=-i\sqrt{\frac\omega2}(\hat b-\hat b^{\dagger})
+&\quad \longrightarrow\quad\comm\big{\hat q_b}{\hat p_b}=i.
+\end{aligned}
+\end{equation}
+In terms of the original coordinates,
+\begin{equation}
+\begin{aligned}
+\hat q_a&=\frac12\left[(\hat z+\hat z^{\dagger})-\frac{i}{\omega}(\hat p_z-\hat p_z^{\dagger})\right]
+=\frac1{\sqrt2}\left(\hat x-\frac{\hat p_y}{\omega}\right),\\
+\hat p_a&=\frac12\left[(\hat p_z+\hat p_z^{\dagger})-i\omega(\hat z-\hat z^{\dagger})\right]
+=\frac1{\sqrt2}(\hat p_x+\omega\hat y),\\
+\hat q_b&=\frac12\left[(\hat z+\hat z^{\dagger})+\frac{i}{\omega}(\hat p_z-\hat p_z^{\dagger})\right]
+=\frac1{\sqrt2}\left(\hat x+\frac{\hat p_y}{\omega}\right),\\
+\hat p_b&=\frac12\left[(\hat p_z+\hat p_z^{\dagger})+i\omega(\hat z-\hat z^{\dagger})\right]
+=\frac1{\sqrt2}(\hat p_x-\omega\hat y).
+\end{aligned}
+\end{equation}
+The total Hamiltonian is now decomposed:
+\begin{equation}
+\hat H=\left(\frac12\hat p_a^2+\frac12\omega^2\hat q_a^2\right)
++\left(\frac12\hat p_b^2+\frac12\omega^2\hat q_b^2\right).
+\end{equation}
+Each term is associated with a circular mode, and we have now made their independence explicit. Each circular mode behaves like a real independent one-dimensional harmonic oscillator. The change of variables (also in the classical case) is a canonical transformation, i.e. a transformation that preserves all the commutators (in the classical case, it preserves all the Poisson brackets).
+
+One could then define $z_{ab}\equiv(q_a+iq_b)/\sqrt2$ and repeat the entire construction developed so far. We would obtain the same formal results, including the expressions for the energy eigenvalues, eigenstates and conserved quantities, simply replacing all the original variables with the new ones ($x\longrightarrow q_a$, $z\longrightarrow z_{ab}$, and so on). These quantities, however, would not be the same as those introduced before: we only know that they exist and satisfy the same formal relations.
+Eventually, it might be interesting to investigate whether repeated applications of suitable canonical transformations could eventually bring us back to the original Cartesian coordinates and complex variable.
+
+\subsection{A system of $N$ independent complex oscillators}
+
+We now consider $N$ independent complex harmonic oscillators, labelled by $r=1,\ldots,N$, described by the complex coordinates $z_r$. The entire discussion developed so far applies to each oscillator.
+\begin{equation}
+L_r=|\dot z_r|^2-\omega_r^2|z_r|^2,\quad
+z_r\equiv\frac{x_r+iy_r}{\sqrt2}
+\quad\longrightarrow\quad
+L_r=\left(\frac12\dot x_r^2-\frac12\omega_r^2x_r^2\right)
++\left(\frac12\dot y_r^2-\frac12\omega_r^2y_r^2\right),
+\end{equation}
+\begin{equation}
+p_{x_r}\equiv\frac{\partial L}{\partial\dot x_r}=\frac{\partial L_r}{\partial\dot x_r}=\dot x_r,\qquad
+p_{y_r}\equiv\frac{\partial L}{\partial\dot y_r}=\frac{\partial L_r}{\partial\dot y_r}=\dot y_r,
+\end{equation}
+where $L$ is the total Lagrangian,
+\begin{equation}
+L=\sum_{r=1}^N L_r.
+\end{equation}
+The total Hamiltonian is
+\begin{equation}
+H=\sum_{r=1}^N H_r,
+\qquad
+H_r=H_{x_r}+H_{y_r}
+=\left(\frac12p_{x_r}^2+\frac12\omega_r^2x_r^2\right)
++\left(\frac12p_{y_r}^2+\frac12\omega_r^2y_r^2\right),
+\end{equation}
+and $H_r$ can also be written as
+\begin{equation}
+H_r=|p_{z_r}|^2+\omega_r^2|z_r|^2,\quad\text{ where }\quad p_{z_r} \equiv \frac{\partial L}{\partial\dot z_r} = \dot z_r^*,\quad p_{z_r^*} \equiv \frac{\partial L}{\partial\dot z_r^*} = \dot z_r = p_{z_r}^*.
+\end{equation}
+Quantising this system amounts to considering $N$ independent copies of a complex quantum harmonic oscillator, one for each $r$, each with a different frequency $\omega_r$. 
+The total Hamiltonian operator is therefore
+\begin{equation}
+\hat H=\sum_{r=1}^N\omega_r(\hat N_r+1),
+\qquad
+\hat N_r\equiv\hat N_{x,r}+\hat N_{y,r}=\hat N_{a,r}+\hat N_{b,r}.
+\end{equation}
+We have a Noether charge $Q_r$ for each oscillator. In fact,
+\begin{equation}
+z_r\longrightarrow z_r'= e^{-i\theta_r}z_r
+\quad\Longrightarrow\quad
+L_r\longrightarrow L_r'=L_r
+\quad\Longrightarrow\quad L\longrightarrow L'=L,
+\end{equation}
+thus
+\begin{equation}
+Q_r\equiv-i(z_rp_{z_r}-z_r^*p_{z_r}^*) = 2\Im{z_rp_{z_r}}= -(x_rp_{y_r}-y_rp_{x_r})
+\end{equation}
+is conserved. The corresponding operator is
+\begin{equation}
+\hat Q_r\equiv i(\hat z_r^{\dagger}\hat p_{z_r}^\dagger-\hat z_r\hat p_{z_r})
+=\hat N_{a,r}-\hat N_{b,r}
+=\hat y_r\hat p_{x_r}-\hat x_r\hat p_{y_r}
+=i(\hat a_{x,r}^{\dagger}\hat a_{y,r}-\hat a_{y,r}^{\dagger}\hat a_{x,r}),
+\end{equation}
+which is the generator of the symmetry and so that $\comm\big{\hat H}{\hat Q_r}=0$. Hence $\hat Q_r$ is a conserved operator.
+This result can easily be generalised to the continuum case, where $r$ becomes a continuous variable. Examples include the d'Alembert and Klein-Gordon fields.
+
+We therefore have a $U(1)$ symmetry for each one of the $N$ independent oscillators. Hence, our Lagrangian has a $U(1)^N$ symmetry and both
+\begin{equation}
+Q\equiv\sum_r Q_r\quad\text{and}\quad
+\hat Q\equiv\sum_r\hat Q_r
+\end{equation}
+are conserved, i.e. they are Noether charges. More specifically, $Q$ is the charge associated with the $U(1)$ global symmetry, namely
+\begin{equation}
+z_r\longrightarrow e^{-i\theta}z_r\quad\forall r=1,\ldots,N.
+\end{equation}
+We call it ``global'' because each oscillator acquires the same phase factor
+\begin{equation}
+\theta_r\equiv\theta\ \forall r.
+\end{equation}
+Note that $U(1)^N$ is a larger family of transformations than the global $U(1)$ one. In fact,
+\begin{equation}
+    \dot Q_r=0\ \forall r\quad\implies\quad \dot Q=0,
+\end{equation}
+whereas the converse is not always true.\\
+
+The question now is: how is all this related to the harmonic chain model?
